@@ -107,9 +107,5 @@
     "workerDirectory": [
       "public"
     ]
-  },
-  "resolutions": {
-    "js-yaml": "4.1.1",
-    "lodash": "4.18.1"
   }
 }
