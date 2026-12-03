@@ -55,4 +55,43 @@ describe("toResultsRows", () => {
       avgResponseTime: 90,
     });
   });
+
+  it("keeps only the selected teams and clues", () => {
+    const hunt = {
+      _id: "hunt-1",
+      name: "Downtown",
+      teams: [
+        { _id: "team-1", members: ["Ada"] },
+        { _id: "team-2", members: ["Grace"] },
+      ],
+      clues: [
+        { _id: "clue-1", order_number: 1, description: "Mural" },
+        { _id: "clue-2", order_number: 2, description: "Bridge" },
+      ],
+    };
+
+    expect(
+      toResultsRows(hunt, { teamIds: ["team-2"], clueIds: ["clue-1"] }).map(
+        (row) => row.name
+      )
+    ).toEqual(["Downtown", "Grace", "1. Mural"]);
+  });
+
+  it("shows every team and clue when the filters are empty", () => {
+    const hunt = {
+      _id: "hunt-1",
+      name: "Downtown",
+      teams: [
+        { _id: "team-1", members: ["Ada"] },
+        { _id: "team-2", members: ["Grace"] },
+      ],
+      clues: [{ _id: "clue-1", order_number: 1, description: "Mural" }],
+    };
+
+    expect(
+      toResultsRows(hunt, { teamIds: [], clueIds: ["  "] }).map(
+        (row) => row.scope
+      )
+    ).toEqual(["Hunt", "Team", "Team", "Clue"]);
+  });
 });
