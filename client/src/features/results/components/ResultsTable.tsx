@@ -1,12 +1,35 @@
+import Box from "@mui/material/Box";
+import { TryAgainAlert } from "@lib/components/Alerts/TryAgainAlert";
+import { CircularLoading } from "@lib/components/Loading/CircularLoading";
 import { Table } from "@lib/components/Table/Table";
 import { useGetFilteredResults } from "../hooks/useGetFilteredResults";
+import { toResultsRows } from "../utils/toResultsRows";
+import { ResultsTableHeader } from "./ResultsTableHeader";
+import { ResultsTableRow } from "./ResultsTableRow";
 
-type ResultsTableProps = {
-  prop?: undefined;
-};
+export const ResultsTable = () => {
+  const { data, previousData, loading, error } = useGetFilteredResults();
+  const rows = toResultsRows((data ?? previousData)?.results);
 
-export const ResultsTable: React.FC<ResultsTableProps> = ({ prop }) => {
-  const { data, loading } = useGetFilteredResults();
+  if (loading && rows.length === 0) {
+    return <CircularLoading />;
+  }
 
-  return <Table emptyPlaceholderText="No results to display yet." />;
+  if (error && rows.length === 0) {
+    return <TryAgainAlert message="Unable to load results." />;
+  }
+
+  return (
+    <Box sx={{ display: "flex", height: "100%", width: "100%" }}>
+      <Table
+        data={rows}
+        data-testid="results-table"
+        fixedHeader={ResultsTableHeader}
+        itemContent={(_index, row) => (
+          <ResultsTableRow key={row.id} row={row} />
+        )}
+        emptyPlaceholderText="No results to display yet."
+      />
+    </Box>
+  );
 };

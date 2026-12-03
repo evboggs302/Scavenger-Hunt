@@ -15,7 +15,7 @@ exports[`Footer > Should match snapshot 1`] = `
         "Digital Scavenger" by Evan Boggs
       </a>
        
-      2025
+      2026
       .
     </div>
   </body>,
@@ -30,7 +30,7 @@ exports[`Footer > Should match snapshot 1`] = `
       "Digital Scavenger" by Evan Boggs
     </a>
      
-    2025
+    2026
     .
   </div>,
   "debug": [Function],

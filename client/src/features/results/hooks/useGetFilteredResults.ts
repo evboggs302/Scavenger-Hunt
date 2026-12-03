@@ -1,28 +1,27 @@
+import { useMemo } from "react";
 import { useQuery } from "@apollo/client";
-import { FilterSource, GetReusltsDocument } from "@generated/graphql";
+import { GetResultsDocument } from "@generated/graphql";
 import { useHuntFragment } from "@lib/hooks/useHuntFragment";
+import { buildResultsFilters } from "./buildResultsFilters";
 import { useFiltersFormValues } from "./useFiltersFormValues";
 
 export const useGetFilteredResults = () => {
   const { hunt } = useHuntFragment();
   const { clueFilter, teamFilter } = useFiltersFormValues();
+  const huntId = hunt?._id || "";
+  const filters = useMemo(
+    () => buildResultsFilters(clueFilter, teamFilter),
+    [clueFilter, teamFilter]
+  );
 
-  const clues = clueFilter.map((clu) => ({
-    source: FilterSource.Clue,
-    value: clu,
-  }));
-
-  const teams = teamFilter.map((clu) => ({
-    source: FilterSource.Clue,
-    value: clu,
-  }));
-
-  const results = useQuery(GetReusltsDocument, {
+  return useQuery(GetResultsDocument, {
+    skip: huntId.length === 0,
+    // Filtered results share the Hunt id with the rest of the dashboard.
+    // Skip the cache so a team/clue filter cannot replace that hunt's teams.
+    fetchPolicy: "no-cache",
     variables: {
-      huntId: hunt._id || "",
-      filters: [...clues, ...teams],
+      huntId,
+      filters,
     },
   });
-
-  return results;
 };
