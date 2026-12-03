@@ -20,15 +20,18 @@ const DummyComponent = forwardRef<HTMLElement>((_, ref) => (
 
 describe("useScrollShadow", () => {
   const disconnectSpy = vi.fn();
+  const pendingTimers = new Set<ReturnType<typeof setTimeout>>();
 
   beforeEach(() => {
     vi.stubGlobal(
       "ResizeObserver",
       class MockedResizeObserver {
         constructor(cb: ResizeObserverCallback) {
-          setTimeout(() => {
+          const timer = setTimeout(() => {
+            pendingTimers.delete(timer);
             cb([], this);
           }, 100);
+          pendingTimers.add(timer);
         }
 
         observe = vi.fn();
@@ -39,6 +42,8 @@ describe("useScrollShadow", () => {
   });
 
   afterEach(() => {
+    for (const timer of pendingTimers) clearTimeout(timer);
+    pendingTimers.clear();
     disconnectSpy.mockClear();
     vi.unstubAllGlobals();
   });
