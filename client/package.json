@@ -47,7 +47,7 @@
     "react-router": "^7.6.0",
     "react-virtuoso": "^4.12.5",
     "styled-components": "^6.1.13",
-    "validator": "^13.12.0",
+    "validator": "13.15.22",
     "zod": "^4.0.14"
   },
   "devDependencies": {
@@ -63,13 +63,13 @@
     "@graphql-codegen/typescript-react-apollo": "^4.3.3",
     "@graphql-codegen/typescript-resolvers": "^4.5.1",
     "@playwright/test": "^1.54.1",
-    "@storybook/addon-essentials": "^8.5.0",
-    "@storybook/addon-interactions": "^8.5.0",
-    "@storybook/addon-links": "^8.5.0",
-    "@storybook/blocks": "^8.5.0",
-    "@storybook/react": "^8.5.0",
-    "@storybook/react-vite": "^8.5.0",
-    "@storybook/test": "^8.5.0",
+    "@storybook/addon-essentials": "^8.6.19",
+    "@storybook/addon-interactions": "^8.6.19",
+    "@storybook/addon-links": "^8.6.19",
+    "@storybook/blocks": "^8.6.19",
+    "@storybook/react": "^8.6.19",
+    "@storybook/react-vite": "^8.6.19",
+    "@storybook/test": "^8.6.19",
     "@swc/plugin-styled-components": "^8.0.2",
     "@testing-library/dom": "^10.4.1",
     "@testing-library/jest-dom": "^6.7.0",
@@ -92,11 +92,11 @@
     "playwright": "^1.54.1",
     "react-docgen": "^7.1.0",
     "rollup-plugin-visualizer": "^5.12.0",
-    "storybook": "^8.5.0",
+    "storybook": "^8.6.19",
     "storybook-addon-remix-react-router": "^4.0.1",
     "storybook-addon-swc": "^1.2.0",
     "typescript": "^5.0.2",
-    "vite": "^7.0.0",
+    "vite": "~7.0.8",
     "vite-plugin-auto-alias": "^1.0.9",
     "vite-plugin-deadfile": "^1.4.0",
     "vite-plugin-svgr": "^4.3.0",
@@ -107,5 +107,9 @@
     "workerDirectory": [
       "public"
     ]
+  },
+  "resolutions": {
+    "js-yaml": "4.1.1",
+    "lodash": "4.18.1"
   }
 }

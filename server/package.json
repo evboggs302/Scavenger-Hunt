@@ -64,5 +64,10 @@
     "typescript": "^5.4.2",
     "vite-tsconfig-paths": "^5.1.4",
     "vitest": "^3.2.4"
+  },
+  "resolutions": {
+    "js-yaml": "4.1.1",
+    "jws": "3.2.3",
+    "lodash": "4.18.1"
   }
 }
