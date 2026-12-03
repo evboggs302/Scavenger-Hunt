@@ -13,9 +13,9 @@ input ResultsFilters {
 }
 
 type Analytics {
-  total_responses: Int! # total number of responses for the provided filter
-  avg_response_time: Int! # average time between time sent and next response
-  rejection_ratio: Int! # average number of times a response is received until one is marked "correct"
+  total_responses: Int! # stored responses matching the hunt and the active team/clue filters
+  avg_response_time: Int! # mean whole seconds from when a clue was sent until the next submission
+  rejection_ratio: Int! # average submissions until one is marked correct, rounded to the nearest integer
 }
 
 extend type Team {
