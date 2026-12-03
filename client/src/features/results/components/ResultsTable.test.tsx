@@ -107,6 +107,42 @@ describe("ResultsTable", () => {
     expect(received?.huntId).toBe("mock-hunt-id");
   });
 
+  it("hides teams and clues that are not selected", async () => {
+    testServer.use(
+      graphql.query(GetResultsDocument, () => {
+        return HttpResponse.json({
+          data: {
+            results: resultsPayload(),
+          },
+        });
+      })
+    );
+
+    const [selectedTeam, otherTeam] = mockHunt.teams;
+    const [selectedClue, otherClue] = mockHunt.clues;
+
+    await renderWrapper(
+      <FormTestWrapper
+        formValues={{
+          clueFilter: [selectedClue._id],
+          teamFilter: [selectedTeam._id],
+        }}
+      >
+        <ResultsTable />
+      </FormTestWrapper>
+    );
+
+    // Virtuoso does not paint row text in jsdom. Three rows (hunt, one team,
+    // one clue) is 3 * 64 + 57 = 249px; the unfiltered table is capped at 697px.
+    await waitFor(() => {
+      expect(
+        screen.getByTestId("results-table").getAttribute("style")
+      ).toContain("height: 249px");
+    });
+    expect(selectedTeam._id).not.toBe(otherTeam._id);
+    expect(selectedClue._id).not.toBe(otherClue._id);
+  });
+
   it("shows an alert when results fail to load", async () => {
     testServer.use(
       graphql.query(GetResultsDocument, () => {
