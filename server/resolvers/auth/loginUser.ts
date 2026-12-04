@@ -6,12 +6,12 @@ import {
   AuthenticationError,
   throwResolutionError,
 } from "@utils/apolloErrorHandlers";
-import { createAndSaveToken } from "@utils/jwt";
+import { createAndSaveToken, setSessionCookie } from "@utils/session";
 
 export const loginUser: MutationResolvers["login"] = async (
   _parent: unknown,
   { input: { user_name, password } },
-  _ctxt,
+  { res },
   { operation: { name } }
 ) => {
   const user = await UserModel.getUserForLogin(user_name);
@@ -35,15 +35,21 @@ export const loginUser: MutationResolvers["login"] = async (
       });
     }
 
-    const token = await createAndSaveToken(user._id);
+    const session = await createAndSaveToken(user._id);
 
-    if (!token) {
+    if (!session) {
       return throwResolutionError({
         message: "Unable to find the newly saved user.",
         location: name?.value,
       });
     }
 
-    return token.transformWithTypename();
+    setSessionCookie(res, session.sessionId, session.maxAgeMs);
+
+    return {
+      __typename: "AuthPayload",
+      _id: user._id.toString(),
+      success: true,
+    };
   }
 };

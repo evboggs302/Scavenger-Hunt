@@ -1,5 +1,6 @@
 import { ResultsFilters } from "@generated/graphql";
 import { throwResolutionError } from "@utils/apolloErrorHandlers";
+import { loadResultsAnalytics } from "./loadResultsAnalytics";
 
 type FetchResponseTotalsArg = {
   filters: ResultsFilters[];
@@ -15,10 +16,12 @@ export const fetchResponseTotals = async ({
   huntId,
 }: FetchResponseTotalsArg): Promise<number> => {
   try {
-    return 0;
+    const summary = await loadResultsAnalytics({ huntId, filters });
+    return summary.totalResponses;
   } catch (err) {
     return throwResolutionError({
-      message: "Unable to provide reuslts for the given filters.",
+      message: "Unable to provide results for the given filters.",
+      location: "fetchResponseTotals",
       err,
     });
   }

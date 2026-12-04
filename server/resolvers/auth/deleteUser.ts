@@ -8,6 +8,7 @@ import { TeamModel } from "@models/teams";
 import { ResponseModel } from "@models/responses";
 import { ClueModel } from "@models/clues";
 import { deleteCustomerVendorAccounts } from "./deleteCustomerVendorAccounts";
+import { clearSessionCookie } from "@utils/session";
 
 /**
  * @todo Confirm user doesn't have any outstanding bills before deleting
@@ -15,7 +16,7 @@ import { deleteCustomerVendorAccounts } from "./deleteCustomerVendorAccounts";
 export const deleteUser: MutationResolvers["deleteUser"] = async (
   _parent: unknown,
   _args,
-  { user: { _id: user_id }, accounts },
+  { user: { _id: user_id }, accounts, res },
   { operation: { name } }
 ) => {
   try {
@@ -68,6 +69,7 @@ export const deleteUser: MutationResolvers["deleteUser"] = async (
 
     // DELETE ALL TOKENS ASSOCIATED WITH THE USER
     await TokenModel.deleteMany({ issuedToUser: _id }).exec();
+    clearSessionCookie(res);
 
     // DELETE THE ACCOUNTS ASSOCIATED WITH THE USER
     await deleteCustomerVendorAccounts(accounts);

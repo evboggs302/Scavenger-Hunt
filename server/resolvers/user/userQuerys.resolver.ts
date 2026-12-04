@@ -12,9 +12,9 @@ const resolver: Resolvers = {
       { operation: { name } }
     ) => {
       const doc = await TokenModel.findOne({ token })
-        .select({ issuedToUser: 1 })
+        .select({ issuedToUser: 1, expireAt: 1 })
         .exec();
-      if (!doc) {
+      if (!doc || doc.expireAt.getTime() <= Date.now()) {
         return throwResolutionError({
           location: name?.value,
           message: "Token does not exist.",

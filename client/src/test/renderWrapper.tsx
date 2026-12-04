@@ -8,7 +8,6 @@ import {
 import { AppMUIProviders } from "@lib/context/AppMUIProviders";
 import { ClueQryContextProvider } from "@lib/context/ClueContext";
 import { HuntQryContextProvider } from "@lib/context/HuntContext";
-import { TokenContextProvider } from "@lib/context/TokenContext";
 import { UserQryContextProvider } from "@lib/context/UserContext";
 import { ApolloClientProvider } from "@apolloClient/apolloClient";
 
@@ -46,13 +45,11 @@ export const renderWrapper = async (
         element: (
           <ApolloClientProvider>
             <AppMUIProviders>
-              <TokenContextProvider>
-                <UserQryContextProvider>
-                  <HuntQryContextProvider>
-                    <ClueQryContextProvider>{ui}</ClueQryContextProvider>
-                  </HuntQryContextProvider>
-                </UserQryContextProvider>
-              </TokenContextProvider>
+              <UserQryContextProvider>
+                <HuntQryContextProvider>
+                  <ClueQryContextProvider>{ui}</ClueQryContextProvider>
+                </HuntQryContextProvider>
+              </UserQryContextProvider>
             </AppMUIProviders>
           </ApolloClientProvider>
         ),

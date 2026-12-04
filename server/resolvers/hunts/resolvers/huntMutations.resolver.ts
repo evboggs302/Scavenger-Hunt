@@ -8,6 +8,7 @@ import {
   throwResolutionError,
   throwServerError,
 } from "@utils/apolloErrorHandlers";
+import { assertHuntAccess } from "@utils/authz/assertHuntAccess";
 import { activateHunt } from "../activateHunt";
 import { markHuntComplete } from "../markHuntComplete";
 import { updateHunt } from "../updateHunt";
@@ -54,9 +55,11 @@ const resolver: Resolvers = {
     deleteHuntById: async (
       _parent: unknown,
       { id },
-      _ctxt,
+      { user },
       { operation: { name } }
     ) => {
+      await assertHuntAccess(id, user._id, name?.value);
+
       try {
         const hunt_id = createBsonObjectId(id);
         const teamsIDs = (await TeamModel.find({ hunt_id }, "_id").exec()).map(

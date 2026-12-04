@@ -1,13 +1,30 @@
 import { HuntModel } from "@models/hunts";
 import { ClueModel } from "@models/clues";
 import { TeamModel } from "@models/teams";
-import { Hunt, Resolvers } from "@generated/graphql";
+import {
+  FilterSource,
+  Hunt,
+  Resolvers,
+  type ResultsFilters,
+} from "@generated/graphql";
 import { returnedItems } from "@utils/transforms/returnedItems";
 import { createBsonObjectId } from "@utils/transforms/createBsonObjectId";
-import {
-  throwResolutionError,
-  throwServerError,
-} from "@utils/apolloErrorHandlers";
+import { throwServerError } from "@utils/apolloErrorHandlers";
+import { assertHuntAccess } from "@utils/authz/assertHuntAccess";
+import { objectIdConstraint } from "@resolvers/results/resultsFilters";
+
+type WithResultsFilters = {
+  resultsFilters?: ResultsFilters[] | null;
+};
+
+const idConstraint = (parent: WithResultsFilters, source: FilterSource) => {
+  if (!parent.resultsFilters) return {};
+
+  const constraint = objectIdConstraint(parent.resultsFilters, source);
+  if (!constraint.active) return {};
+
+  return { _id: { $in: constraint.ids } };
+};
 
 const resolver: Resolvers = {
   Query: {
@@ -34,19 +51,12 @@ const resolver: Resolvers = {
     getHunt: async (
       _parent: unknown,
       { id },
-      _ctxt,
+      { user },
       { operation: { name } }
     ) => {
+      const hunt = await assertHuntAccess(id, user._id, name?.value);
+
       try {
-        const hunt = await HuntModel.findById(id).exec();
-
-        if (!hunt) {
-          return throwResolutionError({
-            location: name?.value,
-            message: "Unable to find hunt.",
-          });
-        }
-
         return hunt.transformWithTypename();
       } catch (err) {
         return throwServerError({
@@ -82,17 +92,41 @@ const resolver: Resolvers = {
     },
   },
   Hunt: {
-    clues: async (parent: Hunt) => {
+    clues: async (parent: Hunt & WithResultsFilters) => {
       const h_id = createBsonObjectId(parent._id);
-      return await ClueModel.find({
+      const clues = await ClueModel.find({
         hunt_id: h_id,
+        ...idConstraint(parent, FilterSource.Clue),
+      })
+        .sort({ order_number: 1 })
+        .exec();
+
+      if (!parent.resultsFilters) return clues;
+
+      return clues.map((clue) => {
+        const payload = {
+          ...clue.transformWithTypename(),
+          __typename: "CluePayload" as const,
+        };
+        return Object.assign(payload, {
+          resultsFilters: parent.resultsFilters,
+        });
       });
     },
-    teams: async (parent: Hunt) => {
+    teams: async (parent: Hunt & WithResultsFilters) => {
       const h_id = createBsonObjectId(parent._id);
-      return await TeamModel.find({
+      const teams = await TeamModel.find({
         hunt_id: h_id,
-      });
+        ...idConstraint(parent, FilterSource.Team),
+      }).exec();
+
+      if (!parent.resultsFilters) return teams;
+
+      return teams.map((team) =>
+        Object.assign(team.transformWithTypename(), {
+          resultsFilters: parent.resultsFilters,
+        })
+      );
     },
   },
 };
