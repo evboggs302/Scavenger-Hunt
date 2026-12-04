@@ -10,6 +10,7 @@ import { expressMiddleware } from "@apollo/server/express4";
 import { ApolloServerPluginDrainHttpServer } from "@apollo/server/plugin/drainHttpServer";
 import { apolloServerMiddlewareOptions } from "@utils/serverSetup/apolloServerMiddlewareOptions";
 import { responseController } from "@controllers/responseController";
+import { verifyTwilioWebhookSignature } from "@utils/twilioActions/verifyTwilioWebhookSignature";
 
 import { WebSocketServer } from "ws";
 import { useServer } from "graphql-ws/use/ws";
@@ -87,7 +88,16 @@ export const startServer = async (
   );
 
   // RECEIVE TWILIO SMS
-  app.post("/twilio/sms", findActiveTeamByDevice, saveSMS, saveMMS);
+  // Twilio posts application/x-www-form-urlencoded. Parse it on this route
+  // only, then verify the signature before any response is written.
+  app.post(
+    "/twilio/sms",
+    express.urlencoded({ extended: false }),
+    verifyTwilioWebhookSignature,
+    findActiveTeamByDevice,
+    saveSMS,
+    saveMMS
+  );
 
   try {
     await mongoose.connect(MongoUri);
