@@ -2,6 +2,8 @@ import { Team } from "@generated/graphql";
 import { faker } from "@faker-js/faker";
 import { hexadecimalStr } from "./createHexadecimal";
 
+faker.seed(42);
+
 export const generateTeams = (
   number: number = 1,
   hunt_id: string = hexadecimalStr()

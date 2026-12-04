@@ -4,6 +4,8 @@ import { generateTeams } from "./generateTeams";
 import { hexadecimalStr } from "./createHexadecimal";
 import { generateClues } from "./generateClues";
 
+faker.seed(42);
+
 type FullHunt = Required<Hunt> & {
   teams: Team[];
   clues: CluePayload[];

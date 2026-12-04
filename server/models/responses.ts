@@ -27,12 +27,12 @@ export const responseSchema = new Schema(
       ref: "Clue",
       required: true,
     },
-    response_txt: {
+    content: {
       type: String,
       required: true,
       trim: true,
     },
-    response_img: Mixed, // either String or [String]
+    image: Mixed, // either String or [String]
     time_received: {
       type: Date,
       required: true,

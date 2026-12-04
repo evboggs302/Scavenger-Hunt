@@ -85,14 +85,22 @@ export const activateHunt: MutationResolvers["activateHunt"] = async (
      * SEND FIRST CLUE USING TWILIO
      */
     await Promise.all([
+      await updateHuntBalance(hunt_id, "provision"),
       ...teams.map((tm) =>
-        twilioClient.messages.create({
-          body: `CLUE: ${firstClue.description}`,
-          from: updatedHunt.twilio_number,
-          to: tm.device_number,
-        })
+        twilioClient.messages
+          .create({
+            body: `CLUE: ${firstClue.description}`,
+            from: updatedHunt.twilio_number,
+            to: tm.device_number,
+          })
+          .then(
+            async () =>
+              await TeamModel.updateOne(
+                { _id: tm._id },
+                { $push: { sent_clue_timeStamps: { clueId: firstClue._id } } }
+              )
+          )
       ),
-      updateHuntBalance(hunt_id, "provision"),
       updateHuntBalance(hunt_id, "sms", teams.length),
     ]).catch((reason) => {
       return throwServerError({

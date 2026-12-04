@@ -68,7 +68,7 @@ export const responseController: Record<string, RequestHandler> = {
         _id: createBsonObjectId(),
         clue_id: c_id,
         team_id: t_id,
-        response_txt: Body.length ? Body : " ",
+        content: Body.length ? Body : " ",
         time_received: timeStamp,
       });
 
@@ -102,7 +102,7 @@ export const responseController: Record<string, RequestHandler> = {
         _id: createBsonObjectId(),
         team_id: t_id,
         clue_id: c_id,
-        response_txt: Body.length ? Body : " ",
+        content: Body.length ? Body : " ",
         response_img: media,
         time_received: timeStamp,
       });

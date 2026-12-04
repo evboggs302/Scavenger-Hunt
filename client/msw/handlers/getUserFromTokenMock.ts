@@ -3,6 +3,8 @@ import { GetUserFromTokenDocument } from "@generated/graphql";
 import { faker } from "@faker-js/faker";
 import { hexadecimalStr } from "@msw/utils/createHexadecimal";
 
+faker.seed(42);
+
 const user_id = hexadecimalStr();
 
 export const getUserFromTokenMock = graphql.query(

@@ -116,7 +116,7 @@ describe("CreateHuntDialog", () => {
       expect(startDatePicker).toHaveValue(startDateFormatted);
     });
 
-    it.fails("INVALID", async () => {
+    it("INVALID", async () => {
       const checkbox = getByTestId("create-hunt-multiple-days");
       expect(checkbox).toBeInTheDocument();
       expect(checkbox).not.toBeChecked();
@@ -165,7 +165,7 @@ describe("CreateHuntDialog", () => {
       expect(endDatePicker).toHaveValue(endDateFormatted);
     });
 
-    it.fails("INVALID", async () => {
+    it("INVALID", async () => {
       const checkbox = getByTestId("create-hunt-multiple-days");
       expect(checkbox).toBeInTheDocument();
 

@@ -340,10 +340,10 @@ export type ResponsePayload = {
   __typename: 'ResponsePayload';
   _id: Scalars['ID']['output'];
   clue_id: Scalars['String']['output'];
+  content?: Maybe<Scalars['String']['output']>;
   correct?: Maybe<Scalars['Boolean']['output']>;
   hint_sent?: Maybe<Scalars['Boolean']['output']>;
-  response_img?: Maybe<Array<Scalars['String']['output']>>;
-  response_txt?: Maybe<Scalars['String']['output']>;
+  image?: Maybe<Array<Scalars['String']['output']>>;
   team_id: Scalars['String']['output'];
   time_received: Scalars['String']['output'];
 };
@@ -788,10 +788,10 @@ export type QueryResolvers<ContextType = ApolloServerContext, ParentType extends
 export type ResponsePayloadResolvers<ContextType = ApolloServerContext, ParentType extends ResolversParentTypes['ResponsePayload'] = ResolversParentTypes['ResponsePayload']> = ResolversObject<{
   _id?: Resolver<ResolversTypes['ID'], ParentType, ContextType>;
   clue_id?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
+  content?: Resolver<Maybe<ResolversTypes['String']>, ParentType, ContextType>;
   correct?: Resolver<Maybe<ResolversTypes['Boolean']>, ParentType, ContextType>;
   hint_sent?: Resolver<Maybe<ResolversTypes['Boolean']>, ParentType, ContextType>;
-  response_img?: Resolver<Maybe<Array<ResolversTypes['String']>>, ParentType, ContextType>;
-  response_txt?: Resolver<Maybe<ResolversTypes['String']>, ParentType, ContextType>;
+  image?: Resolver<Maybe<Array<ResolversTypes['String']>>, ParentType, ContextType>;
   team_id?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
   time_received?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
   __isTypeOf?: IsTypeOfResolverFn<ParentType, ContextType>;

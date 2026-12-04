@@ -3,6 +3,8 @@ import { CluePayload, ResponsePayload } from "@generated/graphql";
 import { generateResponses } from "./generateResponses";
 import { hexadecimalStr } from "./createHexadecimal";
 
+faker.seed(42);
+
 type FullClue = Required<CluePayload> & {
   responses: ResponsePayload[];
 };

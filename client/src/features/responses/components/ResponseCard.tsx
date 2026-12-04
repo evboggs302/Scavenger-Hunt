@@ -14,15 +14,7 @@ import dayjs from "dayjs";
 type ResponseCardProps = { response: ResponsePayload };
 
 export const ResponseCard = ({
-  response: {
-    _id,
-    clue_id,
-    correct,
-    time_received,
-    team_id,
-    response_img,
-    response_txt,
-  },
+  response: { _id, clue_id, correct, time_received, team_id, image, content },
 }: ResponseCardProps) => {
   const { data: huntData } = useHuntContext();
   const { data: clueData } = useClueContext();
@@ -41,21 +33,21 @@ export const ResponseCard = ({
 
   return (
     <Card sx={{ maxWidth: "360px", margin: "10px 5px" }}>
-      {response_img &&
-        response_img.map((img) => (
+      {image &&
+        image.map((img) => (
           <CardMedia key={img} component="img" height="140" image={img} />
         ))}
       <CardContent>
         <Typography gutterBottom variant="subtitle2" component="div">
           {clue?.description}
         </Typography>
-        {response_txt && (
+        {content && (
           <Typography
             gutterBottom
             variant="body1"
             sx={{ color: "text.secondary" }}
           >
-            Response: {response_txt}
+            Response: {content}
           </Typography>
         )}
         <Typography gutterBottom variant="body2">

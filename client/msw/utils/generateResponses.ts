@@ -3,6 +3,8 @@ import { ResponsePayload } from "@generated/graphql";
 import dayjs from "dayjs";
 import { hexadecimalStr } from "./createHexadecimal";
 
+faker.seed(42);
+
 export const generateResponses = (
   number: number = 1,
   clue_id: string = hexadecimalStr(),
@@ -18,8 +20,8 @@ export const generateResponses = (
       time_received: faker.date.recent({ days: 3 }).toISOString(),
       correct: faker.datatype.boolean(),
       hint_sent: faker.datatype.boolean(),
-      response_txt: faker.lorem.words(),
-      response_img: [faker.image.urlLoremFlickr()],
+      content: faker.lorem.words(),
+      image: [faker.image.urlLoremFlickr()],
     });
   }
 

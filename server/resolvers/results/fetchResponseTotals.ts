@@ -6,6 +6,10 @@ type FetchResponseTotalsArg = {
   huntId: string;
 };
 
+/**
+ * Fetch the TOTAL_RESPONSES based on the provided the FILTERS and the HUNT_ID
+ * @returns Total number of responses
+ */
 export const fetchResponseTotals = async ({
   filters,
   huntId,

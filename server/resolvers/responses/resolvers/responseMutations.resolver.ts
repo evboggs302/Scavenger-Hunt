@@ -26,7 +26,7 @@ const resolver: Resolvers = {
         } = await markResponseCorrect(id);
 
         if (next_clue) {
-          const { description, order_number } = next_clue;
+          const { description, order_number, _id } = next_clue;
 
           await twilioClient.messages.create({
             body: `${description}`,
@@ -35,7 +35,8 @@ const resolver: Resolvers = {
           });
 
           await TeamModel.findByIdAndUpdate(team_id, {
-            last_clue_sent: order_number,
+            $set: { last_clue_sent: order_number },
+            $push: { sent_clue_timeStamps: { clueId: _id } },
           }).exec();
         } else {
           await twilioClient.messages.create({

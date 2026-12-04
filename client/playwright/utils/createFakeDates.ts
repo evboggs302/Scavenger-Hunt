@@ -1,5 +1,7 @@
 import { faker } from "@faker-js/faker";
 
+faker.seed(42);
+
 export const createFakeDates = (startOffsetDays: number = 1) => {
   const fakeStart = faker.date
     .soon({ days: startOffsetDays })
