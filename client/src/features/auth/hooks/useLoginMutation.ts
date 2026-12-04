@@ -5,15 +5,13 @@ import {
   type LoginUserMutationVariables,
 } from "@generated/graphql";
 import { useNavigate } from "react-router";
-import { useTokenContext } from "@lib/context/TokenContext";
+import { restartWebSocket } from "@apolloClient/webSocketLink";
 
 export const useLoginMutation = () => {
   const navigate = useNavigate();
-  const { setToken } = useTokenContext();
   const [loginUser, result] = useMutation(LoginUserDocument, {
-    onCompleted: ({ login }) => {
-      localStorage.setItem("BEARER_TOKEN", login.token);
-      setToken(login.token);
+    onCompleted: () => {
+      restartWebSocket();
       navigate("/app");
     },
   });

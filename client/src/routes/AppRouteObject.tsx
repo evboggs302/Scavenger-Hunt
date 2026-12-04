@@ -1,6 +1,5 @@
 import { Navigate } from "react-router";
 import { ErrorBoundary } from "react-error-boundary";
-import { useTokenContext } from "@lib/context/TokenContext";
 import { ErrorFallback } from "@lib/components/ErrorFallback/ErrorFallback";
 import { BaseApp } from "@pages/baseApp/components/BaseApp";
 import { HomePage } from "@pages/home/components/HomePage";
@@ -9,13 +8,20 @@ import { HuntDashboardRouteObject } from "./HuntDashboardRouteObject";
 import Box from "@mui/material/Box";
 import { SettingsPage } from "@pages/settings/SettingsPage";
 import { AccountsPage } from "@pages/account/components/AccountsPage";
+import {
+  UserQryContextProvider,
+  useUserContext,
+} from "@lib/context/UserContext";
 
-const ProtectedBaseApp = () => {
-  const { token } = useTokenContext();
+const AuthenticatedApp = () => {
+  const { data, loading, error } = useUserContext();
 
-  if (!token || token?.length === 0) {
-    localStorage.removeItem("BEARER_TOKEN");
-    return <Navigate to="/" replace />;
+  if (loading && !data?.user) {
+    return null;
+  }
+
+  if (error || !data?.user) {
+    return <Navigate to="/login" replace />;
   }
 
   return (
@@ -31,6 +37,12 @@ const ProtectedBaseApp = () => {
     </ErrorBoundary>
   );
 };
+
+const ProtectedBaseApp = () => (
+  <UserQryContextProvider>
+    <AuthenticatedApp />
+  </UserQryContextProvider>
+);
 
 export const AppRouteObject = {
   path: "app",

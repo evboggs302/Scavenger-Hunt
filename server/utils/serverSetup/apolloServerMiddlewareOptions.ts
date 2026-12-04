@@ -1,61 +1,67 @@
-import { getUserFromToken } from "@utils/jwt";
-import { TokenModel } from "@models/token_storage";
+import { AccountModel } from "@models/accounts";
 import { AuthenticationError } from "@utils/apolloErrorHandlers";
+import { loadSessionById, readSessionId } from "@utils/session";
+import { createBsonObjectId } from "@utils/transforms/createBsonObjectId";
 
 import type { ExpressMiddlewareOptions } from "@apollo/server/express4";
 import type { ApolloServerContext } from "@/types/ApolloServerContextType";
 import type { UserPayload } from "@generated/graphql";
 import type { AccountDocument } from "@models/accounts";
-import { createBsonObjectId } from "@utils/transforms/createBsonObjectId";
-import { AccountModel } from "@models/accounts";
+
+const PUBLIC_OPERATIONS = [
+  "RegisterUser",
+  "UsernameExists",
+  "LoginUser",
+  "EmailExists",
+];
 
 export const apolloServerMiddlewareOptions: ExpressMiddlewareOptions<ApolloServerContext> =
   {
-    context: async ({ req }) => {
-      if (
-        ["RegisterUser", "UsernameExists", "LoginUser", "EmailExists"].includes(
-          req.body.operationName
-        )
-      ) {
+    context: async ({ req, res }) => {
+      if (PUBLIC_OPERATIONS.includes(req.body?.operationName)) {
         return {
           req,
+          res,
           token: "",
           user: {} as UserPayload,
           accounts: {} as AccountDocument,
         };
-      } else if (!req.headers.authorization) {
+      }
+
+      const sessionId = readSessionId(req.headers.cookie);
+      if (!sessionId) {
         return AuthenticationError({
           message: "You are not authorized.",
           location: "ServerMiddleware",
         });
-      } else {
-        const tokenHeader = req.headers.authorization;
-        const token = tokenHeader.replace("Bearer ", "");
-        const tokenExists = await TokenModel.findOne({
-          token,
-        }).exec();
-
-        const user = await getUserFromToken(token);
-        if (!tokenExists || !user) {
-          return AuthenticationError({
-            message:
-              "Expired or invalid token. If you have an account, please try logging back in.",
-            location: "ServerMiddleware",
-          });
-        }
-
-        const acct_id = createBsonObjectId(user.account);
-        const accounts = await AccountModel.findById(acct_id);
-
-        if (!accounts) {
-          return AuthenticationError({
-            message:
-              "There was a problem locating your account information. Please reach out to the sites admin.",
-            location: "ServerMiddleware",
-          });
-        }
-
-        return { req, token, user, accounts };
       }
+
+      const session = await loadSessionById(sessionId);
+      if (!session) {
+        return AuthenticationError({
+          message:
+            "Expired or invalid token. If you have an account, please try logging back in.",
+          location: "ServerMiddleware",
+        });
+      }
+
+      const acct_id = createBsonObjectId(session.user.account);
+      const accounts = await AccountModel.findById(acct_id);
+
+      if (!accounts) {
+        return AuthenticationError({
+          message:
+            "There was a problem locating your account information. Please reach out to the sites admin.",
+          location: "ServerMiddleware",
+        });
+      }
+
+      return {
+        req,
+        res,
+        token: session.token,
+        user: session.user,
+        accounts,
+      };
     },
   };
