@@ -91,9 +91,6 @@ MONGO_URI=< constructed with MongoDB details >
 SESSION_SECRET=< randomly button smash a long value >
 PORT=< 5 digit number >
 
-JWT_SECRET=< randomly button smash a long value >
 ACCESS_TOKEN_SECRET=< randomly button smash a long value >
 ACCESS_TOKEN_DURATION=1d
-REFRESH_TOKEN_SECRET=< randomly button smash a long value >
-REFRESH_TOKEN_DURATION=14d
 ```
