@@ -88,7 +88,7 @@ export const activateHunt: MutationResolvers["activateHunt"] = async (
      * SEND FIRST CLUE USING TWILIO
      */
     await Promise.all([
-      await updateHuntBalance(hunt_id, "provision"),
+      updateHuntBalance(hunt_id, "provision"),
       ...teams.map((tm) =>
         twilioClient.messages
           .create({

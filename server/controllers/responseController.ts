@@ -103,7 +103,7 @@ export const responseController: Record<string, RequestHandler> = {
         team_id: t_id,
         clue_id: c_id,
         content: Body.length ? Body : " ",
-        response_img: media,
+        image: media,
         time_received: timeStamp,
       });
 

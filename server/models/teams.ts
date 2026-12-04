@@ -4,7 +4,10 @@ const { ObjectId } = Schema.Types;
 
 const SentClueSchema = new Schema(
   {
-    clueId: ObjectId!,
+    clueId: {
+      type: ObjectId,
+      required: true,
+    },
   },
   {
     timestamps: true,
