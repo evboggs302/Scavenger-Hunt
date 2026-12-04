@@ -10,13 +10,16 @@ import { ClueModel } from "@models/clues";
 import { fetchNewNumber } from "@utils/twilioActions/fetchNewNumber";
 import { twilioClient } from "@utils/twilioClient";
 import { updateHuntBalance } from "../responses/updateHuntBalance";
+import { assertHuntAccess } from "@utils/authz/assertHuntAccess";
 
 export const activateHunt: MutationResolvers["activateHunt"] = async (
   _parent: unknown,
   { id },
-  { accounts: { twilio_account_sid } },
+  { accounts: { twilio_account_sid }, user },
   { operation: { name } }
 ) => {
+  await assertHuntAccess(id, user._id, name?.value);
+
   let hunt: HuntDocType | null = null;
   try {
     const hunt_id = createBsonObjectId(id);

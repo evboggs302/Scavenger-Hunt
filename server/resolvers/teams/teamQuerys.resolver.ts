@@ -6,25 +6,37 @@ import {
   throwResolutionError,
   throwServerError,
 } from "@utils/apolloErrorHandlers";
+import {
+  assertHuntAccess,
+  assertTeamHuntAccess,
+} from "@utils/authz/assertHuntAccess";
 
 const resolver: Resolvers = {
   Query: {
-    getTeamsByHuntId: async (_parent: unknown, { h_id }) => {
+    getTeamsByHuntId: async (
+      _parent: unknown,
+      { h_id },
+      { user },
+      { operation: { name } }
+    ) => {
+      await assertHuntAccess(h_id, user._id, name?.value);
       const hunt_id = createBsonObjectId(h_id);
       return await TeamModel.find({ hunt_id });
     },
     getTeam: async (
       _parent: unknown,
       { id },
-      _ctxt,
+      { user },
       { operation: { name } }
     ) => {
+      await assertTeamHuntAccess(id, user._id, name?.value);
+
       try {
         const team = await TeamModel.findById(id);
 
         if (!team) {
           return throwResolutionError({
-            message: "Failed to find the specified team.",
+            message: "Unable to find hunt.",
             location: name?.value,
           });
         }

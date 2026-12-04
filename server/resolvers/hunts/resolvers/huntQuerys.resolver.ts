@@ -9,10 +9,8 @@ import {
 } from "@generated/graphql";
 import { returnedItems } from "@utils/transforms/returnedItems";
 import { createBsonObjectId } from "@utils/transforms/createBsonObjectId";
-import {
-  throwResolutionError,
-  throwServerError,
-} from "@utils/apolloErrorHandlers";
+import { throwServerError } from "@utils/apolloErrorHandlers";
+import { assertHuntAccess } from "@utils/authz/assertHuntAccess";
 import { objectIdConstraint } from "@resolvers/results/resultsFilters";
 
 type WithResultsFilters = {
@@ -53,19 +51,12 @@ const resolver: Resolvers = {
     getHunt: async (
       _parent: unknown,
       { id },
-      _ctxt,
+      { user },
       { operation: { name } }
     ) => {
+      const hunt = await assertHuntAccess(id, user._id, name?.value);
+
       try {
-        const hunt = await HuntModel.findById(id).exec();
-
-        if (!hunt) {
-          return throwResolutionError({
-            location: name?.value,
-            message: "Unable to find hunt.",
-          });
-        }
-
         return hunt.transformWithTypename();
       } catch (err) {
         return throwServerError({

@@ -5,6 +5,7 @@ import {
   throwServerError,
 } from "@utils/apolloErrorHandlers";
 import { createBsonObjectId } from "@utils/transforms/createBsonObjectId";
+import { assertHuntAccess } from "@utils/authz/assertHuntAccess";
 
 export const updateHunt: MutationResolvers["updateHunt"] = async (
   _parent: unknown,
@@ -17,9 +18,11 @@ export const updateHunt: MutationResolvers["updateHunt"] = async (
       recall_message: newRecall,
     },
   },
-  _ctxt,
+  { user },
   { operation: { name } }
 ) => {
+  await assertHuntAccess(hunt_id, user._id, name?.value);
+
   try {
     const _id = createBsonObjectId(hunt_id);
 

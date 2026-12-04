@@ -6,15 +6,21 @@ import {
   throwResolutionError,
   throwServerError,
 } from "@utils/apolloErrorHandlers";
+import {
+  assertClueHuntAccess,
+  assertHuntAccess,
+} from "@utils/authz/assertHuntAccess";
 
 const resolver: Resolvers = {
   Mutation: {
     createClues: async (
       _parent: unknown,
       { input: { cluesList, h_id } },
-      _ctxt,
+      { user },
       { operation: { name } }
     ) => {
+      await assertHuntAccess(h_id, user._id, name?.value);
+
       try {
         const hunt_id = createBsonObjectId(h_id);
 
@@ -57,9 +63,11 @@ const resolver: Resolvers = {
     updateClueDescription: async (
       _parent: unknown,
       { input: { clue_id, newDescription } },
-      _ctxt,
+      { user },
       { operation: { name } }
     ) => {
+      await assertClueHuntAccess(clue_id, user._id, name?.value);
+
       try {
         const _id = createBsonObjectId(clue_id);
         const updatedClue = await ClueModel.findOneAndUpdate(
@@ -87,15 +95,17 @@ const resolver: Resolvers = {
     updateClueOrder: async (
       _parent: unknown,
       { input: { hunt_id: h_id, newOrder } },
-      _ctxt,
+      { user },
       { operation: { name } }
     ) => {
+      await assertHuntAccess(h_id, user._id, name?.value);
+
       try {
         const hunt_id = createBsonObjectId(h_id);
         const bulkWriteArr = newOrder.map((id, index) => {
           return {
             updateOne: {
-              filter: { _id: createBsonObjectId(id) },
+              filter: { _id: createBsonObjectId(id), hunt_id },
               update: { $set: { order_number: index + 1 } },
             },
           };
@@ -118,9 +128,11 @@ const resolver: Resolvers = {
     deleteClueById: async (
       _parent: unknown,
       { clue_id },
-      _ctxt,
+      { user },
       { operation: { name } }
     ) => {
+      await assertClueHuntAccess(clue_id, user._id, name?.value);
+
       try {
         const _id = createBsonObjectId(clue_id);
         const clue = await ClueModel.findById(_id).exec();
@@ -165,9 +177,11 @@ const resolver: Resolvers = {
     deleteAllCluesByHuntId: async (
       _parent: unknown,
       { hunt_id },
-      _ctxt,
+      { user },
       { operation: { name } }
     ) => {
+      await assertHuntAccess(hunt_id, user._id, name?.value);
+
       try {
         const _id = createBsonObjectId(hunt_id);
         const { deletedCount } = await ClueModel.deleteMany({

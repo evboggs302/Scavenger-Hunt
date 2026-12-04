@@ -6,11 +6,8 @@ import {
   type ResultsFilters,
   type Team,
 } from "@generated/graphql";
-import { HuntModel } from "@models/hunts";
-import {
-  throwResolutionError,
-  throwServerError,
-} from "@utils/apolloErrorHandlers";
+import { throwServerError } from "@utils/apolloErrorHandlers";
+import { assertHuntAccess } from "@utils/authz/assertHuntAccess";
 import { calculateAverageResponseTime } from "./calculateAverageResponseTime";
 import { calculateRejectionRate } from "./calculateRejectionRate";
 import { fetchResponseTotals } from "./fetchResponseTotals";
@@ -49,19 +46,12 @@ const resolver: Resolvers = {
     getResults: async (
       _parent: unknown,
       { hunt_id, filters },
-      _ctxt,
+      { user },
       { operation: { name } }
     ) => {
+      const hunt = await assertHuntAccess(hunt_id, user._id, name?.value);
+
       try {
-        const hunt = await HuntModel.findById(hunt_id).exec();
-
-        if (!hunt) {
-          return throwResolutionError({
-            location: name?.value,
-            message: "Unable to find hunt.",
-          });
-        }
-
         // Child team/clue resolvers read resultsFilters off this parent so the
         // lists and nested analytics use the same filters as the hunt summary.
         const huntWithFilters = {
