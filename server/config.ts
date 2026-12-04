@@ -12,11 +12,8 @@ type ENV = {
   SERVER_TWILIO_WEBHOOK_URL: string | undefined;
   STRIPE_SECRET_KEY: string | undefined;
   PORT: number | undefined;
-  JWT_SECRET: string | undefined;
   ACCESS_TOKEN_SECRET: string | undefined;
-  REFRESH_TOKEN_SECRET: string | undefined;
   ACCESS_TOKEN_DURATION: string | undefined;
-  REFRESH_TOKEN_DURATION: string | undefined;
 };
 
 type Config = {
@@ -30,12 +27,9 @@ type Config = {
   STRIPE_SECRET_KEY: string;
   CLIENT_URL: string;
   PORT: number;
-  JWT_SECRET: Secret;
   SERVER_URL: string;
   ACCESS_TOKEN_SECRET: Secret;
-  REFRESH_TOKEN_SECRET: Secret;
   ACCESS_TOKEN_DURATION: string;
-  REFRESH_TOKEN_DURATION: string;
 };
 
 // Parsing the env file.
@@ -53,11 +47,8 @@ const getConfig = (): ENV => {
     SERVER_URL_SUBSCRIPTION: process.env.SERVER_URL_SUBSCRIPTION,
     SERVER_TWILIO_WEBHOOK_URL: process.env.SERVER_TWILIO_WEBHOOK_URL,
     STRIPE_SECRET_KEY: process.env.STRIPE_SECRET_KEY,
-    JWT_SECRET: process.env.JWT_SECRET,
     ACCESS_TOKEN_SECRET: process.env.ACCESS_TOKEN_SECRET,
-    REFRESH_TOKEN_SECRET: process.env.REFRESH_TOKEN_SECRET,
     ACCESS_TOKEN_DURATION: process.env.ACCESS_TOKEN_DURATION,
-    REFRESH_TOKEN_DURATION: process.env.REFRESH_TOKEN_DURATION,
     ...process.env,
   };
 };
