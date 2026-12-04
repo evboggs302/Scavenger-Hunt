@@ -3,15 +3,18 @@ import { ResponseModel } from "@models/responses";
 import { CluePayload, Resolvers } from "@generated/graphql";
 import { createBsonObjectId } from "@utils/transforms/createBsonObjectId";
 import { throwServerError } from "@utils/apolloErrorHandlers";
+import { assertHuntAccess } from "@utils/authz/assertHuntAccess";
 
 const resolver: Resolvers = {
   Query: {
     getCluesByHuntId: async (
       _parent: unknown,
       { id },
-      _ctxt,
+      { user },
       { operation: { name } }
     ) => {
+      await assertHuntAccess(id, user._id, name?.value);
+
       try {
         const hunt_id = createBsonObjectId(id);
 

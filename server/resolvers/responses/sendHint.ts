@@ -9,6 +9,10 @@ import {
 import { createBsonObjectId } from "@utils/transforms/createBsonObjectId";
 import { twilioClient } from "@utils/twilioClient";
 import { updateHuntBalance } from "./updateHuntBalance";
+import {
+  assertResponseHuntAccess,
+  assertTeamHuntAccess,
+} from "@utils/authz/assertHuntAccess";
 
 type TeamHuntAggregate = {
   _id: Types.ObjectId;
@@ -20,9 +24,12 @@ type TeamHuntAggregate = {
 export const sendHint: MutationResolvers["sendHint"] = async (
   _parent,
   { input: { response_id, team_id, hint_body } },
-  _ctxt,
+  { user },
   { operation: { name } }
 ) => {
+  await assertResponseHuntAccess(response_id, user._id, name?.value);
+  await assertTeamHuntAccess(team_id, user._id, name?.value);
+
   try {
     const t_id = createBsonObjectId(team_id);
     const r_id = createBsonObjectId(response_id);
