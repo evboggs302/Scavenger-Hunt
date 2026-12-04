@@ -3,8 +3,8 @@ fragment Response on ResponsePayload {
   clue_id
   team_id
   time_received
-  response_txt
-  response_img
+  content
+  image
   correct
   hint_sent
 }

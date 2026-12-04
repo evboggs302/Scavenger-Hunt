@@ -2,6 +2,8 @@ import { Locator, Page } from "@e2e/e2eTest";
 import { HuntPage } from "./HuntPageObject";
 import { faker } from "@faker-js/faker";
 
+faker.seed(42);
+
 export class HuntTeamsPage extends HuntPage {
   readonly createDialog: Locator;
   readonly updateDialog: Locator;

@@ -20,8 +20,8 @@ type ResponsePayload {
   clue_id: String!
   team_id: String!
   time_received: String!
-  response_txt: String
-  response_img: [String!]
+  content: String
+  image: [String!]
   correct: Boolean
   hint_sent: Boolean
 }

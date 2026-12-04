@@ -3,6 +3,8 @@ import { CreateHuntDocument } from "@generated/graphql";
 import { faker } from "@faker-js/faker";
 import { hexadecimalStr } from "@msw/utils/createHexadecimal";
 
+faker.seed(42);
+
 export const createHuntMock = graphql.mutation(
   CreateHuntDocument,
   async ({ variables: { name, start_date, end_date, recall_message } }) => {

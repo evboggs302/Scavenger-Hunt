@@ -1,6 +1,8 @@
 import { e2eTest, expect } from "@e2e/e2eTest";
 import { faker } from "@faker-js/faker";
 
+faker.seed(42);
+
 e2eTest.describe.serial("Teams page", () => {
   const phoneNumber = faker.phone.number({ style: "national" });
 

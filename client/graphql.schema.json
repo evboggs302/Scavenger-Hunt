@@ -2434,6 +2434,18 @@
             "deprecationReason": null
           },
           {
+            "name": "content",
+            "description": null,
+            "args": [],
+            "type": {
+              "kind": "SCALAR",
+              "name": "String",
+              "ofType": null
+            },
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
             "name": "correct",
             "description": null,
             "args": [],
@@ -2458,7 +2470,7 @@
             "deprecationReason": null
           },
           {
-            "name": "response_img",
+            "name": "image",
             "description": null,
             "args": [],
             "type": {
@@ -2473,18 +2485,6 @@
                   "ofType": null
                 }
               }
-            },
-            "isDeprecated": false,
-            "deprecationReason": null
-          },
-          {
-            "name": "response_txt",
-            "description": null,
-            "args": [],
-            "type": {
-              "kind": "SCALAR",
-              "name": "String",
-              "ofType": null
             },
             "isDeprecated": false,
             "deprecationReason": null

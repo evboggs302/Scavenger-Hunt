@@ -7,6 +7,10 @@ type CalculateAverageResponseTimeArg = {
   huntId: string;
 };
 
+/**
+ * Compare the SENT_CLUE_TIMESTAMPS with the REPONSES based on the provided the FILTERS and the HUNT_ID
+ * @returns Average response time in milliseconds
+ */
 export const calculateAverageResponseTime = async ({
   filters,
   huntId,

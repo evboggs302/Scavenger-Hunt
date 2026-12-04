@@ -2,6 +2,8 @@ import { e2eTest, expect } from "@e2e/e2eTest";
 import { createFakeDates } from "@e2e/utils/createFakeDates";
 import { faker } from "@faker-js/faker";
 
+faker.seed(42);
+
 e2eTest("Modify hunt info page", async ({ page, InfoPage, hunt }) => {
   const newName = faker.lorem.words(3);
   const { startDate, endDate } = createFakeDates();

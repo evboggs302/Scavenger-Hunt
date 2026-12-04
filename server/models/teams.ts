@@ -1,5 +1,19 @@
 import { Document, Schema, model } from "mongoose";
 
+const { ObjectId } = Schema.Types;
+
+const SentClueSchema = new Schema(
+  {
+    clueId: {
+      type: ObjectId,
+      required: true,
+    },
+  },
+  {
+    timestamps: true,
+  }
+);
+
 function stringifyTeam(doc: Document) {
   const obj = Object(doc.toObject());
   obj._id = obj._id.toString();
@@ -7,7 +21,6 @@ function stringifyTeam(doc: Document) {
   return obj;
 }
 
-const { ObjectId } = Schema.Types;
 const teamSchema = new Schema(
   {
     _id: {
@@ -28,13 +41,17 @@ const teamSchema = new Schema(
       type: String,
       required: true,
     },
+    recall_sent: {
+      type: Boolean,
+      default: false,
+    },
     last_clue_sent: {
       type: Number,
       default: 0,
     },
-    recall_sent: {
-      type: Boolean,
-      default: false,
+    sent_clue_timeStamps: {
+      type: [SentClueSchema],
+      default: [],
     },
   },
   {
