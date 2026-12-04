@@ -6,7 +6,6 @@ import {
   withRouter,
 } from "storybook-addon-remix-react-router";
 import { ApolloClientProvider } from "../src/apolloClient/apolloClient";
-import { TokenContextProvider } from "../src/lib/context/TokenContext";
 import { UserQryContextProvider } from "../src/lib/context/UserContext";
 import { HuntQryContextProvider } from "../src/lib/context/HuntContext";
 import { ClueQryContextProvider } from "../src/lib/context/ClueContext";
@@ -63,13 +62,11 @@ const ApolloClientContextDecorators: Decorator = (Story) => {
   return (
     <AppMUIProviders>
       <ApolloClientProvider>
-        <TokenContextProvider>
-          <UserQryContextProvider>
-            <HuntQryContextProvider>
-              <ClueQryContextProvider>{Story()}</ClueQryContextProvider>
-            </HuntQryContextProvider>
-          </UserQryContextProvider>
-        </TokenContextProvider>
+        <UserQryContextProvider>
+          <HuntQryContextProvider>
+            <ClueQryContextProvider>{Story()}</ClueQryContextProvider>
+          </HuntQryContextProvider>
+        </UserQryContextProvider>
       </ApolloClientProvider>
     </AppMUIProviders>
   );

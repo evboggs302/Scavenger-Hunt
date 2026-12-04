@@ -5,10 +5,10 @@ export type AnalyticsFieldPolicy = {
 	rejection_ratio?: FieldPolicy<any> | FieldReadFunction<any>,
 	total_responses?: FieldPolicy<any> | FieldReadFunction<any>
 };
-export type AuthPayloadKeySpecifier = ('_id' | 'token' | AuthPayloadKeySpecifier)[];
+export type AuthPayloadKeySpecifier = ('_id' | 'success' | AuthPayloadKeySpecifier)[];
 export type AuthPayloadFieldPolicy = {
 	_id?: FieldPolicy<any> | FieldReadFunction<any>,
-	token?: FieldPolicy<any> | FieldReadFunction<any>
+	success?: FieldPolicy<any> | FieldReadFunction<any>
 };
 export type CluePayloadKeySpecifier = ('_id' | 'analytics' | 'description' | 'hunt_id' | 'order_number' | 'responses' | CluePayloadKeySpecifier)[];
 export type CluePayloadFieldPolicy = {

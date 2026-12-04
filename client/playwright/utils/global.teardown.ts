@@ -11,7 +11,7 @@ teardown("Teardown", async ({ username, browser }) => {
       `.auth/${username}.json`
     );
 
-    // Follow the logout process to ensure the user is logged out and the JWT token is cleared
+    // Log out so the server clears the session cookie.
     const page = await browser.newPage({ storageState: fileName });
     await page.goto(`${process.env.CLIENT_URL}/app`, { timeout: 120_000 });
     await page.getByTestId("open-additional-options").click();

@@ -1,41 +1,46 @@
-import { ServerOptions } from "graphql-ws";
-import { TokenModel } from "../../models/token_storage";
-import { AuthenticationError } from "../../utils/apolloErrorHandlers";
-import { getUserFromToken } from "../../utils/jwt";
-import { UserPayload } from "generated/graphql";
+import type { IncomingMessage } from "http";
+import type { ServerOptions } from "graphql-ws";
+import { AuthenticationError } from "../apolloErrorHandlers";
+import { loadSessionById, readSessionId } from "../session";
+import type { UserPayload } from "@generated/graphql";
 
 export type SubscriptionContext = {
   user: UserPayload;
+  /** SHA-256 hash of the session cookie. Never the raw session id. */
   token: string;
 };
 
-export const createSubscriptionContext: ServerOptions["context"] = async (
-  {
-    connectionParams,
-  }: {
-    connectionParams: { authentication: string };
+const cookieHeaderFromUpgrade = (extra: unknown): string | undefined => {
+  if (!extra || typeof extra !== "object" || !("request" in extra)) {
+    return undefined;
   }
-  //   msg,
-  //   args
-): Promise<SubscriptionContext> => {
-  if (!connectionParams?.authentication) {
+
+  const request = (extra as { request?: IncomingMessage }).request;
+  const cookie = request?.headers.cookie;
+  return typeof cookie === "string" ? cookie : undefined;
+};
+
+export const createSubscriptionContext: ServerOptions["context"] = async (
+  ctx
+) => {
+  // The browser sends the HttpOnly session cookie on the upgrade request.
+  // connectionParams are client-controlled and must not be used for auth.
+  const sessionId = readSessionId(cookieHeaderFromUpgrade(ctx.extra));
+  if (!sessionId) {
     return AuthenticationError({
       message: "You are not authorized.",
       location: "ServerMiddleware",
     });
-  } else {
-    const token = connectionParams.authentication.replace("Bearer ", "");
-    const tokenExists = await TokenModel.findOne({
-      token,
-    }).exec();
-    const user = await getUserFromToken(token);
-    if (!tokenExists || !user) {
-      return AuthenticationError({
-        message:
-          "Expired or invalid token. If you have an account, please try logging back in.",
-        location: "ServerMiddleware",
-      });
-    }
-    return { user, token };
   }
+
+  const session = await loadSessionById(sessionId);
+  if (!session) {
+    return AuthenticationError({
+      message:
+        "Expired or invalid token. If you have an account, please try logging back in.",
+      location: "ServerMiddleware",
+    });
+  }
+
+  return { user: session.user, token: session.token };
 };
