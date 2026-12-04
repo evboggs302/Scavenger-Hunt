@@ -12,7 +12,7 @@ extend type Mutation {
 
 type AuthPayload {
   _id: ID!
-  token: String!
+  success: Boolean!
 }
 
 input AddUserInput {

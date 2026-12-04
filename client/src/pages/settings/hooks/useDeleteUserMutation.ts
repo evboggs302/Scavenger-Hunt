@@ -1,8 +1,8 @@
 import { useApolloClient, useMutation } from "@apollo/client";
 import { DeleteUserDocument } from "@generated/graphql";
 import { useCallback, useMemo } from "react";
-import { useTokenContext } from "@lib/context/TokenContext";
 import { useNavigate } from "react-router";
+import { restartWebSocket } from "@apolloClient/webSocketLink";
 import { useToast } from "@lib/hooks/useToast";
 import { useUserContext } from "@lib/context/UserContext";
 
@@ -11,7 +11,6 @@ export const useDeleteUserMutation = () => {
   const [toast] = useToast();
   const client = useApolloClient();
   const { data } = useUserContext();
-  const { setToken } = useTokenContext();
   const [deleteUser, result] = useMutation(DeleteUserDocument, {
     fetchPolicy: "network-only",
     variables: {
@@ -22,9 +21,8 @@ export const useDeleteUserMutation = () => {
         variant: "success",
         message: "User account deleted successfully!",
       });
-      localStorage.clear();
+      restartWebSocket();
       client.clearStore();
-      setToken(null);
       return navigate("/");
     },
     onError: (error) => {

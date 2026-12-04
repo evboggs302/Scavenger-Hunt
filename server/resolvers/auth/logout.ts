@@ -1,11 +1,12 @@
 import { MutationResolvers } from "@generated/graphql";
 import { TokenModel } from "@models/token_storage";
 import { throwServerError } from "@utils/apolloErrorHandlers";
+import { clearSessionCookie } from "@utils/session";
 
 export const logout: MutationResolvers["logout"] = async (
   _parent: unknown,
   _args,
-  { token, user },
+  { token, user, res },
   { operation: { name } }
 ) => {
   try {
@@ -13,6 +14,7 @@ export const logout: MutationResolvers["logout"] = async (
       token,
       issuedToUser: user._id.toString(),
     });
+    clearSessionCookie(res);
     return true;
   } catch (err) {
     return throwServerError({

@@ -6,7 +6,6 @@ export const authLink = new ApolloLink((operation, forward) => {
       headers: {
         ...headers,
         "Access-Control-Allow-Origin": `${process.env.CLIENT_URL}`,
-        authorization: localStorage.getItem("BEARER_TOKEN"),
       },
     };
   });

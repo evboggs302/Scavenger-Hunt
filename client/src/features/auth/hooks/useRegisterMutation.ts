@@ -2,7 +2,7 @@ import { useCallback, useMemo } from "react";
 import { useMutation } from "@apollo/client";
 import { useNavigate } from "react-router";
 import { RegisterUserDocument } from "@generated/graphql";
-import { useTokenContext } from "@lib/context/TokenContext";
+import { restartWebSocket } from "@apolloClient/webSocketLink";
 
 type RegisterUserCallbackProps = {
   email: string;
@@ -14,11 +14,9 @@ type RegisterUserCallbackProps = {
 
 export const useRegisterMutation = () => {
   const navigate = useNavigate();
-  const { setToken } = useTokenContext();
   const [registerUser, result] = useMutation(RegisterUserDocument, {
-    onCompleted: ({ registerUser }) => {
-      localStorage.setItem("BEARER_TOKEN", registerUser.token);
-      setToken(registerUser.token);
+    onCompleted: () => {
+      restartWebSocket();
       navigate("/app/account");
     },
   });

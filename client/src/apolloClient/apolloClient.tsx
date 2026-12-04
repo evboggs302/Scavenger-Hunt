@@ -14,9 +14,13 @@ import { authLink } from "./authLink";
 
 const httpLink = createHttpLink({
   uri: `${process.env.SERVER_URL_GQL}`,
+  credentials: "include",
   fetch: (uri, options) => {
     const { operationName } = JSON.parse(options?.body as string);
-    return fetch(`${uri}?opName=${operationName}`, options);
+    return fetch(`${uri}?opName=${operationName}`, {
+      ...options,
+      credentials: "include",
+    });
   },
 });
 
