@@ -1,14 +1,24 @@
+fragment AnalyticsFields on Analytics {
+  total_responses
+  avg_response_time
+  rejection_ratio
+}
+
 fragment Results on Hunt {
   ...Hunt
   teams {
     ...Team
+    analytics {
+      ...AnalyticsFields
+    }
   }
   clues {
     ...Clue
+    analytics {
+      ...AnalyticsFields
+    }
   }
   analytics {
-    total_responses
-    avg_response_time
-    rejection_ratio
+    ...AnalyticsFields
   }
 }
