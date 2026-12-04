@@ -11,6 +11,7 @@ const tokenStorageSchema = new Schema(
     token: {
       type: String,
       required: true,
+      // SHA-256 hex of the opaque session id. Never the raw session id.
     },
     issuedToUser: {
       type: String,
@@ -28,19 +29,6 @@ const tokenStorageSchema = new Schema(
   },
   {
     versionKey: false,
-    methods: {
-      /**
-       * @returns Token with `__typename: "AuthPayload"`
-       */
-      transformWithTypename: function () {
-        const obj = Object(this.toObject());
-        obj._id = obj._id.toString();
-        return {
-          ...obj,
-          __typename: "AuthPayload" as const,
-        };
-      },
-    },
   }
 );
 

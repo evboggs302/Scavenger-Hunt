@@ -1,19 +1,17 @@
 import { useApolloClient, useMutation } from "@apollo/client";
 import { LogoutUserDocument } from "@generated/graphql";
 import { useCallback, useMemo } from "react";
-import { useTokenContext } from "@lib/context/TokenContext";
 import { useNavigate } from "react-router";
+import { restartWebSocket } from "@apolloClient/webSocketLink";
 
 export const useLogoutMutation = () => {
   const navigate = useNavigate();
   const client = useApolloClient();
-  const { setToken } = useTokenContext();
   const [logoutUser, result] = useMutation(LogoutUserDocument, {
     fetchPolicy: "network-only",
     onCompleted: () => {
-      localStorage.clear();
+      restartWebSocket();
       client.clearStore();
-      setToken(null);
       return navigate("/");
     },
   });

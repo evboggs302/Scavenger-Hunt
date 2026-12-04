@@ -17,15 +17,13 @@ startup("Startup", async ({ username, browser }) => {
       password: process.env.PLAYWRIGHT_PASSWORD || "",
     };
 
-    // Follow the logout process to ensure the user is logged out and the JWT token is cleared
-
     await page.goto(`${process.env.CLIENT_URL}/login`, { timeout: 120_000 });
     await page.getByTestId("login-username").fill(variables.username);
     await page.getByTestId("login-password").fill(variables.password);
     await page.getByTestId("login-submit").click();
 
-    // The login flow sets localStorage state in the process and redirects.
-    // Wait for the final URL to ensure that the localStorage values are actually set.
+    // Login sets the HttpOnly session cookie and redirects.
+    // Wait for the final URL so storageState captures that cookie.
     await page.waitForURL(`${process.env.CLIENT_URL}/app`, {
       timeout: process.env.CI ? 120_000 : 60_000,
     });

@@ -3,14 +3,14 @@ import { MutationResolvers } from "@generated/graphql";
 import { createBsonObjectId } from "@utils/transforms/createBsonObjectId";
 import { UserModel } from "@models/users";
 import { throwResolutionError } from "@utils/apolloErrorHandlers";
-import { createAndSaveToken } from "@utils/jwt";
+import { createAndSaveToken, setSessionCookie } from "@utils/session";
 import { createCustomerVendorAccounts } from "./createCustomerVendorAccounts";
 import { undoCreateCustomerVendorAccounts } from "./undoCreateCustomerVendorAccounts";
 
 export const registerUser: MutationResolvers["registerUser"] = async (
   _parent: unknown,
   { input: { first_name, last_name, user_name, email, password } },
-  _ctxt,
+  { res },
   { operation: { name } }
 ) => {
   const hashedPw = hashSync(password, 15);
@@ -37,9 +37,9 @@ export const registerUser: MutationResolvers["registerUser"] = async (
     userId: u_id.toString(),
   });
 
-  const token = await createAndSaveToken(u_id);
+  const session = await createAndSaveToken(u_id);
 
-  if (!token) {
+  if (!session) {
     await undoCreateCustomerVendorAccounts(u_id);
     return throwResolutionError({
       location: name?.value,
@@ -47,5 +47,11 @@ export const registerUser: MutationResolvers["registerUser"] = async (
     });
   }
 
-  return token.transformWithTypename();
+  setSessionCookie(res, session.sessionId, session.maxAgeMs);
+
+  return {
+    __typename: "AuthPayload",
+    _id: u_id.toString(),
+    success: true,
+  };
 };

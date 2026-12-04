@@ -25,7 +25,6 @@ export const UserQryContextProvider = ({ children }: PropsWithChildren) => {
   const navigate = useNavigate();
 
   const onErrorCallback = useCallback(() => {
-    localStorage.removeItem("BEARER_TOKEN");
     return navigate("/login", { replace: true });
   }, [navigate]);
 

@@ -35,7 +35,7 @@ export type Analytics = {
 export type AuthPayload = {
   __typename: 'AuthPayload';
   _id: Scalars['ID']['output'];
-  token: Scalars['String']['output'];
+  success: Scalars['Boolean']['output'];
 };
 
 export type CluePayload = {
@@ -544,6 +544,7 @@ export type ResolversTypes = ResolversObject<{
   Int: ResolverTypeWrapper<Scalars['Int']['output']>;
   AuthPayload: ResolverTypeWrapper<AuthPayload>;
   ID: ResolverTypeWrapper<Scalars['ID']['output']>;
+  Boolean: ResolverTypeWrapper<Scalars['Boolean']['output']>;
   CluePayload: ResolverTypeWrapper<CluePayload>;
   CreateCluesInput: CreateCluesInput;
   CreateHuntInput: CreateHuntInput;
@@ -554,7 +555,6 @@ export type ResolversTypes = ResolversObject<{
   FilterSource: FilterSource;
   Hunt: ResolverTypeWrapper<Hunt>;
   Float: ResolverTypeWrapper<Scalars['Float']['output']>;
-  Boolean: ResolverTypeWrapper<Scalars['Boolean']['output']>;
   LoginInput: LoginInput;
   Mutation: ResolverTypeWrapper<{}>;
   PaymentCard: ResolverTypeWrapper<PaymentCard>;
@@ -587,6 +587,7 @@ export type ResolversParentTypes = ResolversObject<{
   Int: Scalars['Int']['output'];
   AuthPayload: AuthPayload;
   ID: Scalars['ID']['output'];
+  Boolean: Scalars['Boolean']['output'];
   CluePayload: CluePayload;
   CreateCluesInput: CreateCluesInput;
   CreateHuntInput: CreateHuntInput;
@@ -596,7 +597,6 @@ export type ResolversParentTypes = ResolversObject<{
   DeleteTeamInput: DeleteTeamInput;
   Hunt: Hunt;
   Float: Scalars['Float']['output'];
-  Boolean: Scalars['Boolean']['output'];
   LoginInput: LoginInput;
   Mutation: {};
   PaymentCard: PaymentCard;
@@ -677,7 +677,7 @@ export type AnalyticsResolvers<ContextType = ApolloServerContext, ParentType ext
 
 export type AuthPayloadResolvers<ContextType = ApolloServerContext, ParentType extends ResolversParentTypes['AuthPayload'] = ResolversParentTypes['AuthPayload']> = ResolversObject<{
   _id?: Resolver<ResolversTypes['ID'], ParentType, ContextType>;
-  token?: Resolver<ResolversTypes['String'], ParentType, ContextType>;
+  success?: Resolver<ResolversTypes['Boolean'], ParentType, ContextType>;
   __isTypeOf?: IsTypeOfResolverFn<ParentType, ContextType>;
 }>;
 

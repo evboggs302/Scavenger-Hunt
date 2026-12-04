@@ -6,7 +6,7 @@ import {
   AuthenticationError,
   throwResolutionError,
 } from "@utils/apolloErrorHandlers";
-import { createAndSaveToken } from "@utils/jwt";
+import { createAndSaveToken, setSessionCookie } from "@utils/session";
 import {
   clearLoginAttempts,
   isLoginBlocked,
@@ -21,10 +21,10 @@ const DUMMY_PASSWORD_HASH = hashSync("invalid-login-timing-placeholder", 15);
 export const loginUser: MutationResolvers["login"] = async (
   _parent: unknown,
   { input: { user_name, password } },
-  ctxt,
+  { req, res },
   { operation: { name } }
 ) => {
-  const clientIp = ctxt.req.ip;
+  const clientIp = req.ip;
 
   if (isLoginBlocked(clientIp, user_name)) {
     return AuthenticationError({
@@ -57,9 +57,9 @@ export const loginUser: MutationResolvers["login"] = async (
       });
     }
 
-    const token = await createAndSaveToken(user._id);
+    const session = await createAndSaveToken(user._id);
 
-    if (!token) {
+    if (!session) {
       return throwResolutionError({
         message: "Unable to find the newly saved user.",
         location: name?.value,
@@ -67,6 +67,12 @@ export const loginUser: MutationResolvers["login"] = async (
     }
 
     clearLoginAttempts(clientIp, user_name);
-    return token.transformWithTypename();
+    setSessionCookie(res, session.sessionId, session.maxAgeMs);
+
+    return {
+      __typename: "AuthPayload",
+      _id: user._id.toString(),
+      success: true,
+    };
   }
 };
