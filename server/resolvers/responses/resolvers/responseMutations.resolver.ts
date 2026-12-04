@@ -4,6 +4,11 @@ import { ResponseModel } from "@models/responses";
 import { markResponseCorrect } from "@utils/transforms/markResponseCorrect";
 import { createBsonObjectId } from "@utils/transforms/createBsonObjectId";
 import { throwServerError } from "@utils/apolloErrorHandlers";
+import {
+  assertHuntAccess,
+  assertResponseHuntAccess,
+  assertTeamHuntAccess,
+} from "@utils/authz/assertHuntAccess";
 import { twilioClient } from "@utils/twilioClient";
 import { sendHint } from "../sendHint";
 
@@ -13,9 +18,11 @@ const resolver: Resolvers = {
     markResponseCorrect: async (
       _parent,
       { id },
-      _ctxt,
+      { user },
       { operation: { name } }
     ) => {
+      await assertResponseHuntAccess(id, user._id, name?.value);
+
       try {
         const {
           device_number,
@@ -62,9 +69,11 @@ const resolver: Resolvers = {
     deleteAllResponsesByHunt: async (
       _parent: unknown,
       { id },
-      _ctxt,
+      { user },
       { operation: { name } }
     ) => {
+      await assertHuntAccess(id, user._id, name?.value);
+
       try {
         const hunt_id = createBsonObjectId(id);
 
@@ -88,9 +97,11 @@ const resolver: Resolvers = {
     deleteAllResponsesByTeam: async (
       _parent: unknown,
       { id },
-      _ctxt,
+      { user },
       { operation: { name } }
     ) => {
+      await assertTeamHuntAccess(id, user._id, name?.value);
+
       try {
         const team_id = createBsonObjectId(id);
 

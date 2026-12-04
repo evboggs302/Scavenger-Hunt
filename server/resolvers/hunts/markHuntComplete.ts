@@ -1,25 +1,20 @@
 import { MutationResolvers } from "@generated/graphql";
 import { HuntModel } from "@models/hunts";
 import { throwServerError } from "@utils/apolloErrorHandlers";
-import { createBsonObjectId } from "@utils/transforms/createBsonObjectId";
 import { deprovisionNumber } from "@utils/twilioActions/deprovisionNumber";
 import { createStripeChargePerHunt } from "@utils/stripeActions/charges/createStripeChargePerHunt";
+import { assertHuntAccess } from "@utils/authz/assertHuntAccess";
 
 export const markHuntComplete: MutationResolvers["markHuntComplete"] = async (
   _parent: unknown,
   { id },
-  { accounts },
+  { accounts, user },
   { operation: { name } }
 ) => {
+  const hunt = await assertHuntAccess(id, user._id, name?.value);
+
   try {
-    const hunt_id = createBsonObjectId(id);
-    const hunt = await HuntModel.findOne({ _id: hunt_id }).exec();
-    if (!hunt) {
-      return throwServerError({
-        location: name?.value,
-        message: "Unable to find the specified hunt.",
-      });
-    }
+    const hunt_id = hunt._id;
 
     await deprovisionNumber(hunt.twilio_number);
 

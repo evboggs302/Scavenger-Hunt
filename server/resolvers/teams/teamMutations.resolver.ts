@@ -7,6 +7,10 @@ import {
   throwResolutionError,
   throwServerError,
 } from "@utils/apolloErrorHandlers";
+import {
+  assertHuntAccess,
+  assertTeamHuntAccess,
+} from "@utils/authz/assertHuntAccess";
 
 type TeamInsertType = {
   hunt_id: Types.ObjectId;
@@ -19,9 +23,11 @@ const resolver: Resolvers = {
     createTeams: async (
       _parent: unknown,
       { input: { hunt_id: h_id, teams: tms } },
-      _ctxt,
+      { user },
       { operation: { name } }
     ) => {
+      await assertHuntAccess(h_id, user._id, name?.value);
+
       try {
         const hunt_id = createBsonObjectId(h_id);
 
@@ -52,10 +58,11 @@ const resolver: Resolvers = {
     updateTeam: async (
       _parent: unknown,
       { input },
-      _ctxt,
+      { user },
       { operation: { name } }
     ) => {
       const { team_id } = input;
+      await assertTeamHuntAccess(team_id, user._id, name?.value);
       const _id = createBsonObjectId(team_id);
 
       const updatedTeam = await TeamModel.findOneAndUpdate(
@@ -76,9 +83,11 @@ const resolver: Resolvers = {
     deleteTeam: async (
       _parent: unknown,
       { team_id },
-      _ctxt,
+      { user },
       { operation: { name } }
     ) => {
+      await assertTeamHuntAccess(team_id, user._id, name?.value);
+
       try {
         const _id = createBsonObjectId(team_id);
         const { deletedCount } = await TeamModel.deleteOne({ _id }).exec();
@@ -94,9 +103,11 @@ const resolver: Resolvers = {
     deleteAllTeamsByHuntId: async (
       _parent: unknown,
       { hunt_id },
-      _ctxt,
+      { user },
       { operation: { name } }
     ) => {
+      await assertHuntAccess(hunt_id, user._id, name?.value);
+
       try {
         const _id = createBsonObjectId(hunt_id);
         const { deletedCount } = await TeamModel.deleteMany({
