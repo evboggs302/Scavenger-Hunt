@@ -1,0 +1,15 @@
+---
+description: A published branch needs a pull request
+alwaysApply: true
+---
+
+# Published branches need a pull request
+
+If a branch is published to the remote, it needs a pull request. Publishing means the branch exists on the remote, including a branch this session just pushed.
+
+- Before finishing, check the published branch for an open pull request. Open one against `master` if it does not have one.
+- Use `gh pr create` when the GitHub CLI is available. Otherwise create the pull request through the GitHub API with the stored git credential, and do not print that credential.
+- Follow `.github/PULL_REQUEST_TEMPLATE.md` when that file exists. Keep its headings. One short, accurate bullet per real change or risk. Do not restate the diff, list files, or narrate the commit history. If nothing is a concern, write `- None` under Concerns.
+- Leave the pull request as a draft only when the user asked for a draft.
+- If a pull request for that branch is already open, do not open a second one.
+- Return the pull request URL.

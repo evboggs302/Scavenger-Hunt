@@ -1,0 +1,33 @@
+---
+description: After commit and push, refresh the PR body from the template
+alwaysApply: true
+---
+
+# Pull request descriptions stay slim
+
+After you commit and push, update the open pull request for that branch. If none exists, the published-branch rule still opens one; this rule governs the body either way.
+
+- Read the current body before editing it: `gh pr view --json title,body`. If `gh` is unavailable, read it through the GitHub API and do not print credentials.
+- Write the body from `.github/PULL_REQUEST_TEMPLATE.md`. Keep its headings (`## About`, `## Concerns`). Do not add sections the template does not have.
+- One short bullet per real change or risk. Drop bullets the new commits made untrue. Do not restate the diff, list files, or narrate commit history.
+- If nothing is a concern, write `- None` under Concerns.
+
+Slim:
+
+```markdown
+## About
+- Players can skip a clue after three wrong answers.
+
+## Concerns
+- Skip lives in component state, so a refresh clears it.
+```
+
+Bloated — do not write this:
+
+```markdown
+## About
+- This pull request updates the hunt flow so that after three incorrect answers the client records a skip, navigates to the next clue, persists that choice, adjusts the button label, adds a helper, and touches the related tests.
+
+## Concerns
+-
+```
