@@ -2,8 +2,7 @@
 
 # dependencies
 node_modules/
-.vscode/*
-!.vscode/settings.json
+.vscode
 
 # production
 **/dist/
