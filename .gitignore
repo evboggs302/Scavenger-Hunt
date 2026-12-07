@@ -21,13 +21,6 @@ yarn-error.log*
 
 .pnp.*
 **/.yarn/
-!/.yarn/
-/.yarn/*
-!/.yarn/releases
-!/.yarn/releases/**
-
-client/.yarn/
-server/.yarn/
 
 # ICM stage artifacts (local only — do not commit)
 agents/*/outputs/
