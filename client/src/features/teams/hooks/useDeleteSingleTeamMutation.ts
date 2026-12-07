@@ -1,5 +1,5 @@
 import { useCallback, useMemo } from "react";
-import { useMutation } from "@apollo/client";
+import { useMutation } from "@apollo/client/react";
 import { DeleteTeamByIdDocument, GetHuntDocument } from "@generated/graphql";
 import { useToast } from "@lib/hooks/useToast";
 

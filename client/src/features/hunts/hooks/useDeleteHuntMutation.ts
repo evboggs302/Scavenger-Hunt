@@ -1,5 +1,5 @@
 import { useCallback, useMemo } from "react";
-import { useMutation } from "@apollo/client";
+import { useMutation } from "@apollo/client/react";
 import {
   DeleteAllCluesByHuntIdDocument,
   DeleteAllResponsesByHuntDocument,

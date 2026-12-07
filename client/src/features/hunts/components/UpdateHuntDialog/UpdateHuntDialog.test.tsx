@@ -13,8 +13,9 @@ vi.mock("../../hooks/useUpdateHuntMutation");
 const mockedCreateResponse = {
   loading: false,
   error: undefined,
+  data: undefined,
   called: false,
-  client: {} as ApolloClient<object>,
+  client: {} as ApolloClient,
   reset: function (): void {
     throw new Error("Function not implemented.");
   },

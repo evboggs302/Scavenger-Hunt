@@ -4,7 +4,6 @@ import DialogActions from "@mui/material/DialogActions";
 import Button from "@mui/material/Button";
 import CircularProgress from "@mui/material/CircularProgress";
 import { FormProvider, type SubmitHandler, useForm } from "react-hook-form";
-import { ApolloError } from "@apollo/client/errors";
 import { TryAgainAlert } from "@lib/components/Alerts/TryAgainAlert";
 import {
   type CreateTeamsFormSchemaType,
@@ -52,7 +51,7 @@ export const CreateTeamsDialog = ({ handleClose }: CreateDialogProps) => {
       handleClose();
     } catch (err) {
       reset();
-      if (err instanceof ApolloError) {
+      if (err instanceof Error) {
         setError("onSubmitError", { type: "error", message: err.message });
       } else {
         setError("onSubmitError", {

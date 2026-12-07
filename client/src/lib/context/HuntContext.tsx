@@ -4,10 +4,14 @@ import {
   type GetHuntQuery,
   type GetHuntQueryVariables,
 } from "@generated/graphql";
-import { type QueryResult, useQuery } from "@apollo/client";
+import { useQuery } from "@apollo/client/react";
 import { useParams } from "react-router";
 
-export type HuntContextValue = QueryResult<GetHuntQuery, GetHuntQueryVariables>;
+export type HuntContextValue = useQuery.Result<
+  GetHuntQuery,
+  GetHuntQueryVariables,
+  "complete" | "streaming" | "empty"
+>;
 
 export const HuntContext = createContext<HuntContextValue | undefined>(
   undefined

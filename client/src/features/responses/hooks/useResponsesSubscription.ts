@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { ApolloError, useSubscription } from "@apollo/client";
+import type { ErrorLike } from "@apollo/client";
+import { useSubscription } from "@apollo/client/react";
 import {
   type ResponsePayload,
   ResponseReceivedDocument,
@@ -9,7 +10,7 @@ import { useHuntFragment } from "@lib/hooks/useHuntFragment";
 
 type UseResponsesSubscriptionReturn = {
   accumulatedData: ResponsePayload[];
-  error?: ApolloError;
+  error?: ErrorLike;
   loading: boolean;
 };
 

@@ -1,4 +1,4 @@
-import { useFragment } from "@apollo/client";
+import { useFragment } from "@apollo/client/react";
 import { HuntFragmentDoc } from "@generated/graphql";
 import { useParams } from "react-router";
 

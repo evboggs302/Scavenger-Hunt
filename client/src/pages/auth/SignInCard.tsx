@@ -1,5 +1,4 @@
 import { FormProvider, type SubmitHandler, useForm } from "react-hook-form";
-import { ApolloError } from "@apollo/client";
 import { GoogleIcon, FacebookIcon } from "@lib/components/Icons/CustomIcons";
 import { useLoginMutation } from "@features/auth/hooks/useLoginMutation";
 import {
@@ -51,7 +50,7 @@ export const SignInCard = () => {
       await loginMutation(formData);
     } catch (err) {
       reset();
-      if (err instanceof ApolloError) {
+      if (err instanceof Error) {
         setError("onSubmitError", { type: "error", message: err.message });
       } else {
         setError("onSubmitError", {

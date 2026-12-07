@@ -1,20 +1,21 @@
 import {
   createContext,
   type PropsWithChildren,
-  useCallback,
   useContext,
+  useEffect,
 } from "react";
 import {
   GetUserFromTokenDocument,
   type GetUserFromTokenQuery,
   type GetUserFromTokenQueryVariables,
 } from "@generated/graphql";
-import { type QueryResult, useQuery } from "@apollo/client";
+import { useQuery } from "@apollo/client/react";
 import { useNavigate } from "react-router";
 
-export type UserContextValue = QueryResult<
+export type UserContextValue = useQuery.Result<
   GetUserFromTokenQuery,
-  GetUserFromTokenQueryVariables
+  GetUserFromTokenQueryVariables,
+  "complete" | "streaming" | "empty"
 >;
 
 export const UserContext = createContext<UserContextValue | undefined>(
@@ -24,14 +25,15 @@ export const UserContext = createContext<UserContextValue | undefined>(
 export const UserQryContextProvider = ({ children }: PropsWithChildren) => {
   const navigate = useNavigate();
 
-  const onErrorCallback = useCallback(() => {
-    return navigate("/login", { replace: true });
-  }, [navigate]);
-
   const result = useQuery(GetUserFromTokenDocument, {
     pollInterval: 30_000,
-    onError: onErrorCallback,
   });
+
+  useEffect(() => {
+    if (result.error) {
+      navigate("/login", { replace: true });
+    }
+  }, [navigate, result.error]);
 
   return <UserContext.Provider value={result}>{children}</UserContext.Provider>;
 };

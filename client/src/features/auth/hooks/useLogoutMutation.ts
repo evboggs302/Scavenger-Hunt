@@ -1,4 +1,4 @@
-import { useApolloClient, useMutation } from "@apollo/client";
+import { useApolloClient, useMutation } from "@apollo/client/react";
 import { LogoutUserDocument } from "@generated/graphql";
 import { useCallback, useMemo } from "react";
 import { useNavigate } from "react-router";

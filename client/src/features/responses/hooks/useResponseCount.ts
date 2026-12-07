@@ -1,4 +1,4 @@
-import { useQuery } from "@apollo/client";
+import { useQuery } from "@apollo/client/react";
 import { useHuntFragment } from "@lib/hooks/useHuntFragment";
 import { GetResponseCountByHuntIdDocument } from "@generated/graphql";
 

@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { useMemo } from "react";
-import { useApolloClient } from "@apollo/client";
+import { useApolloClient } from "@apollo/client/react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
   EmailExistsDocument,
@@ -42,7 +42,7 @@ export const useRegisterResolver = () => {
         fetchPolicy: "network-only",
       });
 
-      if (data.userNameExists) {
+      if (data?.userNameExists) {
         ctx.addIssue({
           code: z.ZodIssueCode.custom,
           path: ["username"],
@@ -60,7 +60,7 @@ export const useRegisterResolver = () => {
         fetchPolicy: "network-only",
       });
 
-      if (emailRes.emailExists) {
+      if (emailRes?.emailExists) {
         ctx.addIssue({
           code: z.ZodIssueCode.custom,
           path: ["email"],

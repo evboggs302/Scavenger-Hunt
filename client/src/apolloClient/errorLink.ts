@@ -1,9 +1,12 @@
-import { onError } from "@apollo/client/link/error";
+import { CombinedGraphQLErrors } from "@apollo/client/errors";
+import { ErrorLink } from "@apollo/client/link/error";
 
-export const errorLink = onError(({ graphQLErrors, networkError }) => {
-  if (graphQLErrors)
-    graphQLErrors.forEach(({ message, path }) =>
+export const errorLink = new ErrorLink(({ error }) => {
+  if (CombinedGraphQLErrors.is(error)) {
+    error.errors.forEach(({ message, path }) =>
       console.log(`[GraphQL error]: Message: ${message}; Path: ${path}`)
     );
-  if (networkError) console.log(`[Network error]: ${networkError}`);
+  } else if (error) {
+    console.log(`[Network error]: ${error.message}`);
+  }
 });

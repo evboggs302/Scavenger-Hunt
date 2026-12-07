@@ -1,4 +1,4 @@
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import List from "@mui/material/List";
 import ListItem from "@mui/material/ListItem";
 import ListItemButton from "@mui/material/ListItemButton";
@@ -9,7 +9,7 @@ import HomeRoundedIcon from "@mui/icons-material/HomeRounded";
 import ExtensionRoundedIcon from "@mui/icons-material/ExtensionRounded";
 import { useLocation, useNavigate, useParams } from "react-router";
 import { GetHuntsByUserIdDocument } from "@generated/graphql";
-import { useQuery } from "@apollo/client";
+import { useQuery } from "@apollo/client/react";
 import { ExpandLess, ExpandMore } from "@mui/icons-material";
 import Collapse from "@mui/material/Collapse";
 import Box from "@mui/material/Box";
@@ -29,15 +29,19 @@ export const MenuContent = () => {
     [isHuntsOpen, setHuntsOpen]
   );
 
-  const { data } = useQuery(GetHuntsByUserIdDocument, {
+  const { data, error } = useQuery(GetHuntsByUserIdDocument, {
     fetchPolicy: "cache-and-network",
     pollInterval: 30000,
-    onError: () =>
+  });
+
+  useEffect(() => {
+    if (error) {
       toast({
         variant: "error",
         message: "Unable to load hunts at the moment. Will try again soon.",
-      }),
-  });
+      });
+    }
+  }, [error, toast]);
 
   const mappedHunts = data?.hunts?.map((hunt) => {
     if (!hunt) return null;
