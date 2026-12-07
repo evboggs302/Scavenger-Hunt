@@ -19,9 +19,7 @@ yarn-install-step: &yarn-install
   run:
     name: yarn install
     no_output_timeout: 30m # just in case Render has a slow environment
-    command: |
-      corepack enable
-      yarn install --immutable
+    command: yarn install --immutable
 
 tsc-check-step: &tsc-check
   run:
