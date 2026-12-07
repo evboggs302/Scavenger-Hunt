@@ -9,7 +9,7 @@ version: 2.1
 
 docker-node: &docker-node
   docker:
-    - image: cimg/node:22.13.0
+    - image: cimg/node:26.14.0
 
 git-checkout-root: &git-checkout-root
   checkout:

@@ -57,7 +57,7 @@ export default defineConfig(({ mode }) => {
       port: mode === "test" ? 8585 : clientPort,
     },
     test: {
-      environment: "jsdom",
+      environment: "./src/test/jsdomWithNativeFetch.ts",
       globals: true,
       dir: "src",
       fileParallelism: true,
