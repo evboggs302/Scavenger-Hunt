@@ -24,9 +24,10 @@
 
 ## Gaps noted (non-blocking)
 
-- Stage `outputs/` start empty — expected until a real feature runs the pipeline.
+- Stage `outputs/` are gitignored and local-only; create the folder when writing artifacts.
 - README remains the human install guide; agents should not treat it as the workflow router.
 - No automated script enforces stage order; human review checklists in each `CONTEXT.md` are the gate.
+- Shipping stays in `04_verify` (plus PR rules); there is no separate `05_ship` stage.
 
 ## Recommended first real run
 
