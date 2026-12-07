@@ -1,5 +1,5 @@
 import { createContext, type PropsWithChildren, useContext } from "react";
-import { type QueryResult, useQuery } from "@apollo/client";
+import { useQuery } from "@apollo/client/react";
 import {
   GetOrderedCluesDocument,
   type GetOrderedCluesQuery,
@@ -7,9 +7,10 @@ import {
 } from "@generated/graphql";
 import { useHuntFragment } from "../hooks/useHuntFragment";
 
-type ClueContextValue = QueryResult<
+type ClueContextValue = useQuery.Result<
   GetOrderedCluesQuery,
-  GetOrderedCluesQueryVariables
+  GetOrderedCluesQueryVariables,
+  "complete" | "streaming" | "empty"
 >;
 
 const ClueContext = createContext<ClueContextValue | undefined>(undefined);

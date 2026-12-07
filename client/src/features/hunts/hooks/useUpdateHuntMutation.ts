@@ -1,5 +1,5 @@
 import { useCallback, useMemo } from "react";
-import { useMutation } from "@apollo/client";
+import { useMutation } from "@apollo/client/react";
 import { GetHuntDocument, UpdateHuntDocument } from "@generated/graphql";
 import { useHuntFragment } from "@lib/hooks/useHuntFragment";
 import type { UpdateHuntFormSchema } from "../components/UpdateHuntDialog/useUpdateHuntResolver";

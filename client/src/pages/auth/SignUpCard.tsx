@@ -7,7 +7,6 @@ import {
   useRegisterResolver,
 } from "@features/auth/hooks/useRegisterResolver";
 import { FormProvider, type SubmitHandler, useForm } from "react-hook-form";
-import { ApolloError } from "@apollo/client";
 import { CircularProgress } from "@mui/material";
 import { AuthCardContainer, AuthCard } from "./authLayout";
 import { TryAgainAlert } from "@lib/components/Alerts/TryAgainAlert";
@@ -51,7 +50,7 @@ export const SignUpCard = () => {
       await registerMutation(formData);
     } catch (err) {
       reset();
-      if (err instanceof ApolloError) {
+      if (err instanceof Error) {
         setError("onSubmitError", { type: "error", message: err.message });
       } else {
         setError("onSubmitError", {

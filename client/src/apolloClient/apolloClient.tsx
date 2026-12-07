@@ -1,18 +1,17 @@
 import type { PropsWithChildren } from "react";
 import {
   ApolloClient,
-  ApolloProvider,
-  from,
+  ApolloLink,
+  HttpLink,
   InMemoryCache,
-  createHttpLink,
-  split,
 } from "@apollo/client";
+import { ApolloProvider } from "@apollo/client/react";
 import { getMainDefinition } from "@apollo/client/utilities";
 import { webSocketLink } from "./webSocketLink";
 import { errorLink } from "./errorLink";
 import { authLink } from "./authLink";
 
-const httpLink = createHttpLink({
+const httpLink = new HttpLink({
   uri: `${process.env.SERVER_URL_GQL}`,
   credentials: "include",
   fetch: (uri, options) => {
@@ -24,7 +23,7 @@ const httpLink = createHttpLink({
   },
 });
 
-const splitLink = split(
+const splitLink = ApolloLink.split(
   ({ query }) => {
     const definition = getMainDefinition(query);
     return (
@@ -37,8 +36,7 @@ const splitLink = split(
 );
 
 export const client = new ApolloClient({
-  name: "digital-scavenger-client",
-  link: from([errorLink, authLink, splitLink]),
+  link: ApolloLink.from([errorLink, authLink, splitLink]),
   cache: new InMemoryCache(),
   devtools: {
     name: "digital-scavenger-client",
@@ -48,6 +46,9 @@ export const client = new ApolloClient({
     watchQuery: {
       fetchPolicy: "cache-and-network",
     },
+  },
+  clientAwareness: {
+    name: "digital-scavenger-client",
   },
 });
 

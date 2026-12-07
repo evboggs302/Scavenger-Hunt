@@ -15,7 +15,6 @@ import {
   useController,
   useForm,
 } from "react-hook-form";
-import { ApolloError } from "@apollo/client/errors";
 import Box from "@mui/material/Box";
 import CircularProgress from "@mui/material/CircularProgress";
 import InputLabel from "@mui/material/InputLabel";
@@ -96,7 +95,7 @@ export const CreateHuntDialog = ({ handleClose }: CreateDialogProps) => {
       handleClose();
     } catch (err) {
       reset();
-      if (err instanceof ApolloError) {
+      if (err instanceof Error) {
         setError("onSubmitError", { type: "error", message: err.message });
       } else {
         setError("onSubmitError", {

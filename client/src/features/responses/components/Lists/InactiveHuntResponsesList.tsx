@@ -1,4 +1,4 @@
-import { useQuery } from "@apollo/client";
+import { useQuery } from "@apollo/client/react";
 import { Navigate } from "react-router";
 import { useHuntFragment } from "@lib/hooks/useHuntFragment";
 import { GetAllResponsesByHuntIdDocument } from "@generated/graphql";
