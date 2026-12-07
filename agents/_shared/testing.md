@@ -1,0 +1,41 @@
+# Testing expectations
+
+## Client (`client/`)
+
+| Kind | Command | Notes |
+| --- | --- | --- |
+| Unit / component | `yarn test` | Vitest + Testing Library; setup in `src/test/` |
+| Watch | `yarn test:watch` | |
+| E2E | `yarn e2e-test` | Playwright (`playwright/`); heavier, optional locally |
+| Storybook | `yarn storybook` | Stories colocated under `features/*/stories` |
+| Types | `yarn tsc-check` | |
+
+- Prefer testing behavior through features with MSW (`client/msw/handlers`) over mocking Apollo internals.
+- Add/update stories for new interactive UI.
+- Snapshots exist in places — update deliberately, do not delete to silence failures.
+
+## Server (`server/`)
+
+| Kind | Command | Notes |
+| --- | --- | --- |
+| Unit | `yarn test` | Vitest under `server/test/__tests__/` |
+| Types | `yarn tsc-check` | |
+
+- Cover authz, transforms, Twilio signature, and pure analytics helpers when touched.
+- Prefer focused unit tests over full HTTP harness unless the change is middleware/routing.
+
+## Root gates (also CI-ish)
+
+```bash
+yarn prettier-check
+yarn lint
+yarn tsc-check-client
+yarn tsc-check-server
+```
+
+CircleCI `pr-checks`: client/server typecheck + UI unit tests. E2E is not required on every PR today.
+
+## Stage mapping
+
+- **03_implement:** write the tests named in `test-plan.md`
+- **04_verify:** run the suite and record results in `verify-report.md`
