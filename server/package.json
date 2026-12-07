@@ -65,5 +65,8 @@
     "typescript": "^5.4.2",
     "vite": "^8.4.1",
     "vitest": "^5.1.2"
+  },
+  "resolutions": {
+    "@whatwg-node/promise-helpers": "1.3.2"
   }
 }
