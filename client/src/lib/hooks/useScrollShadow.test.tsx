@@ -70,14 +70,17 @@ describe("useScrollShadow", () => {
   });
 
   it("ResizeObserver disconnects", async () => {
-    const { result } = renderHook(() => useScrollShadow());
+    const { result, unmount: unmountHook } = renderHook(() =>
+      useScrollShadow()
+    );
     const { ref } = result.current;
 
-    const { unmount } = await waitFor(() =>
+    const { unmount: unmountComponent } = await waitFor(() =>
       render(<DummyComponent ref={ref} />)
     );
 
-    unmount();
+    unmountComponent();
+    unmountHook();
 
     expect(disconnectSpy).toBeCalled();
   });
