@@ -24,7 +24,7 @@ Do **not** implement resolvers or React components here unless a tiny contract f
 
 ## Outputs
 
-Write under `agents/02_design/outputs/`:
+Write under `agents/02_design/outputs/` (gitignored, local only — create the folder if needed):
 
 | File | Purpose |
 | --- | --- |

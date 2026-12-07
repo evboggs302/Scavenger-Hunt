@@ -46,7 +46,7 @@ cd client && yarn storybook
 
 ## Outputs
 
-Write under `agents/04_verify/outputs/`:
+Write under `agents/04_verify/outputs/` (gitignored, local only — create the folder if needed):
 
 | File | Purpose |
 | --- | --- |
