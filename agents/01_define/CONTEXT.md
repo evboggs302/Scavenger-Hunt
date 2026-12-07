@@ -22,7 +22,7 @@ Capture:
 
 ## Outputs
 
-Write under `agents/01_define/outputs/`:
+Write under `agents/01_define/outputs/` (gitignored, local only — create the folder if needed):
 
 | File | Purpose |
 | --- | --- |
