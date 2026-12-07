@@ -3,7 +3,7 @@ import { AuthenticationError } from "@utils/apolloErrorHandlers";
 import { loadSessionById, readSessionId } from "@utils/session";
 import { createBsonObjectId } from "@utils/transforms/createBsonObjectId";
 
-import type { ExpressMiddlewareOptions } from "@apollo/server/express4";
+import type { ExpressMiddlewareOptions } from "@as-integrations/express4";
 import type { ApolloServerContext } from "@/types/ApolloServerContextType";
 import type { UserPayload } from "@generated/graphql";
 import type { AccountDocument } from "@models/accounts";

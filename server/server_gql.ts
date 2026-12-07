@@ -1,12 +1,12 @@
 import mongoose from "mongoose";
-import express from "express";
+import express, { type Express } from "express";
 import http from "http";
 import cors from "cors";
 import config from "@/config";
 import type { ListenOptions } from "net";
 import { schemaWithResolvers } from "@/schema";
 import { ApolloServer } from "@apollo/server";
-import { expressMiddleware } from "@apollo/server/express4";
+import { expressMiddleware } from "@as-integrations/express4";
 import { ApolloServerPluginDrainHttpServer } from "@apollo/server/plugin/drainHttpServer";
 import { apolloServerMiddlewareOptions } from "@utils/serverSetup/apolloServerMiddlewareOptions";
 import { responseController } from "@controllers/responseController";
@@ -23,7 +23,7 @@ const { findActiveTeamByDevice, saveSMS, saveMMS } = responseController;
 export const startServer = async (
   MongoUri: string = MONGO_URI,
   listenOptions: ListenOptions = { port: PORT }
-) => {
+): Promise<Express | null> => {
   const app = express();
   const httpServer = http.createServer(app);
   const server = new ApolloServer({
