@@ -40,7 +40,7 @@ Prod: UI + Storybook on Render. Local setup: root `README.md`.
 
 1. **One job per folder.** Stay in the current stage until its outputs exist and pass its check.
 2. **Read then write.** Each `CONTEXT.md` lists inputs → work → outputs → how it is checked.
-3. **Write artifacts into that stage’s `outputs/`.** Do not bury briefs inside product code.
+3. **Write artifacts into that stage’s `outputs/`** (gitignored, local only). Create the folder if missing. Do not bury briefs inside product code or commit stage outputs.
 4. **Advance only forward:** `01_define` → `02_design` → `03_implement` → `04_verify`.
 5. **Point at `_shared/`; do not duplicate it.** If a rule changes, edit `_shared/` once.
 6. **Keep root thin.** Update this file only when paths or stage names change.
