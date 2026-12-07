@@ -1,5 +1,5 @@
 import mongoose from "mongoose";
-import express from "express";
+import express, { type Express } from "express";
 import http from "http";
 import cors from "cors";
 import config from "@/config";
@@ -23,7 +23,7 @@ const { findActiveTeamByDevice, saveSMS, saveMMS } = responseController;
 export const startServer = async (
   MongoUri: string = MONGO_URI,
   listenOptions: ListenOptions = { port: PORT }
-) => {
+): Promise<Express | null> => {
   const app = express();
   const httpServer = http.createServer(app);
   const server = new ApolloServer({
