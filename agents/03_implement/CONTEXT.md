@@ -25,7 +25,7 @@ Stay inside the contract. New scope → go back to `01_define` / `02_design`.
 ## Outputs
 
 - Code + tests in `client/` and/or `server/` (the product)
-- Write under `agents/03_implement/outputs/`:
+- Write under `agents/03_implement/outputs/` (gitignored, local only — create the folder if needed):
 
 | File | Purpose |
 | --- | --- |

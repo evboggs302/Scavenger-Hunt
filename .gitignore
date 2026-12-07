@@ -18,4 +18,9 @@ config.env
 yarn-debug.log*
 yarn-error.log*
 /**/*yarn-error.log*
-/**/*.yarn
+
+.pnp.*
+**/.yarn/
+
+# ICM stage artifacts (local only — do not commit)
+agents/*/outputs/

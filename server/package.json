@@ -2,6 +2,7 @@
   "name": "@eboggs302/scavenger_hunt.server",
   "version": "0.1.0",
   "private": true,
+  "packageManager": "yarn@4.19.0",
   "scripts": {
     "clean": "rm -rf ./dist",
     "build": "yarn clean && tsc && tsc-alias",
@@ -54,7 +55,7 @@
     "@types/express-session": "^1.17.7",
     "@types/graphql": "^14.5.0",
     "@types/jsonwebtoken": "^9.0.1",
-    "@types/node": "^22.10.1",
+    "@types/node": "^26.6.11",
     "@types/supertest": "^6.0.2",
     "@vitest/coverage-v8": "^5.1.2",
     "bcryptjs": "^2.4.3",

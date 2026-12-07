@@ -9,17 +9,42 @@ version: 2.1
 
 docker-node: &docker-node
   docker:
-    - image: cimg/node:22.13.0
+    - image: cimg/node:26.14.0
+  environment:
+    # Skip Corepack's interactive "download yarn?" prompt in CI.
+    COREPACK_ENABLE_DOWNLOAD_PROMPT: "0"
 
 git-checkout-root: &git-checkout-root
   checkout:
     path: ~/scavenger-hunt
 
+# cimg/node still ships Yarn 1. Node 26 dropped Corepack, so install it from
+# npm and activate the Yarn version in package.json (yarn@4.19.0).
 yarn-install-step: &yarn-install
   run:
     name: yarn install
     no_output_timeout: 30m # just in case Render has a slow environment
-    command: yarn install --frozen-lockfile
+    command: |
+      set -euo pipefail
+      if ! command -v corepack >/dev/null 2>&1; then
+        echo "Corepack is not bundled with Node.js $(node --version); installing it from npm"
+        if ! npm install -g corepack; then
+          npm install -g --prefix "$HOME/.local" corepack
+        fi
+      fi
+      echo 'export PATH="$HOME/.local/bin:$HOME/bin:$PATH"' >> "$BASH_ENV"
+      export PATH="$HOME/.local/bin:$HOME/bin:$PATH"
+      if ! corepack enable; then
+        echo "Using alternative corepack location"
+        corepack enable --install-directory ~/bin
+      fi
+      corepack prepare yarn@4.19.0 --activate
+      actual="$(yarn --version)"
+      if [ "$actual" != "4.19.0" ]; then
+        echo "Expected Yarn 4.19.0 after Corepack activate, got ${actual}"
+        exit 1
+      fi
+      yarn install --immutable
 
 tsc-check-step: &tsc-check
   run:
