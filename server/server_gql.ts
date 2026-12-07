@@ -6,7 +6,7 @@ import config from "@/config";
 import type { ListenOptions } from "net";
 import { schemaWithResolvers } from "@/schema";
 import { ApolloServer } from "@apollo/server";
-import { expressMiddleware } from "@apollo/server/express4";
+import { expressMiddleware } from "@as-integrations/express4";
 import { ApolloServerPluginDrainHttpServer } from "@apollo/server/plugin/drainHttpServer";
 import { apolloServerMiddlewareOptions } from "@utils/serverSetup/apolloServerMiddlewareOptions";
 import { responseController } from "@controllers/responseController";
