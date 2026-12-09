@@ -23,6 +23,7 @@ Prod: UI + Storybook on Render. Local setup: root `README.md`.
 - **Twilio ingress:** `server/server_gql.ts` (`/twilio/sms`), `server/controllers/responseController.ts`, `server/utils/twilioActions/`
 - **Stable agent rules:** `agents/_shared/`
 - **Code orientation map:** `agents/_shared/code-map.md` (catalog / contract / factory / product)
+- **Slash entry points:** `.cursor/skills/sdlc-{define,design,implement,verify}/` → same stage `CONTEXT.md` files
 
 ## Where to go for a given task
 
@@ -40,9 +41,10 @@ Prod: UI + Storybook on Render. Local setup: root `README.md`.
 
 1. **One job per folder.** Stay in the current stage until its outputs exist and pass its check.
 2. **Read then write.** Each `CONTEXT.md` lists inputs → work → outputs → how it is checked.
-3. **Write artifacts into that stage’s `outputs/`** (gitignored, local only). Create the folder if missing. Do not bury briefs inside product code or commit stage outputs.
-4. **Advance only forward:** `01_define` → `02_design` → `03_implement` → `04_verify`.
-5. **Point at `_shared/`; do not duplicate it.** If a rule changes, edit `_shared/` once.
-6. **Keep root thin.** Update this file only when paths or stage names change.
+3. **Write artifacts into that stage’s `outputs/`** (gitignored, local only). Create the folder if missing. Product code lands only in `client/` and `server/`. Never commit stage outputs or hand-edit `*/generated/`.
+4. **Advance only forward:** `01_define` → `02_design` → `03_implement` → `04_verify`. Never skip define/design to “just build.”
+5. **Gates are real.** When a stage’s checklist is done, stop, show the artifacts, and wait for an explicit human “proceed” before opening the next stage.
+6. **Point at `_shared/`; do not duplicate it.** If a rule changes, edit `_shared/` once.
+7. **Keep root thin.** Update this file only when paths or stage names change.
 
-Fresh agent checklist: read this file → open the matching stage `CONTEXT.md` → follow its inputs/outputs → consult `_shared/` when linked.
+Fresh agent checklist: read this file → open the matching stage `CONTEXT.md` → follow its inputs/outputs → consult `_shared/` when linked → stop at the gate.

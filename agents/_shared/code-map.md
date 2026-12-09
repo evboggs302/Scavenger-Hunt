@@ -19,6 +19,7 @@ Orientation only. **Product code stays in `client/` and `server/`.** This file c
 | --- | --- |
 | `AGENTS.md` | Root agent router |
 | `agents/**` | ICM stages, shared rules, walk-test |
+| `.cursor/skills/sdlc-*` | Slash entry points into the same stage `CONTEXT.md` files |
 | `README.md` | Human local-dev guide |
 | `system-diagram.png` | Architecture overview |
 | `server/controllers/rawTwilioResponses/` | Sample Twilio SMS/MMS payloads |

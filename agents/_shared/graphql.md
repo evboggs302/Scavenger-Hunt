@@ -27,3 +27,4 @@
 
 - Duplicate type definitions across client and server by hand.
 - Commit partial codegen (SDL changed but generated files stale).
+- Hand-edit `server/generated/` or `client/src/generated/` — change SDL/operations and re-run codegen (`server/` then `client/`).

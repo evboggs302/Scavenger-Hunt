@@ -2,25 +2,36 @@
 
 ## Inputs
 
-- `agents/01_define/outputs/brief.md`
-- `agents/02_design/outputs/contract.md` and `test-plan.md`
+- `agents/01_define/outputs/brief.md` (approved)
+- `agents/02_design/outputs/contract.md` and `test-plan.md` (approved)
 - Shared rules: `typescript.md`, `graphql.md`, `twilio.md`, `testing.md`
 - Product trees: `client/`, `server/` (see `code-map.md`)
 
 ## What it does
 
-Implement the approved contract and the tests the plan requires.
+Implement the approved contract and the tests the plan requires. Stay inside the contract. New scope → go back to `01_define` / `02_design`.
 
 Typical order:
 
-1. Server SDL in `server/graphql/` → `yarn codegen` in `server/`
-2. Resolvers / models / Twilio utils as needed
-3. Client operations in `client/src/graphql/` → `yarn codegen` in `client/`
+1. Server SDL in `server/graphql/` → **`cd server && yarn codegen`**
+2. Resolvers / models / Twilio utils as needed (Twilio/webhook work: follow `agents/_shared/twilio.md`)
+3. Client operations in `client/src/graphql/` → **`cd client && yarn codegen`**
 4. Feature UI under `client/src/features/<domain>/` or pages under `client/src/pages/`
 5. Unit tests (Vitest), Storybook stories when UI is user-facing
 6. MSW handlers if client tests need GraphQL fixtures
 
-Stay inside the contract. New scope → go back to `01_define` / `02_design`.
+### Codegen discipline (required)
+
+Whenever SDL or client operations change in this stage:
+
+1. `cd server && yarn codegen`
+2. Then `cd client && yarn codegen`
+
+Never hand-edit `server/generated/` or `client/src/generated/`. Committing stale generated files is a common failure mode — regenerate before smoke checks.
+
+### Twilio / webhook
+
+If inbound SMS/MMS, signature verification, or `/twilio/sms` changes: follow `agents/_shared/twilio.md` (subaccount signature verify; never log tokens). Local fixture checks land in `04_verify`.
 
 ## Outputs
 
@@ -31,6 +42,8 @@ Stay inside the contract. New scope → go back to `01_define` / `02_design`.
 | --- | --- |
 | `change-log.md` | Short bullet list of what landed (paths + behavior) |
 | `deviations.md` | Only if implementation differs from contract — why |
+
+Do **not** commit stage `outputs/`. Do **not** put briefs or contracts into product trees.
 
 ## How it is checked
 
@@ -47,9 +60,17 @@ cd ../server && yarn test
 ```
 
 - [ ] Diff matches `contract.md` (or documented in `deviations.md`)
-- [ ] Codegen artifacts regenerated when SDL/operations changed
+- [ ] Codegen run in `server/` then `client/` when SDL/operations changed; generated trees not hand-edited
 - [ ] New behavior covered per `test-plan.md` (at least unit level here)
 - [ ] No secrets committed; `.env` patterns respected
+- [ ] Twilio changes respect signature verification and token logging rules
+
+### Gate (hard stop)
+
+1. Finish smoke commands and write `change-log.md` (+ `deviations.md` if needed).
+2. Present the diff summary and `change-log.md` to the human.
+3. Walk the checklist.
+4. **Stop.** Do not open `04_verify` until the human says **proceed**.
 
 Pass → `agents/04_verify/`. Fail → fix in this stage.
 

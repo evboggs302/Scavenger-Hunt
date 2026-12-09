@@ -33,10 +33,12 @@ cd client && yarn storybook
 
 ### When Twilio / SMS / MMS / webhook changed
 
-- Confirm signature verification path still used (`verifyTwilioWebhookSignature`)
+Route through `agents/_shared/twilio.md`, then:
+
+- Confirm signature verification path still used (`verifyTwilioWebhookSignature` with the **subaccount** token)
 - Replay or inspect fixtures under `server/controllers/rawTwilioResponses/`
-- Hit local `/twilio/sms` only with safe test credentials; never log subaccount auth tokens
-- See `agents/_shared/twilio.md`
+- Hit local `/twilio/sms` only with safe test credentials; **never** log subaccount auth tokens
+- Record what you ran in `verify-report.md`
 
 ### Before merge / deploy notes
 
@@ -52,6 +54,8 @@ Write under `agents/04_verify/outputs/` (gitignored, local only — create the f
 | --- | --- |
 | `verify-report.md` | Commands run, pass/fail, Storybook/Twilio notes, residual risk |
 
+Do **not** commit this file. Do **not** treat verify notes as product code.
+
 ## How it is checked
 
 **Human review** of `verify-report.md` + CI on the PR:
@@ -59,8 +63,16 @@ Write under `agents/04_verify/outputs/` (gitignored, local only — create the f
 - [ ] All “Always” commands passed (or failures explained and fixed)
 - [ ] Acceptance criteria from the brief each marked done / not done
 - [ ] Storybook checked if UI changed
-- [ ] Twilio local notes present if messaging/webhook changed
+- [ ] Twilio local / fixture notes present if messaging/webhook changed
 - [ ] Concerns captured for the PR template
+- [ ] No stage `outputs/` or hand-edited generated files in the git diff
+
+### Gate (hard stop)
+
+1. Write `verify-report.md`.
+2. Present it to the human (commands, Twilio/Storybook notes, residual risk).
+3. Walk the checklist.
+4. **Stop.** Do not claim “ready to merge” until the human reviews the report. Failures return to `03_implement` (or earlier if the contract was wrong).
 
 Pass → ready for PR review / merge. Fail → return to `03_implement` (or earlier if the contract was wrong).
 
