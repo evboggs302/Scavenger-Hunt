@@ -2,10 +2,10 @@
 
 ## Inputs
 
-- `agents/01_define/outputs/brief.md` (required)
+- `agents/01_define/outputs/brief.md` (required; must already be human-approved)
 - Current GraphQL SDL: `server/graphql/*.graphql`
 - Related client operations under `client/src/graphql/`
-- Shared rules: `agents/_shared/graphql.md`, `twilio.md` (if SMS/MMS), `typescript.md`
+- Shared rules: `agents/_shared/graphql.md`, `twilio.md` (if SMS/MMS/webhook), `typescript.md`
 
 ## What it does
 
@@ -14,13 +14,24 @@ Lock the contract before code. Prefer editing or proposing SDL / operation shape
 Decide and write down:
 
 - GraphQL types, fields, inputs, mutations/queries/subscriptions touched
-- REST/Twilio webhook behavior if relevant (`/twilio/sms` pipeline)
+- REST/Twilio webhook behavior if relevant (`/twilio/sms` pipeline) — read `agents/_shared/twilio.md` first
 - UI surfaces (page/feature/Storybook story) and user-visible states
 - Data model notes (Mongoose collections) when schema shape changes
 - Error / authz expectations
-- Test plan sketch (unit / Storybook / e2e / Twilio local)
+- Test plan sketch (unit / Storybook / e2e / Twilio local fixtures)
 
 Do **not** implement resolvers or React components here unless a tiny contract file is the deliverable (e.g. new `.graphql` stub agreed in review).
+
+Do **not** paste long `_shared/` rules into this folder — link them.
+
+### Codegen discipline (contract stage)
+
+If this stage lands or edits real SDL / client operations (rare; usually deferred to `03`):
+
+1. `cd server && yarn codegen`
+2. Then `cd client && yarn codegen`
+
+Never hand-edit `server/generated/` or `client/src/generated/`. Stale generated files are a common failure mode — full regeneration belongs with implementation in `03` whenever SDL or operations change.
 
 ## Outputs
 
@@ -33,15 +44,25 @@ Write under `agents/02_design/outputs/` (gitignored, local only — create the f
 
 Optional: draft `.graphql` snippets pasted into `contract.md` (landed for real in `03_implement`).
 
+Do **not** commit these files. Product code still lands only in `client/` / `server/` during `03`.
+
 ## How it is checked
 
 **Human review** of `contract.md` + `test-plan.md`:
 
 - [ ] Every acceptance criterion from the brief maps to a contract item
 - [ ] GraphQL names match repo conventions (`agents/_shared/graphql.md`)
-- [ ] Twilio/billing side effects called out when messages are sent
+- [ ] Twilio/billing side effects called out when messages or `/twilio/sms` behavior change (signature verify + never log tokens)
 - [ ] UI states listed (loading / empty / error / success) where UI changes
-- [ ] Test plan is runnable with existing scripts
+- [ ] Test plan is runnable with existing scripts (include Twilio fixture checks when messaging changes)
+- [ ] No implementation digression (algorithms, component trees, copy-pasted shared rules)
+
+### Gate (hard stop)
+
+1. Write the outputs above.
+2. Present `contract.md` and `test-plan.md` to the human.
+3. Walk the checklist.
+4. **Stop.** Do not open `03_implement` or write product code until the human says **proceed**.
 
 Pass → `agents/03_implement/`. Fail → revise contract; do not code yet.
 

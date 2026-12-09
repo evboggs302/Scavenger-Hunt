@@ -11,6 +11,8 @@
 
 Turn a raw request into a short, testable brief. No code changes in this stage.
 
+Even if the ask is “just build it,” still write a brief first. Do not invent API shapes, file diffs, or implementation plans here.
+
 Capture:
 
 - Problem / goal in one sentence
@@ -29,6 +31,8 @@ Write under `agents/01_define/outputs/` (gitignored, local only — create the f
 | `brief.md` | Goal, scope, acceptance criteria, domains, questions |
 | `notes.md` | Optional scratch; keep disposable |
 
+Do **not** commit these files. Do **not** bury the brief inside `client/` or `server/`.
+
 ## How it is checked
 
 **Human review** of `brief.md`:
@@ -37,7 +41,14 @@ Write under `agents/01_define/outputs/` (gitignored, local only — create the f
 - [ ] Acceptance criteria are binary / observable
 - [ ] Scope names concrete folders or GraphQL types when known
 - [ ] Open questions are listed (or explicitly “none”)
-- [ ] No implementation detail that belongs in `02_design`
+- [ ] No implementation detail that belongs in `02_design` (no resolvers, components, codegen steps, or file-by-file plans)
+
+### Gate (hard stop)
+
+1. Write the outputs above.
+2. Present `brief.md` (path + contents or clear summary) to the human.
+3. Walk the checklist aloud or in chat.
+4. **Stop.** Do not open `02_design`, edit product code, or claim the feature is designed until the human says **proceed**.
 
 Pass → proceed to `agents/02_design/`. Fail → revise brief; do not design yet.
 

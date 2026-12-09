@@ -24,3 +24,5 @@
 ## When changing Twilio behavior
 
 Document in `02_design` contract: direction (in/out), media (SMS/MMS), hunt lifecycle hook, and verify steps for `04_verify`.
+
+`04_verify` must exercise local fixtures under `server/controllers/rawTwilioResponses/` (and signature unit coverage when that path changes). Do not skip the Twilio section of the verify checklist when messaging or `/twilio/sms` is in the diff.

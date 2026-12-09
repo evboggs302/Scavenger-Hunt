@@ -1,15 +1,17 @@
 # Walk-test — fresh agent orientation
 
-**Date:** 2026-12-07  
+**Date:** 2026-12-08  
 **Method:** Read-only pass as if no prior memory. Only `AGENTS.md` and stage `CONTEXT.md` files (plus linked `_shared/` when a stage names them).
+
+Re-run this after any structural change to `AGENTS.md`, stage folders, slash skills, or `_shared/` paths. Drop a fresh agent (or new chat) on `AGENTS.md` and confirm it orients without extra prompting.
 
 ## Steps exercised
 
-1. Open `AGENTS.md` → know this is client + server + Twilio + Render, and that work runs through `agents/01`–`04`.
-2. Pick “new feature” → routed to `agents/01_define/CONTEXT.md`.
-3. From 01 outputs, 02 lists contract inputs and `_shared/graphql.md` / `twilio.md`.
-4. 03 points at real product paths and check commands without restating TS/Twilio rules.
-5. 04 lists verify commands, Storybook, Twilio, and CI/deploy pointers.
+1. Open `AGENTS.md` → know this is client + server + Twilio + Render, and that work runs through `agents/01`–`04` with hard stop gates.
+2. Pick “new feature” → routed to `agents/01_define/CONTEXT.md` (or `/sdlc-define`); brief only; stop and show artifacts before proceed.
+3. From 01 outputs, 02 lists contract inputs and `_shared/graphql.md` / `twilio.md`; codegen order called out; stop for proceed.
+4. 03 points at real product paths, requires `yarn codegen` in `server/` then `client/` when SDL/ops change, and check commands without restating TS/Twilio rules.
+5. 04 lists verify commands, Storybook, Twilio fixture checks, and CI/deploy pointers; stop on `verify-report.md`.
 6. `agents/_shared/code-map.md` answers “where does X live?” without moving code.
 
 ## Result
@@ -18,8 +20,9 @@
 
 - Orient on repo layout from the root router
 - Know the next folder to open for feature work
+- Treat stage checklists as gates (show artifacts; wait for “proceed”)
 - Find stable rules once (in `_shared/`) instead of hunting README/CI ad hoc
-- See where stage artifacts must be written (`outputs/`)
+- See where stage artifacts must be written (`outputs/`, gitignored)
 - Distinguish catalog/contract/factory/product without rearranging `client/` or `server/`
 
 ## Gaps noted (non-blocking)
@@ -29,6 +32,13 @@
 - No automated script enforces stage order; human review checklists in each `CONTEXT.md` are the gate.
 - Shipping stays in `04_verify` (plus PR rules); there is no separate `05_ship` stage.
 
+## What to avoid (kickoff + agents)
+
+- Dumping the whole feature request and saying “just build it” — always start at `01_define`
+- Writing implementation details into `brief.md` or inventing contracts inside design docs that belong in code later
+- Copy-pasting long `_shared/` rules into stage folders
+- Committing stage `outputs/` or hand-editing `*/generated/`
+
 ## Recommended first real run
 
-Use a small, cross-cutting feature (schema + UI + optional SMS) so all four stages get exercised end-to-end. See PR / summary for the concrete recommendation.
+Use a **small, cross-cutting** feature (schema + UI + optional SMS) so all four stages get exercised end-to-end. That surfaces gaps in contracts or shared rules faster than a UI-only or server-only change.

@@ -38,4 +38,5 @@ CircleCI `pr-checks`: client/server typecheck + UI unit tests. E2E is not requir
 ## Stage mapping
 
 - **03_implement:** write the tests named in `test-plan.md`
-- **04_verify:** run the suite and record results in `verify-report.md`
+- **04_verify:** run the suite and record results in `verify-report.md`; include Twilio fixture / signature checks when messaging or `/twilio/sms` changed
+- Stage checklists are hard stops: show artifacts and wait for human **proceed** before the next stage
