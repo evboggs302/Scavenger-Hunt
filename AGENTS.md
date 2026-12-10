@@ -6,12 +6,12 @@ Short map only. Do not dump long rules here. Follow numbered stages; read `_shar
 
 Full-stack TypeScript scavenger-hunt app:
 
-| Area | Path | Role |
-| --- | --- | --- |
-| React/Vite UI | `client/` | Hunt dashboard, auth, Storybook, Vitest, Playwright |
-| Apollo + Mongo | `server/` | GraphQL schema/resolvers, Twilio SMS/MMS, Stripe |
-| CI / deploy | `.circleci/` | PR typecheck + unit tests; `master` deploys to Render |
-| Agent workflow | `agents/` | ICM stages + shared rules (this file routes you there) |
+| Area           | Path         | Role                                                   |
+| -------------- | ------------ | ------------------------------------------------------ |
+| React/Vite UI  | `client/`    | Hunt dashboard, auth, Storybook, Vitest, Playwright    |
+| Apollo + Mongo | `server/`    | GraphQL schema/resolvers, Twilio SMS/MMS, Stripe       |
+| CI / deploy    | `.circleci/` | PR typecheck + unit tests; `master` deploys to Render  |
+| Agent workflow | `agents/`    | ICM stages + shared rules (this file routes you there) |
 
 Prod: UI + Storybook on Render. Local setup: root `README.md`.
 
@@ -27,21 +27,21 @@ Prod: UI + Storybook on Render. Local setup: root `README.md`.
 
 ## Where to go for a given task
 
-| Task | Start here |
-| --- | --- |
-| New feature or bug | `agents/01_define/` then advance stages in order |
-| API / schema / UI contract only | `agents/02_design/` (requires `01_define` brief) |
-| Implementation + tests | `agents/03_implement/` |
-| Lint, types, Storybook, Twilio checks | `agents/04_verify/` |
+| Task                                        | Start here                                        |
+| ------------------------------------------- | ------------------------------------------------- |
+| New feature or bug                          | `agents/01_define/` then advance stages in order  |
+| API / schema / UI contract only             | `agents/02_design/` (requires `01_define` brief)  |
+| Implementation + tests                      | `agents/03_implement/`                            |
+| Lint, types, Storybook, Twilio checks       | `agents/04_verify/`                               |
 | Conventions (TS, GQL, Twilio, test, deploy) | `agents/_shared/` — never copy into stage folders |
-| “What is this file?” | `agents/_shared/code-map.md` |
-| Human orientation check | `agents/walk-test.md` |
+| “What is this file?”                        | `agents/_shared/code-map.md`                      |
+| Human orientation check                     | `agents/walk-test.md`                             |
 
 ## How to use the stages
 
 1. **One job per folder.** Stay in the current stage until its outputs exist and pass its check.
 2. **Read then write.** Each `CONTEXT.md` lists inputs → work → outputs → how it is checked.
-3. **Write artifacts into that stage’s `outputs/`** (gitignored, local only). Create the folder if missing. Product code lands only in `client/` and `server/`. Never commit stage outputs or hand-edit `*/generated/`.
+3. **Write artifacts into that stage’s `outputs/<slug>/`** (gitignored, local only; one kebab-case `<slug>` per workstream so multiple defines/workstreams can coexist). Create the folder if missing. Product code lands only in `client/` and `server/` (or a new service approved in `02_design`). Never commit stage outputs or hand-edit `*/generated/`.
 4. **Advance only forward:** `01_define` → `02_design` → `03_implement` → `04_verify`. Never skip define/design to “just build.”
 5. **Gates are real.** When a stage’s checklist is done, stop, show the artifacts, and wait for an explicit human “proceed” before opening the next stage.
 6. **Point at `_shared/`; do not duplicate it.** If a rule changes, edit `_shared/` once.

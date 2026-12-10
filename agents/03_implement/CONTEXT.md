@@ -2,8 +2,8 @@
 
 ## Inputs
 
-- `agents/01_define/outputs/brief.md` (approved)
-- `agents/02_design/outputs/contract.md` and `test-plan.md` (approved)
+- `agents/01_define/outputs/<slug>/brief.md` (approved)
+- `agents/02_design/outputs/<slug>/contract.md` and `test-plan.md` (approved; if `<slug>` is omitted and multiple designs exist, list them and ask which to advance)
 - Shared rules: `typescript.md`, `graphql.md`, `twilio.md`, `testing.md`
 - Product trees: `client/`, `server/` (see `code-map.md`)
 
@@ -36,12 +36,12 @@ If inbound SMS/MMS, signature verification, or `/twilio/sms` changes: follow `ag
 ## Outputs
 
 - Code + tests in `client/` and/or `server/` (the product)
-- Write under `agents/03_implement/outputs/` (gitignored, local only — create the folder if needed):
+- Write under `agents/03_implement/outputs/<slug>/` (gitignored, local only — create the folder if needed, matching the `<slug>` from `02_design`):
 
-| File | Purpose |
-| --- | --- |
+| File            | Purpose                                             |
+| --------------- | --------------------------------------------------- |
 | `change-log.md` | Short bullet list of what landed (paths + behavior) |
-| `deviations.md` | Only if implementation differs from contract — why |
+| `deviations.md` | Only if implementation differs from contract — why  |
 
 Do **not** commit stage `outputs/`. Do **not** put briefs or contracts into product trees.
 
