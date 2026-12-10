@@ -1,6 +1,5 @@
-import IconButton from "@mui/material/IconButton";
-import Tooltip from "@mui/material/Tooltip";
-import PlaylistAddCircleIcon from "@mui/icons-material/PlaylistAddCircle";
+import { ActionIcon, Tooltip } from "@mantine/core";
+import { IconPlaylistAdd } from "@tabler/icons-react";
 
 type CreateCardsProps = {
   onClick: () => void;
@@ -12,14 +11,15 @@ export const CreateCardsIconButton = ({
   tooltipText,
 }: CreateCardsProps) => {
   return (
-    <Tooltip title={tooltipText || "Create new"}>
-      <IconButton
+    <Tooltip label={tooltipText || "Create new"}>
+      <ActionIcon
         aria-label="create-cards-icon-button"
         onClick={onClick}
-        sx={{ marginRight: "6px" }}
+        variant="subtle"
+        style={{ marginRight: 6 }}
       >
-        <PlaylistAddCircleIcon />
-      </IconButton>
+        <IconPlaylistAdd size={22} />
+      </ActionIcon>
     </Tooltip>
   );
 };

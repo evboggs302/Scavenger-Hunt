@@ -1,27 +1,44 @@
-import type { CSSProperties, PropsWithChildren } from "react";
-import TableCell, { type TableCellProps } from "@mui/material/TableCell";
+import type { CSSProperties, PropsWithChildren, TdHTMLAttributes } from "react";
+import { Box, type BoxProps } from "@mantine/core";
 
-interface TextTableCellProps extends TableCellProps {
+type TextTableCellProps = PropsWithChildren<{
   style?: CSSProperties;
-}
+  sx?: BoxProps["sx"];
+  align?: TdHTMLAttributes<HTMLTableCellElement>["align"];
+  width?: TdHTMLAttributes<HTMLTableCellElement>["width"];
+  title?: string;
+}>;
 
-export const TextTableCell: React.FC<PropsWithChildren<TextTableCellProps>> = ({
+export const TextTableCell = ({
   style,
+  sx,
+  align,
+  width,
+  title,
   children,
-  ...rest
-}) => {
+}: TextTableCellProps) => {
   return (
-    <TableCell
+    <Box
+      component="td"
       data-testid="text-table-cell"
+      title={title}
+      sx={sx}
       style={{
         overflow: "hidden",
         textOverflow: "ellipsis",
         whiteSpace: "nowrap",
+        textAlign:
+          align === "left" ||
+          align === "center" ||
+          align === "right" ||
+          align === "justify"
+            ? align
+            : undefined,
+        width,
         ...style,
       }}
-      {...rest}
     >
       {children}
-    </TableCell>
+    </Box>
   );
 };

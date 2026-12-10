@@ -1,25 +1,24 @@
-import { TableBody, TableCell, TableRow } from "@mui/material";
-import Box from "@mui/material/Box";
+import { Box, Table } from "@mantine/core";
 
 type EmptyPlaceholderProps = {
   placeholderText?: string;
 };
 
-export const EmptyPlaceholder: React.FC<EmptyPlaceholderProps> = ({
+export const EmptyPlaceholder = ({
   placeholderText,
-}) => {
+}: EmptyPlaceholderProps) => {
   return (
-    <TableBody>
-      <TableRow>
-        <TableCell>
+    <Table.Tbody>
+      <Table.Tr>
+        <Table.Td>
           <Box
             data-testid="table-empty-placeholder"
-            style={{ width: "100%", textAlign: "center", padding: "20px" }}
+            style={{ width: "100%", textAlign: "center", padding: 20 }}
           >
             {placeholderText ? placeholderText : "No data to display."}
           </Box>
-        </TableCell>
-      </TableRow>
-    </TableBody>
+        </Table.Td>
+      </Table.Tr>
+    </Table.Tbody>
   );
 };

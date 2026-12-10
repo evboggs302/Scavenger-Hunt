@@ -1,34 +1,26 @@
-import ImageList from "@mui/material/ImageList";
+import { Box, Image } from "@mantine/core";
 import JourneyForgePNG from "./journey_forge.png";
-import ImageListItem from "@mui/material/ImageListItem";
 
-export const JourneyForgeIcon: React.FC<{ hoverEffect?: boolean }> = ({
+export const JourneyForgeIcon = ({
   hoverEffect = false,
+}: {
+  hoverEffect?: boolean;
 }) => {
   return (
-    <ImageList
-      sx={{
+    <Box
+      style={{
         display: "flex",
         flexDirection: "column",
         justifyContent: "center",
         alignItems: "center",
       }}
     >
-      <ImageListItem
-        sx={{
-          ":hover": {
-            cursor: hoverEffect ? "pointer" : undefined,
-          },
-        }}
-      >
-        <img
-          src={JourneyForgePNG}
-          alt="journey-forge-icon"
-          style={{
-            objectFit: "contain",
-          }}
-        />
-      </ImageListItem>
-    </ImageList>
+      <Image
+        src={JourneyForgePNG}
+        alt="journey-forge-icon"
+        fit="contain"
+        style={{ cursor: hoverEffect ? "pointer" : undefined }}
+      />
+    </Box>
   );
 };

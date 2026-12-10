@@ -1,7 +1,12 @@
-import { render, screen } from "@testing-library/react";
+import type { ReactNode } from "react";
+import { render as rtlRender, screen } from "@testing-library/react";
+import { Table as MantineTable } from "@mantine/core";
+import { AppMantineProviders } from "@lib/context/AppMantineProviders";
 import { Table } from "./Table";
-import TableRow from "@mui/material/TableRow";
 import { TextTableCell } from "./TextTableCell";
+
+const render = (ui: ReactNode) =>
+  rtlRender(ui, { wrapper: AppMantineProviders });
 
 describe("Table", () => {
   const { getAllByTestId, getByTestId } = screen;
@@ -24,10 +29,10 @@ describe("Table", () => {
 
   it("should render fixed header when provided data", () => {
     const FixedHeader = () => (
-      <TableRow>
+      <MantineTable.Tr>
         <TextTableCell>ID</TextTableCell>
         <TextTableCell>ITEM</TextTableCell>
-      </TableRow>
+      </MantineTable.Tr>
     );
 
     render(
