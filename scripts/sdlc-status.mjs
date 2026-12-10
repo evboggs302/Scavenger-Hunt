@@ -166,19 +166,109 @@ export function discoverRoots(cwd) {
 }
 
 /**
+ * @param {string} value
+ */
+function tableCell(value) {
+  return value.replace(/\|/g, "\\|").replace(/\r?\n/g, " ");
+}
+
+/**
+ * @param {string} status
+ */
+function displayStatus(status) {
+  if (status === "file missing") {
+    return "Missing";
+  }
+  if (status === "no Status line") {
+    return "No status";
+  }
+  return status.charAt(0).toUpperCase() + status.slice(1);
+}
+
+/**
+ * @param {string} questions
+ */
+function unansweredCount(questions) {
+  const match = questions.match(/^(\d+) answered, (\d+) unanswered$/);
+  return match ? Number(match[2]) : 0;
+}
+
+/**
+ * @param {{ file: string, status: string, questions: string }[]} stageRows
+ */
+function stageCell(stageRows) {
+  if (stageRows.length === 0) {
+    return "—";
+  }
+  const labels = stageRows.map((row) => displayStatus(row.status));
+  const unique = [...new Set(labels)];
+  let text =
+    unique.length === 1
+      ? unique[0]
+      : stageRows
+          .map(
+            (row) =>
+              `${row.file.replace(/\.md$/, "")} ${displayStatus(row.status)}`
+          )
+          .join(", ");
+  const open = stageRows.reduce(
+    (sum, row) => sum + unansweredCount(row.questions),
+    0
+  );
+  if (open > 0) {
+    text += ` · ${open} open`;
+  }
+  const present = stageRows.filter((row) => row.status !== "file missing");
+  if (
+    present.length > 0 &&
+    present.every((row) => row.questions === "section missing")
+  ) {
+    text += " *";
+  }
+  return text;
+}
+
+/**
+ * Short checkout names. A worktree named `<repo>-<slug>` keeps just `<slug>`.
+ * @param {string[]} roots
+ * @returns {Map<string, string>}
+ */
+function checkoutLabels(roots) {
+  const primary = path.basename(roots[0] ?? "");
+  /** @type {Map<string, string>} */
+  const shortened = new Map();
+  for (const root of roots) {
+    const base = path.basename(root);
+    const label =
+      base !== primary && base.startsWith(`${primary}-`)
+        ? base.slice(primary.length + 1)
+        : base;
+    shortened.set(root, label);
+  }
+  /** @type {Map<string, number>} */
+  const counts = new Map();
+  for (const label of shortened.values()) {
+    counts.set(label, (counts.get(label) ?? 0) + 1);
+  }
+  /** @type {Map<string, string>} */
+  const labels = new Map();
+  for (const root of roots) {
+    const short = shortened.get(root) ?? path.basename(root);
+    const label =
+      (counts.get(short) ?? 0) > 1
+        ? `${path.basename(path.dirname(root))}/${path.basename(root)}`
+        : short;
+    labels.set(root, label);
+  }
+  return labels;
+}
+
+/**
  * @param {string[]} roots
  * @param {string | undefined} slugFilter
+ * @returns {{ slug: string, root: string, rows: { stage: string, file: string, abs: string, status: string, questions: string }[] }[]}
  */
-export function renderReport(roots, slugFilter) {
-  const lines = [];
-  lines.push(
-    `Searched ${roots.length} checkout${roots.length === 1 ? "" : "s"}.`
-  );
-  for (const root of roots) {
-    lines.push(`- ${root}`);
-  }
-  lines.push("");
-
+function collectHits(roots, slugFilter) {
   /** @type {{ slug: string, root: string, rows: { stage: string, file: string, abs: string, status: string, questions: string }[] }[]} */
   const hits = [];
   for (const root of roots) {
@@ -189,47 +279,142 @@ export function renderReport(roots, slugFilter) {
       hits.push({ slug, root, rows });
     }
   }
-  hits.sort((a, b) =>
-    a.slug === b.slug
-      ? a.root.localeCompare(b.root)
-      : a.slug.localeCompare(b.slug)
-  );
+  hits.sort((a, b) => {
+    const bySlug = a.slug.localeCompare(b.slug);
+    if (bySlug !== 0) {
+      return bySlug;
+    }
+    return roots.indexOf(a.root) - roots.indexOf(b.root);
+  });
+  return hits;
+}
 
+/**
+ * @param {string[]} roots
+ * @param {string | undefined} slugFilter
+ */
+export function renderReport(roots, slugFilter) {
+  const hits = collectHits(roots, slugFilter);
   if (hits.length === 0) {
-    lines.push(
+    return [
       slugFilter
         ? `No artifacts for ${slugFilter}.`
-        : "No stage artifacts on this machine."
-    );
-    lines.push(
-      "Stage outputs stay in agents/<stage>/outputs/<slug>/ and are gitignored. This command reads whatever checkout it is run in, including other git worktrees of the same repo."
-    );
-    return lines.join("\n");
+        : "No stage artifacts on this machine.",
+      "",
+      "Stage outputs stay in agents/<stage>/outputs/<slug>/ and are gitignored. This command reads every git worktree of the repo.",
+    ].join("\n");
   }
 
-  for (const hit of hits) {
-    lines.push(hit.slug);
-    lines.push(`  ${hit.root}`);
-    const present = new Set(hit.rows.map((row) => row.stage));
-    for (const stage of STAGES) {
-      const stageRows = hit.rows.filter((row) => row.stage === stage.id);
-      if (stageRows.length === 0) {
-        lines.push(`  ${stage.id}  (none)`);
-        continue;
-      }
-      for (const row of stageRows) {
-        lines.push(
-          `  ${stage.id}  ${row.file}  ${row.status}  questions: ${row.questions}`
-        );
-        lines.push(`    ${row.abs}`);
-      }
+  const home = roots[0];
+  const labels = checkoutLabels(roots);
+  const implementing = new Set(
+    hits
+      .filter((hit) => hit.root !== home && implementIsOpen(hit.rows))
+      .map((hit) => hit.slug)
+  );
+  const header = ["Slug", ...STAGES.map((stage) => stageLabel(stage.id))];
+  const lines = [
+    `| ${header.join(" | ")} |`,
+    `| ${header.map(() => "---").join(" | ")} |`,
+  ];
+  let marked = false;
+  for (const [slug, group] of groupBySlug(hits)) {
+    const inHome = group.some((hit) => hit.root === home);
+    const name = inHome
+      ? slug
+      : `${slug} (${labels.get(group[0].root) ?? group[0].root})`;
+    const cells = STAGES.map((stage) => {
+      const perCheckout = group.map((hit) => {
+        const raw = stageCell(hit.rows.filter((row) => row.stage === stage.id));
+        return stage.id === "03_implement" && implementing.has(slug)
+          ? implementProgress(raw)
+          : raw;
+      });
+      return mergeCells(perCheckout);
+    });
+    if (cells.some((cell) => cell.endsWith(" *"))) {
+      marked = true;
     }
-    if (present.size === 0) {
-      lines.push("  (no stage files)");
-    }
-    lines.push("");
+    lines.push(`| ${[name, ...cells].map(tableCell).join(" | ")} |`);
   }
-  return lines.join("\n").trimEnd();
+  if (marked) {
+    lines.push("", "\\* Open questions section is missing.");
+  }
+  if (roots.length > 1) {
+    lines.push("", `Home: ${labels.get(home) ?? home}`, "");
+  } else {
+    lines.push("", "Checkouts", "");
+  }
+  for (const root of roots) {
+    lines.push(`- ${labels.get(root) ?? root}: \`${root}\``);
+  }
+  return lines.join("\n");
+}
+
+/**
+ * @param {{ slug: string, root: string, rows: { stage: string, file: string, abs: string, status: string, questions: string }[] }[]} hits
+ */
+function groupBySlug(hits) {
+  /** @type {Map<string, typeof hits>} */
+  const groups = new Map();
+  for (const hit of hits) {
+    const group = groups.get(hit.slug) ?? [];
+    group.push(hit);
+    groups.set(hit.slug, group);
+  }
+  return groups;
+}
+
+/**
+ * One cell per stage. Identical checkouts collapse. A real disagreement stays visible.
+ * @param {string[]} cells
+ */
+function mergeCells(cells) {
+  const present = cells.filter((cell) => cell !== "—");
+  if (present.length === 0) {
+    return "—";
+  }
+  const unique = [...new Set(present)];
+  if (unique.length === 1) {
+    return unique[0];
+  }
+  if (unique.includes("In progress")) {
+    return "In progress";
+  }
+  return unique.join(" · ");
+}
+
+/**
+ * A worktree with implement files and no real status means that stage is underway.
+ * @param {{ stage: string, status: string }[]} rows
+ */
+function implementIsOpen(rows) {
+  const stageRows = rows.filter((row) => row.stage === "03_implement");
+  return (
+    stageRows.length > 0 &&
+    stageRows.every(
+      (row) => row.status === "file missing" || row.status === "no Status line"
+    )
+  );
+}
+
+/**
+ * @param {string} cell
+ */
+function implementProgress(cell) {
+  const bare = cell.endsWith(" *") ? cell.slice(0, -2) : cell;
+  if (bare !== "—" && bare !== "Missing" && bare !== "No status") {
+    return cell;
+  }
+  return cell.endsWith(" *") ? "In progress *" : "In progress";
+}
+
+/**
+ * @param {string} stageId
+ */
+function stageLabel(stageId) {
+  const name = stageId.replace(/^\d+_/, "").replaceAll("_", " ");
+  return name.charAt(0).toUpperCase() + name.slice(1);
 }
 
 function main() {
