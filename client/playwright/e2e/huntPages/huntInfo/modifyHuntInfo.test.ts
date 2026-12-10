@@ -28,9 +28,11 @@ e2eTest("Modify hunt info page", async ({ page, InfoPage, hunt }) => {
   await e2eTest.step("Change values", async () => {
     await InfoPage.setHuntValues(newValues);
 
-    await expect(page.getByLabel("Hunt Name")).toHaveValue(newName);
-    await expect(page.getByLabel("Start Date")).toHaveValue(startDate);
-    await expect(page.getByLabel("End Date")).toHaveValue(endDate);
+    await expect(page.getByLabel("Hunt name")).toHaveValue(newName);
+    await expect(page.getByTestId("update-hunt-start")).toContainText(
+      startDate
+    );
+    await expect(page.getByTestId("update-hunt-end")).toContainText(endDate);
     await expect(page.getByTestId("update-hunt-recall-message")).toHaveValue(
       "Updated recall message"
     );
