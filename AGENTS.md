@@ -23,6 +23,7 @@ Prod: UI + Storybook on Render. Local setup: root `README.md`.
 - **Twilio ingress:** `server/server_gql.ts` (`/twilio/sms`), `server/controllers/responseController.ts`, `server/utils/twilioActions/`
 - **Stable agent rules:** `agents/_shared/`
 - **Code orientation map:** `agents/_shared/code-map.md` (catalog / contract / factory / product)
+- **MCP usage:** `agents/_shared/mcp.md` (servers in `.cursor/mcp.json`)
 - **Slash entry points:** `.cursor/skills/sdlc-{define,design,implement,verify}/` activate `.cursor/agents/sdlc-{define,design,implement,verify}.md`, which follow the matching stage `CONTEXT.md`
 
 ## Where to go for a given task
@@ -34,6 +35,7 @@ Prod: UI + Storybook on Render. Local setup: root `README.md`.
 | Implementation + tests                      | `agents/03_implement/`                            |
 | Lint, types, Storybook, Twilio checks       | `agents/04_verify/`                               |
 | Conventions (TS, GQL, Twilio, test, deploy) | `agents/_shared/` — never copy into stage folders |
+| Stripe, Mantine, browser, CircleCI, Mongo   | `agents/_shared/mcp.md`                           |
 | “What is this file?”                        | `agents/_shared/code-map.md`                      |
 | Human orientation check                     | `agents/walk-test.md`                             |
 

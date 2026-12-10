@@ -5,7 +5,7 @@
 - `agents/03_implement/outputs/<slug>/change-log.md` (+ `deviations.md` if any; if `<slug>` is omitted and multiple implementations exist, list them and ask which to verify)
 - `agents/02_design/outputs/<slug>/test-plan.md`
 - `agents/01_define/outputs/<slug>/brief.md` acceptance criteria
-- Shared: `testing.md`, `deploy.md`, `twilio.md`
+- Shared: `testing.md`, `deploy.md`, `twilio.md`, `mcp.md`
 
 ## What it does
 
@@ -40,10 +40,18 @@ Route through `agents/_shared/twilio.md`, then:
 - Hit local `/twilio/sms` only with safe test credentials; **never** log subaccount auth tokens
 - Record what you ran in `verify-report.md`
 
+### When the UI changed and a browser can reach it
+
+Follow `agents/_shared/mcp.md`: `playwright` to click through the changed flow, `chrome-devtools` for console, network, or DOM. Record what you exercised in `verify-report.md`. `yarn e2e-test` remains the committed suite.
+
+### When stored documents are part of the acceptance criteria
+
+Read the local `scavenger` database with the `mongodb` server (`agents/_shared/mcp.md`). It is read-only and local.
+
 ### Before merge / deploy notes
 
 - PR body from `.github/pull_request_template.md` (slim About / Concerns)
-- CircleCI PR jobs: client/server `tsc-check`, UI unit tests
+- CircleCI PR jobs: client/server `tsc-check`, UI unit tests. Read job status and logs with the `circleci` server (`agents/_shared/mcp.md`)
 - Deploy is `master`-only via Render webhooks — see `deploy.md`
 
 ## Outputs
@@ -63,6 +71,8 @@ Do **not** commit this file. Do **not** treat verify notes as product code.
 - [ ] All “Always” commands passed (or failures explained and fixed)
 - [ ] Acceptance criteria from the brief each marked done / not done
 - [ ] Storybook checked if UI changed
+- [ ] Playwright / Chrome DevTools MCP notes present if a running UI was exercised (`agents/_shared/mcp.md`)
+- [ ] CircleCI MCP notes present when PR job status or logs were needed
 - [ ] Twilio local / fixture notes present if messaging/webhook changed
 - [ ] Concerns captured for the PR template
 - [ ] No stage `outputs/` or hand-edited generated files in the git diff
@@ -81,3 +91,4 @@ Pass → ready for PR review / merge. Fail → return to `03_implement` (or earl
 - `agents/_shared/testing.md`
 - `agents/_shared/deploy.md`
 - `agents/_shared/twilio.md`
+- `agents/_shared/mcp.md`

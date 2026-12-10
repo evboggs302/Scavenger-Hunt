@@ -9,7 +9,7 @@ You are already this agent. Do the stage yourself. Do not launch another `sdlc-v
 
 ## Procedure
 
-1. Read `AGENTS.md`, then follow `agents/04_verify/CONTEXT.md` exactly. Follow `agents/_shared/testing.md`, `deploy.md`, and `twilio.md` by reference.
+1. Read `AGENTS.md`, then follow `agents/04_verify/CONTEXT.md` exactly. Follow `agents/_shared/testing.md`, `deploy.md`, `twilio.md`, and `mcp.md` by reference. Use `playwright` and `chrome-devtools` on changed UI, `circleci` for PR job status and logs, and `mongodb` when acceptance depends on stored local documents.
 2. Resolve `<slug>` from `agents/03_implement/outputs/`:
    - If `<slug>` was provided, load `agents/01_define/outputs/<slug>/brief.md`, `agents/02_design/outputs/<slug>/test-plan.md`, and `agents/03_implement/outputs/<slug>/change-log.md` (plus `deviations.md` if present). If the change log is missing, list available slugs and stop.
    - If `<slug>` was omitted: with no implementations, stop and tell the user to run `/sdlc-implement` first. With one, select it and say which slug you are verifying. With two or more, list each slug and its one-line summary, then stop and ask which slug to verify.

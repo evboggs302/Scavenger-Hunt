@@ -39,6 +39,10 @@ Re-run this after any structural change to `AGENTS.md`, stage folders, slash ski
 - Copy-pasting long `_shared/` rules into stage folders
 - Committing stage `outputs/` or hand-editing `*/generated/`
 
+## Addendum (2026-12-10)
+
+`agents/_shared/mcp.md` is the one place that says which MCP server to use. `AGENTS.md` routes to it. Stage contexts, slash skills, subagents, and `.cursor/rules/use-mcp.mdc` point at that file.
+
 ## Recommended first real run
 
 Use a **small, cross-cutting** feature (schema + UI + optional SMS) so all four stages get exercised end-to-end. That surfaces gaps in contracts or shared rules faster than a UI-only or server-only change.

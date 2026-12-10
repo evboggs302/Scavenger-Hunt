@@ -5,7 +5,7 @@
 - `agents/01_define/outputs/<slug>/brief.md` (required; must already be human-approved; if `<slug>` is omitted and multiple briefs exist, list them and ask which to advance)
 - Current GraphQL SDL: `server/graphql/*.graphql`
 - Related client operations under `client/src/graphql/`
-- Shared rules: `agents/_shared/graphql.md`, `twilio.md` (if SMS/MMS/webhook), `typescript.md`
+- Shared rules: `agents/_shared/graphql.md`, `twilio.md` (if SMS/MMS/webhook), `typescript.md`, `mcp.md`
 
 ## What it does
 
@@ -16,7 +16,8 @@ Decide and write down:
 - GraphQL types, fields, inputs, mutations/queries/subscriptions touched
 - REST/Twilio webhook behavior if relevant (`/twilio/sms` pipeline) — read `agents/_shared/twilio.md` first
 - UI surfaces (page/feature/Storybook story) and user-visible states
-- Data model notes (Mongoose collections) when schema shape changes
+- Data model notes (Mongoose collections) when schema shape changes. Read local documents with the `mongodb` server in `agents/_shared/mcp.md` (local, read-only).
+- Stripe or Mantine names and shapes, looked up with the matching server in `agents/_shared/mcp.md`
 - Error / authz expectations
 - Test plan sketch (unit / Storybook / e2e / Twilio local fixtures)
 
@@ -56,6 +57,7 @@ Do **not** commit these files. Product code still lands only in `client/` / `ser
 - [ ] UI states listed (loading / empty / error / success) where UI changes
 - [ ] Test plan is runnable with existing scripts (include Twilio fixture checks when messaging changes)
 - [ ] No implementation digression (algorithms, component trees, copy-pasted shared rules)
+- [ ] Stripe, Mantine, and local MongoDB shapes looked up with the matching MCP when the contract touches them (`agents/_shared/mcp.md`)
 
 ### Gate (hard stop)
 
@@ -72,3 +74,4 @@ Pass → `agents/03_implement/`. Fail → revise contract; do not code yet.
 - `agents/_shared/twilio.md`
 - `agents/_shared/typescript.md`
 - `agents/_shared/testing.md`
+- `agents/_shared/mcp.md`

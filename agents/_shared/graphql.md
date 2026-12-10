@@ -22,6 +22,7 @@
 - Hunt-scoped work must respect authz helpers (e.g. `assertHuntAccess`).
 - Subscriptions: responses use pubsub (`server/utils/pubSub.ts`); keep publish sites aligned with schema fields.
 - Client ESLint GraphQL rules use `server/graphql.schema.json` — regenerate when SDL changes if lint complains.
+- When a schema change depends on documents already stored locally, read them with the MongoDB MCP (`agents/_shared/mcp.md`) before naming new fields.
 
 ## Do not
 

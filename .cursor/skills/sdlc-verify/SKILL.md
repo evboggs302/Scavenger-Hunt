@@ -15,7 +15,7 @@ This skill activates the `sdlc-verify` subagent (`.cursor/agents/sdlc-verify.md`
 
 ## If you are already the sdlc-verify subagent
 
-Follow `.cursor/agents/sdlc-verify.md`. Do not launch another subagent.
+Follow `.cursor/agents/sdlc-verify.md` and `agents/_shared/mcp.md`. Do not launch another subagent.
 
 ## Otherwise
 
@@ -24,7 +24,7 @@ Launch exactly one `sdlc-verify` subagent with the Task tool:
 - `subagent_type`: `sdlc-verify`
 - `run_in_background`: false
 - `description`: `SDLC verify`
-- `prompt`: the user's full message, the workspace root absolute path, and this line: "You are already the sdlc-verify agent. Do this stage yourself. Do not launch another subagent."
+- `prompt`: the user's full message, the workspace root absolute path, and this line: "You are already the sdlc-verify agent. Do this stage yourself. Do not launch another subagent. Follow agents/\_shared/mcp.md and use the matching MCP when the work touches that system."
 
 Do not run the verify commands yourself before the subagent returns.
 
