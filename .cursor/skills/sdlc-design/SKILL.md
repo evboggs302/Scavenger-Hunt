@@ -30,4 +30,4 @@ Do not write `contract.md` yourself before the subagent returns.
 
 If `sdlc-design` is not an available subagent type, read `.cursor/agents/sdlc-design.md` and follow it in this conversation.
 
-When the stage finishes, relay its gate summary (slug, artifact paths, checklist, next command) and stop. Do not open `03_implement`.
+When the stage finishes, relay its gate summary (slug, artifact paths, each open question and its response, checklist, next command) and stop. Do not open `03_implement`. A question with no response means the gate has not passed. A response shows the question was read and not ignored.

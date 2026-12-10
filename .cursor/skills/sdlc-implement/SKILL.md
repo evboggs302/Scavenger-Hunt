@@ -30,4 +30,4 @@ Do not edit product code yourself before the subagent returns.
 
 If `sdlc-implement` is not an available subagent type, read `.cursor/agents/sdlc-implement.md` and follow it in this conversation.
 
-When the stage finishes, relay its gate summary (slug, diff summary, change log, smoke results, checklist, next command) and stop. Do not open `04_verify`.
+When the stage finishes, relay its gate summary (slug, diff summary, change log, each open question and its response, smoke results, checklist, next command) and stop. Do not open `04_verify`. A question with no response means the gate has not passed. A response shows the question was read and not ignored.

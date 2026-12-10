@@ -2,14 +2,16 @@
 
 ## Inputs
 
-- `agents/03_implement/outputs/<slug>/change-log.md` (+ `deviations.md` if any; if `<slug>` is omitted and multiple implementations exist, list them and ask which to verify)
-- `agents/02_design/outputs/<slug>/test-plan.md`
+- `agents/03_implement/outputs/<slug>/change-log.md` (+ `deviations.md` if any; if `<slug>` is omitted and multiple implementations exist, list them and ask which to verify). Every open question on the change log, deviations file, brief, contract, and test plan has a response (`agents/_shared/stage-gates.md`).
+- `agents/02_design/outputs/<slug>/test-plan.md` and `contract.md`
 - `agents/01_define/outputs/<slug>/brief.md` acceptance criteria
-- Shared: `testing.md`, `deploy.md`, `twilio.md`, `mcp.md`
+- Shared: `testing.md`, `deploy.md`, `twilio.md`, `mcp.md`, `stage-gates.md`
 
 ## What it does
 
 Prove the change is safe to review/merge. Run automated checks; exercise Storybook and Twilio locally when the change touches those surfaces.
+
+Record open questions with a response (`agents/_shared/stage-gates.md`). A response shows the question was read and not ignored. Brief, design, and implement questions already have responses before this stage starts.
 
 ### Always
 
@@ -58,9 +60,9 @@ Read the local `scavenger` database with the `mongodb` server (`agents/_shared/m
 
 Write under `agents/04_verify/outputs/<slug>/` (gitignored, local only — create the folder if needed, matching the `<slug>` from `03_implement`):
 
-| File               | Purpose                                                        |
-| ------------------ | -------------------------------------------------------------- |
-| `verify-report.md` | Commands run, pass/fail, Storybook/Twilio notes, residual risk |
+| File               | Purpose                                                                                       |
+| ------------------ | --------------------------------------------------------------------------------------------- |
+| `verify-report.md` | Commands run, pass/fail, Storybook/Twilio notes, residual risk, open questions with responses |
 
 Do **not** commit this file. Do **not** treat verify notes as product code.
 
@@ -76,13 +78,15 @@ Do **not** commit this file. Do **not** treat verify notes as product code.
 - [ ] Twilio local / fixture notes present if messaging/webhook changed
 - [ ] Concerns captured for the PR template
 - [ ] No stage `outputs/` or hand-edited generated files in the git diff
+- [ ] Every open question for this slug has a response (`agents/_shared/stage-gates.md`). A response shows the question was read and not ignored. Brief, design, and implement questions already have responses.
 
 ### Gate (hard stop)
 
 1. Write `verify-report.md`.
 2. Present it to the human (commands, Twilio/Storybook notes, residual risk).
 3. Walk the checklist.
-4. **Stop.** Do not claim “ready to merge” until the human reviews the report. Failures return to `03_implement` (or earlier if the contract was wrong).
+4. Confirm every open question for this slug has a response (`agents/_shared/stage-gates.md`), including questions already recorded on the brief, contract, test plan, and change log. A missing response fails the gate. **proceed** applies after those responses are already written.
+5. **Stop.** Do not claim “ready to merge” until the human reviews the report. Failures return to `03_implement` (or earlier if the contract was wrong).
 
 Pass → ready for PR review / merge. Fail → return to `03_implement` (or earlier if the contract was wrong).
 
@@ -92,3 +96,4 @@ Pass → ready for PR review / merge. Fail → return to `03_implement` (or earl
 - `agents/_shared/deploy.md`
 - `agents/_shared/twilio.md`
 - `agents/_shared/mcp.md`
+- `agents/_shared/stage-gates.md`

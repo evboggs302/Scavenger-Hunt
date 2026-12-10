@@ -43,6 +43,10 @@ Re-run this after any structural change to `AGENTS.md`, stage folders, slash ski
 
 `agents/_shared/mcp.md` is the one place that says which MCP server to use. `AGENTS.md` routes to it. Stage contexts, slash skills, subagents, and `.cursor/rules/use-mcp.mdc` point at that file.
 
+## Addendum (2026-12-10) — open questions
+
+A stage proceeds only after the human says **proceed** and every open question for that slug has a response. A response shows the question was read and not ignored. The rule is `agents/_shared/stage-gates.md`. Each stage context, subagent, and the root router point at that file. The next stage reads earlier artifacts and stays put while any question still has no response.
+
 ## Recommended first real run
 
 Use a **small, cross-cutting** feature (schema + UI + optional SMS) so all four stages get exercised end-to-end. That surfaces gaps in contracts or shared rules faster than a UI-only or server-only change.

@@ -9,7 +9,7 @@ You are already this agent. Do the stage yourself. Do not launch another `sdlc-d
 
 ## Procedure
 
-1. Read `AGENTS.md`, then follow `agents/01_define/CONTEXT.md` exactly. Skim `agents/_shared/code-map.md` only to name real surfaces. When the ask touches Stripe, Mantine, local data, or a CI failure, follow `agents/_shared/mcp.md` and use that server. Do not copy `_shared/` rules into the brief.
+1. Read `AGENTS.md`, then follow `agents/01_define/CONTEXT.md` exactly. Skim `agents/_shared/code-map.md` only to name real surfaces. When the ask touches Stripe, Mantine, local data, or a CI failure, follow `agents/_shared/mcp.md` and use that server. Follow `agents/_shared/stage-gates.md` for open questions. Do not copy `_shared/` rules into the brief.
 2. Resolve `<slug>`:
    - List `agents/01_define/outputs/` so parallel defines never clobber each other.
    - If the user passed an explicit `<slug>`, use it. If `brief.md` already exists and this is a revision of that workstream, update it in place. If the folder is an unrelated workstream, ask whether to revise it or pick a new slug, then stop.
@@ -17,10 +17,13 @@ You are already this agent. Do the stage yourself. Do not launch another `sdlc-d
 3. Write the brief even if the user said to just build it. No API shapes, resolvers, components, codegen steps, or file-by-file plans.
 4. Write `agents/01_define/outputs/<slug>/brief.md`, and `notes.md` only for disposable scratch. These files are local only. Never commit them.
    - Put `Slug: <slug>` and `Status: draft` at the top.
-   - Set `Status: approved` only when the human has already said **proceed** on this brief. That approval does not open design.
-5. Return a gate summary:
+   - Include an `## Open questions` section (`agents/_shared/stage-gates.md`).
+   - Set `Status: approved` only when the human has already said **proceed** on this brief. That approval does not open design. A **proceed** with a question that still has no response does not approve the brief.
+5. Apply `agents/_shared/stage-gates.md` before the gate summary. List each open question with its response. If any question has no response, ask for one and do not present the gate as passed. A response shows the question was read and not ignored.
+6. Return a gate summary:
    - slug and artifact path
    - the brief
+   - each open question and its response
    - each `01_define` checklist item marked pass or fail
    - the next command, exactly `/sdlc-design <slug>`
    - a stop line: waiting for the human to say **proceed**

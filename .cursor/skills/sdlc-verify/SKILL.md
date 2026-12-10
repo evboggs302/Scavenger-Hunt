@@ -30,4 +30,4 @@ Do not run the verify commands yourself before the subagent returns.
 
 If `sdlc-verify` is not an available subagent type, read `.cursor/agents/sdlc-verify.md` and follow it in this conversation.
 
-When the stage finishes, relay its gate summary (slug, report path, checklist) and stop. Do not claim the change is ready to merge.
+When the stage finishes, relay its gate summary (slug, report path, each open question and its response, checklist) and stop. Do not claim the change is ready to merge. A question with no response means the gate has not passed. A response shows the question was read and not ignored.

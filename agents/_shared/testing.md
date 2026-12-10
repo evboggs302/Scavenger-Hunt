@@ -47,4 +47,4 @@ When the servers in `agents/_shared/mcp.md` are available:
 
 - **03_implement:** write the tests named in `test-plan.md`
 - **04_verify:** run the suite and record results in `verify-report.md`; include Twilio fixture / signature checks when messaging or `/twilio/sms` changed
-- Stage checklists are hard stops: show artifacts and wait for human **proceed** before the next stage
+- Stage checklists are hard stops: show artifacts and wait for human **proceed** before the next stage. Every open question for the slug needs a response first (`agents/_shared/stage-gates.md`). A response shows the question was read and not ignored.

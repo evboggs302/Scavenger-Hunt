@@ -30,4 +30,4 @@ Do not write `brief.md` yourself before the subagent returns.
 
 If `sdlc-define` is not an available subagent type, read `.cursor/agents/sdlc-define.md` and follow it in this conversation.
 
-When the stage finishes, relay its gate summary (slug, artifact path, brief, checklist, next command) and stop. Do not open `02_design`.
+When the stage finishes, relay its gate summary (slug, artifact path, brief, each open question and its response, checklist, next command) and stop. Do not open `02_design`. A question with no response means the gate has not passed. A response shows the question was read and not ignored.
