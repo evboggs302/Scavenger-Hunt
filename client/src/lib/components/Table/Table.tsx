@@ -1,27 +1,62 @@
-import { forwardRef, memo } from "react";
-import { clamp } from "ramda";
-import { TableVirtuoso, type TableVirtuosoProps } from "react-virtuoso";
-import MuiTable from "@mui/material/Table";
-import TableContainer from "@mui/material/TableContainer";
-import TableHead from "@mui/material/TableHead";
-import Paper from "@mui/material/Paper";
-import TableRow from "@mui/material/TableRow";
-import TableBody from "@mui/material/TableBody";
+import { forwardRef, memo, type ComponentPropsWithoutRef } from "react";
+import { clamp, omit } from "ramda";
+import {
+  TableVirtuoso,
+  type ItemProps,
+  type ScrollerProps,
+  type TableBodyProps,
+  type TableComponents,
+  type TableProps,
+  type TableVirtuosoProps,
+} from "react-virtuoso";
+import { Box, Table as MantineTable } from "@mantine/core";
 import { EmptyPlaceholder } from "./EmptyPlaceHolder";
 
-const customComponents: TableVirtuosoProps<any, unknown>["components"] = {
-  Scroller: forwardRef((props, ref) => (
-    <TableContainer component={Paper} {...props} ref={ref} />
-  )),
-  Table: (props) => (
-    <MuiTable {...props} style={{ borderCollapse: "separate" }} />
-  ),
-  TableHead: TableHead,
-  TableRow: TableRow,
-  TableBody: forwardRef((props, ref) => <TableBody {...props} ref={ref} />),
+const Scroller = forwardRef<
+  HTMLDivElement,
+  Omit<ScrollerProps, "ref"> & { context?: unknown }
+>((props, ref) => <Box {...omit(["context"], props)} ref={ref} />);
+Scroller.displayName = "TableScroller";
+
+const VirtuosoTable = ({
+  style,
+  ...props
+}: TableProps & { context?: unknown }) => (
+  <MantineTable
+    {...omit(["context"], props)}
+    style={{ borderCollapse: "separate", ...style }}
+  />
+);
+
+const VirtuosoTableHead = forwardRef<
+  HTMLTableSectionElement,
+  ComponentPropsWithoutRef<"thead"> & { context?: unknown }
+>((props, ref) => (
+  <MantineTable.Thead {...omit(["context"], props)} ref={ref} />
+));
+VirtuosoTableHead.displayName = "VirtuosoTableHead";
+
+const VirtuosoTableRow = <T,>(props: ItemProps<T> & { context?: unknown }) => (
+  <MantineTable.Tr {...omit(["item", "context"], props)} />
+);
+
+const VirtuosoTableBody = forwardRef<
+  HTMLTableSectionElement,
+  Omit<TableBodyProps, "ref"> & { context?: unknown }
+>((props, ref) => (
+  <MantineTable.Tbody {...omit(["context"], props)} ref={ref} />
+));
+VirtuosoTableBody.displayName = "VirtuosoTableBody";
+
+const customComponents: TableComponents = {
+  Scroller,
+  Table: VirtuosoTable,
+  TableHead: VirtuosoTableHead,
+  TableRow: VirtuosoTableRow,
+  TableBody: VirtuosoTableBody,
 };
 
-interface TableProps<T> {
+interface AppTableProps<T> {
   emptyPlaceholderText?: string;
   data?: TableVirtuosoProps<T, unknown>["data"];
   fixedHeader?: TableVirtuosoProps<T, unknown>["fixedHeaderContent"];
@@ -38,7 +73,7 @@ export const Table = <T extends Record<string, any>>({
   style,
   tableComponents,
   ...props
-}: TableProps<T>) => {
+}: AppTableProps<T>) => {
   if (!data || (data && !data.length)) {
     fixedHeader = undefined;
   }
@@ -57,11 +92,13 @@ export const Table = <T extends Record<string, any>>({
       data-testid="table-virtuoso"
       style={{ height, width: "100%", overflow: "auto", ...style }}
       data={data}
-      components={{
-        ...customComponents,
-        ...tableComponents,
-        EmptyPlaceholder: memo(EmptyTablePlaceholder),
-      }}
+      components={
+        {
+          ...customComponents,
+          ...tableComponents,
+          EmptyPlaceholder: memo(EmptyTablePlaceholder),
+        } as TableVirtuosoProps<T, unknown>["components"]
+      }
       fixedHeaderContent={fixedHeader}
       itemContent={itemContent}
       {...props}

@@ -1,11 +1,10 @@
-import Box from "@mui/material/Box";
-import CircularProgress from "@mui/material/CircularProgress";
+import { Box, Loader } from "@mantine/core";
 
 export const CircularLoading = () => {
   return (
     <Box
       data-testid="circular-loading"
-      sx={{
+      style={{
         width: "100%",
         height: "100%",
         display: "flex",
@@ -13,7 +12,7 @@ export const CircularLoading = () => {
         alignItems: "center",
       }}
     >
-      <CircularProgress />
+      <Loader type="oval" />
     </Box>
   );
 };

@@ -1,6 +1,5 @@
-import IconButton from "@mui/material/IconButton";
-import Tooltip from "@mui/material/Tooltip";
-import DeleteForeverIcon from "@mui/icons-material/DeleteForever";
+import { ActionIcon, Tooltip } from "@mantine/core";
+import { IconTrash } from "@tabler/icons-react";
 
 type DeleteCardsProps = {
   onClick: () => void;
@@ -12,14 +11,15 @@ export const DeleteCardsIconButton = ({
   tooltipText,
 }: DeleteCardsProps) => {
   return (
-    <Tooltip title={tooltipText || "Delete"}>
-      <IconButton
+    <Tooltip label={tooltipText || "Delete"}>
+      <ActionIcon
         aria-label="delete-cards-icon-button"
         onClick={onClick}
-        color="error"
+        color="red"
+        variant="subtle"
       >
-        <DeleteForeverIcon />
-      </IconButton>
+        <IconTrash size={22} />
+      </ActionIcon>
     </Tooltip>
   );
 };

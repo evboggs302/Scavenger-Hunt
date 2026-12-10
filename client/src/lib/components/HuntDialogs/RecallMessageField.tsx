@@ -1,15 +1,16 @@
-import { FieldWrapper } from "../Form/FieldWrapper";
-import InputLabel from "@mui/material/InputLabel";
-import Tooltip from "@mui/material/Tooltip";
-import TextField from "@mui/material/TextField";
-import InfoRoundedIcon from "@mui/icons-material/InfoRounded";
+import { Input, TextInput, Tooltip } from "@mantine/core";
+import { IconInfoCircle } from "@tabler/icons-react";
 import { useController, useFormContext } from "react-hook-form";
 import { useHuntFragment } from "@lib/hooks/useHuntFragment";
 import type { BaseHuntFormSchema } from "@lib/model/baseHuntSchema";
+import { FieldWrapper } from "../Form/FieldWrapper";
 
 type RecallMessageFieldProps = {
   mode: "create" | "update";
 };
+
+const RECALL_TOOLTIP =
+  'The message to be sent to teams at the end of your event. The default value is "You\'ve completed your hunt."';
 
 export const RecallMessageField = ({ mode }: RecallMessageFieldProps) => {
   const { hunt } = useHuntFragment();
@@ -22,28 +23,25 @@ export const RecallMessageField = ({ mode }: RecallMessageFieldProps) => {
 
   return (
     <FieldWrapper>
-      <InputLabel data-testid={`${mode}-hunt-recall-label`}>
+      <Input.Label data-testid={`${mode}-hunt-recall-label`}>
         Recall message
-        <Tooltip
-          placement="right"
-          title={`The message to be sent to teams at the end of your event. The default value is "You've completed your hunt."`}
-        >
-          <InfoRoundedIcon fontSize="small" />
+        <Tooltip label={RECALL_TOOLTIP} position="right" multiline w={280}>
+          <span
+            style={{
+              display: "inline-flex",
+              verticalAlign: "middle",
+              marginLeft: 4,
+            }}
+          >
+            <IconInfoCircle size={16} />
+          </span>
         </Tooltip>
-      </InputLabel>
-      <TextField
-        slotProps={{
-          htmlInput: {
-            "data-testid": `${mode}-hunt-recall-message`,
-          },
-        }}
+      </Input.Label>
+      <TextInput
         {...field}
+        data-testid={`${mode}-hunt-recall-message`}
         placeholder={`eg. "Make your way back to the starting location."`}
-        error={!!fieldState.error}
-        helperText={fieldState.error ? fieldState.error.message : null}
-        color={fieldState.error ? "error" : "primary"}
-        fullWidth
-        variant="outlined"
+        error={fieldState.error?.message}
       />
     </FieldWrapper>
   );

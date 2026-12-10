@@ -1,18 +1,15 @@
 import type { PropsWithChildren } from "react";
-import Box from "@mui/material/Box";
+import { Group } from "@mantine/core";
 
 export const ManagementButtonsContainer = ({ children }: PropsWithChildren) => {
   return (
-    <Box
-      sx={{
-        width: "100%",
-        display: "flex",
-        flexDirection: "row",
-        justifyContent: "flex-end",
-        padding: "8px",
-      }}
+    <Group
+      justify="flex-end"
+      align="center"
+      gap={0}
+      style={{ width: "100%", padding: 8 }}
     >
       {children}
-    </Box>
+    </Group>
   );
 };

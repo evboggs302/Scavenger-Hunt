@@ -1,8 +1,8 @@
-import { FieldWrapper } from "../Form/FieldWrapper";
-import TextField from "@mui/material/TextField";
+import { TextInput } from "@mantine/core";
 import { useController } from "react-hook-form";
 import { useHuntFragment } from "@lib/hooks/useHuntFragment";
 import type { BaseHuntFormSchema } from "@lib/model/baseHuntSchema";
+import { FieldWrapper } from "../Form/FieldWrapper";
 
 type HuntNameFieldProps = {
   mode: "create" | "update";
@@ -17,20 +17,12 @@ export const HuntNameField = ({ mode }: HuntNameFieldProps) => {
 
   return (
     <FieldWrapper>
-      <TextField
-        slotProps={{
-          htmlInput: {
-            "data-testid": `${mode}-hunt-name`,
-          },
-        }}
+      <TextInput
         label="Hunt name"
         {...field}
+        data-testid={`${mode}-hunt-name`}
         placeholder={`"Smith family reunion 2020"`}
-        error={!!fieldState.error}
-        helperText={fieldState.error ? fieldState.error.message : null}
-        color={fieldState.error ? "error" : "primary"}
-        fullWidth
-        variant="outlined"
+        error={fieldState.error?.message}
       />
     </FieldWrapper>
   );
