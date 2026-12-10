@@ -10,10 +10,12 @@ export const FieldWrapper = ({
     typeof sx === "function"
       ? (theme, u) => ({
           margin: "14px auto",
+          width: "100%",
           ...sx(theme, u),
         })
       : {
           margin: "14px auto",
+          width: "100%",
           ...sx,
         }
   ) as EmotionSx;

@@ -19,7 +19,7 @@ export const CluesPreview = () => {
   return (
     <PreviewCard location="clues">
       {cluesExist && (
-        <Table.ScrollContainer minWidth={650}>
+        <Table.ScrollContainer minWidth={500} w="100%" maw="100%" miw={0}>
           <Table aria-label="simple table">
             <Table.Thead>
               <Table.Tr>
@@ -30,9 +30,7 @@ export const CluesPreview = () => {
             <Table.Tbody>
               {data.clues.slice(0, 8).map((clue) => (
                 <Table.Tr key={clue?._id}>
-                  <Table.Td style={{ textAlign: "right" }}>
-                    {clue?.order_number}
-                  </Table.Td>
+                  <Table.Td>{clue?.order_number}</Table.Td>
                   <Table.Th scope="row">{clue?.description}</Table.Th>
                 </Table.Tr>
               ))}
@@ -41,7 +39,7 @@ export const CluesPreview = () => {
         </Table.ScrollContainer>
       )}
       {!cluesExist && (
-        <Box style={{ minWidth: 650 }}>
+        <Box w="100%" maw="100%">
           <Text fs="italic">No clues to show.</Text>
         </Box>
       )}

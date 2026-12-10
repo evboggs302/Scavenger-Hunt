@@ -33,7 +33,7 @@ export const TextTableCell = ({
           align === "right" ||
           align === "justify"
             ? align
-            : undefined,
+            : "center",
         width,
         ...style,
       }}

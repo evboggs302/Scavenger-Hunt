@@ -16,8 +16,14 @@ export const PreviewCard = ({
   const title = location[0].toUpperCase() + location.slice(1);
 
   return (
-    <Card withBorder style={{ minWidth: 275, margin: "14px auto" }}>
-      <Group justify="space-between" align="center" wrap="nowrap" mb="sm">
+    <Card
+      withBorder
+      w="100%"
+      maw="100%"
+      miw={0}
+      style={{ margin: "14px auto", overflow: "hidden" }}
+    >
+      <Group justify="space-between" align="center" wrap="wrap" mb="sm">
         <Text size="lg" fw={500}>
           {title}
         </Text>

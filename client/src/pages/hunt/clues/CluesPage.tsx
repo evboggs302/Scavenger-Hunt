@@ -87,26 +87,35 @@ export const CluesPage = () => {
   }
 
   return (
-    <>
-      <Box style={{ display: "flex", justifyContent: "flex-end" }}>
+    <Box
+      h="100%"
+      mih={0}
+      display="flex"
+      style={{ flexDirection: "column", minHeight: 0 }}
+    >
+      <Box
+        style={{ display: "flex", justifyContent: "flex-end", flexShrink: 0 }}
+      >
         <CreateCluesButton />
         <DeleteAllCluesButton />
       </Box>
       <Divider my={10} />
-      {data?.clues.length === 0 && <EmptyCluesTablePlaceholder />}
-      {items.length > 0 && (
-        <DndContext
-          sensors={sensors}
-          collisionDetection={closestCenter}
-          measuring={dragMeasuring}
-          modifiers={[restrictToWindowEdges]}
-          onDragStart={handleOnDragStart}
-          onDragCancel={handleOnDragCancel}
-          onDragEnd={handleOnDragEnd}
-        >
-          <ClueCardList clueList={items} />
-        </DndContext>
-      )}
-    </>
+      <Box flex={1} mih={0} style={{ minHeight: 0 }}>
+        {data?.clues.length === 0 && <EmptyCluesTablePlaceholder />}
+        {items.length > 0 && (
+          <DndContext
+            sensors={sensors}
+            collisionDetection={closestCenter}
+            measuring={dragMeasuring}
+            modifiers={[restrictToWindowEdges]}
+            onDragStart={handleOnDragStart}
+            onDragCancel={handleOnDragCancel}
+            onDragEnd={handleOnDragEnd}
+          >
+            <ClueCardList clueList={items} />
+          </DndContext>
+        )}
+      </Box>
+    </Box>
   );
 };

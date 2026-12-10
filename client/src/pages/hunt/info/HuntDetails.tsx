@@ -41,71 +41,62 @@ export const HuntDetails = () => {
   const isInPast = dayjs().isAfter(dayjs(end_date).add(1, "day"));
 
   return (
-    <Stack align="center" gap="md">
-      <Stack align="center" w="100%">
-        {!marked_complete && !is_active && <UpdateHuntButton />}
-        <Paper
-          withBorder
-          shadow="xs"
-          style={{ width: "100%", maxWidth: 1200, minWidth: 0 }}
-        >
-          <Table.ScrollContainer minWidth={650}>
-            <Table aria-label="hunt details table">
-              <Table.Thead>
-                <Table.Tr>
-                  <Table.Th style={{ maxWidth: 220 }}>Name</Table.Th>
-                  <DateTableCell>Created date</DateTableCell>
-                  {isInPast || marked_complete ? (
-                    <DateTableCell>Ended on</DateTableCell>
-                  ) : (
-                    <>
-                      <DateTableCell>Start date</DateTableCell>
-                      <DateTableCell>End date</DateTableCell>
-                    </>
-                  )}
-                  <Table.Th>Completed</Table.Th>
-                  <Table.Th>Is active</Table.Th>
-                  {is_active && <Table.Th>Sending phone number</Table.Th>}
-                  <Table.Th>Recall message</Table.Th>
-                </Table.Tr>
-              </Table.Thead>
-              <Table.Tbody>
-                <Table.Tr key={_id}>
-                  <Table.Td>{name}</Table.Td>
-                  <Table.Td>{dayjs(created_date).format("LL")}</Table.Td>
-                  {isInPast || marked_complete ? (
+    <Stack align="stretch" gap="md" w="100%" maw="100%" miw={0}>
+      {!marked_complete && !is_active && <UpdateHuntButton />}
+      <Paper withBorder shadow="xs" w="100%" maw="100%" miw={0}>
+        <Table.ScrollContainer minWidth={500} w="100%" maw="100%" miw={0}>
+          <Table aria-label="hunt details table" style={{ width: "100%" }}>
+            <Table.Thead>
+              <Table.Tr>
+                <Table.Th style={{ maxWidth: 220 }}>Name</Table.Th>
+                <DateTableCell>Created date</DateTableCell>
+                {isInPast || marked_complete ? (
+                  <DateTableCell>Ended on</DateTableCell>
+                ) : (
+                  <>
+                    <DateTableCell>Start date</DateTableCell>
+                    <DateTableCell>End date</DateTableCell>
+                  </>
+                )}
+                <Table.Th>Completed</Table.Th>
+                <Table.Th>Is active</Table.Th>
+                {is_active && <Table.Th>Sending phone number</Table.Th>}
+                <Table.Th>Recall message</Table.Th>
+              </Table.Tr>
+            </Table.Thead>
+            <Table.Tbody>
+              <Table.Tr key={_id}>
+                <Table.Td>{name}</Table.Td>
+                <Table.Td>{dayjs(created_date).format("LL")}</Table.Td>
+                {isInPast || marked_complete ? (
+                  <Table.Td>{dayjs(end_date).format("LL")}</Table.Td>
+                ) : (
+                  <>
+                    <Table.Td>{dayjs(start_date).format("LL")}</Table.Td>
                     <Table.Td>{dayjs(end_date).format("LL")}</Table.Td>
+                  </>
+                )}
+                <Table.Td>
+                  {marked_complete ? (
+                    <IconCheck size={18} color="var(--mantine-color-green-6)" />
                   ) : (
-                    <>
-                      <Table.Td>{dayjs(start_date).format("LL")}</Table.Td>
-                      <Table.Td>{dayjs(end_date).format("LL")}</Table.Td>
-                    </>
+                    "---"
                   )}
-                  <Table.Td>
-                    {marked_complete ? (
-                      <IconCheck
-                        size={18}
-                        color="var(--mantine-color-green-6)"
-                      />
-                    ) : (
-                      "---"
-                    )}
-                  </Table.Td>
-                  <Table.Td>
-                    {is_active ? (
-                      <IconCircleFilled size={14} color="orange" />
-                    ) : (
-                      "---"
-                    )}
-                  </Table.Td>
-                  {is_active && <Table.Td>{twilio_number}</Table.Td>}
-                  <Table.Td>{recall_message}</Table.Td>
-                </Table.Tr>
-              </Table.Tbody>
-            </Table>
-          </Table.ScrollContainer>
-        </Paper>
-      </Stack>
+                </Table.Td>
+                <Table.Td>
+                  {is_active ? (
+                    <IconCircleFilled size={14} color="orange" />
+                  ) : (
+                    "---"
+                  )}
+                </Table.Td>
+                {is_active && <Table.Td>{twilio_number}</Table.Td>}
+                <Table.Td>{recall_message}</Table.Td>
+              </Table.Tr>
+            </Table.Tbody>
+          </Table>
+        </Table.ScrollContainer>
+      </Paper>
       <CluesPreview />
       <TeamsPreview />
       <ResponsesPreview />

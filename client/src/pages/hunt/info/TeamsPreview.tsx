@@ -19,7 +19,7 @@ export const TeamsPreview = () => {
   return (
     <PreviewCard location="teams">
       {teamsExist && (
-        <Table.ScrollContainer minWidth={650}>
+        <Table.ScrollContainer minWidth={500} w="100%" maw="100%" miw={0}>
           <Table aria-label="simple table">
             <Table.Thead>
               <Table.Tr>
@@ -31,9 +31,7 @@ export const TeamsPreview = () => {
             <Table.Tbody>
               {data.hunt.teams.slice(0, 6).map((team) => (
                 <Table.Tr key={team?._id}>
-                  <Table.Td style={{ textAlign: "right" }}>
-                    {team?.device_number}
-                  </Table.Td>
+                  <Table.Td>{team?.device_number}</Table.Td>
                   <Table.Th scope="row">{team?.members?.join(", ")}</Table.Th>
                   <Table.Th scope="row">{team?.recall_sent}</Table.Th>
                 </Table.Tr>
@@ -43,7 +41,7 @@ export const TeamsPreview = () => {
         </Table.ScrollContainer>
       )}
       {!teamsExist && (
-        <Box style={{ minWidth: 650 }}>
+        <Box w="100%" maw="100%">
           <Text fs="italic">No teams to show.</Text>
         </Box>
       )}

@@ -27,7 +27,15 @@ export const ResponseCard = ({
   }, [_id, markResponseCorrect]);
 
   return (
-    <Card withBorder style={{ maxWidth: 360, margin: "10px 5px" }}>
+    <Card
+      withBorder
+      style={{
+        width: 360,
+        maxWidth: "100%",
+        boxSizing: "border-box",
+        margin: 0,
+      }}
+    >
       {image &&
         image.map((img) => (
           <Card.Section key={img}>

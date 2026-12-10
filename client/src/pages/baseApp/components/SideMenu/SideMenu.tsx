@@ -1,12 +1,10 @@
 import { useNavigate } from "react-router";
-import { Avatar, Box, Divider, Group, Stack, Text } from "@mantine/core";
+import { Box, Divider, Stack } from "@mantine/core";
 import { MenuContent } from "./MenuContent";
 import { OptionsMenu } from "./OptionsMenu";
-import { useUserContext } from "@lib/context/UserContext";
 import { JourneyForgeIcon } from "@lib/components/Icons/JourneyForgeIcon";
 
 export const SideMenu = () => {
-  const { data } = useUserContext();
   const navigate = useNavigate();
   const navigateHome = () => navigate("/app");
 
@@ -34,33 +32,19 @@ export const SideMenu = () => {
           <JourneyForgeIcon hoverEffect />
         </Box>
         <Divider />
-        <Box flex={1} style={{ overflow: "auto" }}>
+        <Box flex={1} mih={0} style={{ overflow: "auto", minHeight: 0 }}>
           <MenuContent />
         </Box>
-        <Group
-          gap="xs"
-          wrap="nowrap"
-          p="md"
-          align="center"
+        <Box
+          px="xs"
+          py="xs"
           style={{
+            flexShrink: 0,
             borderTop: "1px solid var(--mantine-color-default-border)",
           }}
         >
-          <Avatar
-            size={36}
-            alt={data?.user?.first_name}
-            src="/static/images/avatar/7.jpg"
-          />
-          <Box style={{ flex: 1, minWidth: 0 }}>
-            <Text size="sm" fw={500} lh="16px">
-              {`${data?.user?.first_name} ${data?.user?.last_name}`}
-            </Text>
-            <Text size="xs" c="dimmed">
-              {data?.user?.user_name}
-            </Text>
-          </Box>
           <OptionsMenu />
-        </Group>
+        </Box>
       </Stack>
     </Box>
   );

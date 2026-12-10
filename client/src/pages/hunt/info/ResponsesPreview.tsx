@@ -20,7 +20,7 @@ export const ResponsesPreview = () => {
       location="responses"
       isLocationDisabled={loading || !hasResponses}
     >
-      <Box style={{ minWidth: 650 }}>
+      <Box w="100%" maw="100%">
         <Text component="h3" size="xl" fw={700}>
           {count}
         </Text>

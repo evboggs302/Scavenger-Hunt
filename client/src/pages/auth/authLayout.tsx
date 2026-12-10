@@ -42,11 +42,14 @@ export const AuthCardContainer = ({
   ...props
 }: AuthCardContainerProps) => (
   <Stack
-    justify="space-between"
-    h="calc((1 - var(--template-frame-height, 0)) * 100dvh)"
-    mih="100%"
+    justify="center"
+    align="center"
+    h="100%"
+    w="100%"
+    mih={0}
     p={{ base: "md", sm: "xl" }}
     pos="relative"
+    style={{ overflow: "hidden" }}
     sx={{
       "&::before": {
         content: '""',

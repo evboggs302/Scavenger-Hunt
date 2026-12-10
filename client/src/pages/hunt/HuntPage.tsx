@@ -1,6 +1,6 @@
 import { useCallback } from "react";
 import { Outlet, useLocation, useNavigate } from "react-router";
-import { Box, Group, Tabs } from "@mantine/core";
+import { Box, Group, Stack, Tabs } from "@mantine/core";
 import { useResponseCount } from "@features/responses/hooks/useResponseCount";
 import { useHuntFragment } from "@lib/hooks/useHuntFragment";
 import { HuntManagementButtons } from "@features/hunts/components/HuntManagementButtons";
@@ -61,14 +61,25 @@ export const HuntPage = () => {
   });
 
   return (
-    <>
+    <Stack
+      gap="md"
+      w="100%"
+      maw={1200}
+      mx="auto"
+      miw={0}
+      flex={1}
+      mih={0}
+      style={{ minHeight: 0 }}
+    >
       <Group
         justify="space-between"
         align="flex-end"
-        wrap="nowrap"
+        wrap="wrap"
+        w="100%"
+        maw="100%"
+        miw={0}
         style={{
           borderBottom: "1px solid var(--mantine-color-default-border)",
-          width: "100%",
         }}
       >
         <Tabs
@@ -89,9 +100,16 @@ export const HuntPage = () => {
         </Tabs>
         <HuntManagementButtons />
       </Group>
-      <Box style={{ flexGrow: 1, width: "100%", height: "100%" }}>
+      <Box
+        w="100%"
+        maw="100%"
+        miw={0}
+        flex={1}
+        mih={0}
+        style={{ minHeight: 0, overflow: "auto" }}
+      >
         <Outlet />
       </Box>
-    </>
+    </Stack>
   );
 };
