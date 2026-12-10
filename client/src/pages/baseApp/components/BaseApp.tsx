@@ -6,17 +6,39 @@ import { Header } from "./Header";
 
 export const BaseApp = () => {
   return (
-    <Box w="100%" display="flex">
+    <Box
+      w="100%"
+      maw="100%"
+      display="flex"
+      style={{ minWidth: 0, overflow: "hidden" }}
+    >
       <SideMenu />
       <AppNavbar />
-      <Box component="main" display="flex" flex="1" h="97vh">
+      <Box
+        component="main"
+        display="flex"
+        flex="1 1 auto"
+        h="100dvh"
+        miw={0}
+        maw="100%"
+        px={{ base: "1rem", md: "1.5rem" }}
+        pt={{ base: "4.5rem", md: "1.5rem" }}
+        pb="2.5rem"
+        style={{
+          minWidth: 0,
+          overflow: "hidden",
+          flexDirection: "column",
+        }}
+      >
         <Stack
           gap="md"
-          align="center"
-          mx="1.5rem"
-          pb="2.5rem"
-          mt={{ base: "4rem", md: 0 }}
-          flex="1"
+          align="stretch"
+          w="100%"
+          maw="100%"
+          miw={0}
+          flex={1}
+          mih={0}
+          style={{ minHeight: 0, overflow: "auto" }}
         >
           <Header />
           <Outlet />

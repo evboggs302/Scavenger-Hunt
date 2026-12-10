@@ -14,6 +14,16 @@ export const AppMantineProviders = ({ children }: PropsWithChildren) => {
     <MantineProvider
       defaultColorScheme="dark"
       stylesTransform={emotionTransform}
+      theme={{
+        components: {
+          Table: {
+            styles: {
+              th: { textAlign: "center" },
+              td: { textAlign: "center" },
+            },
+          },
+        },
+      }}
       env={import.meta.env.MODE === "test" ? "test" : "default"}
     >
       <MantineEmotionProvider>

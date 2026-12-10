@@ -1,15 +1,17 @@
+import { IconFlag } from "@tabler/icons-react";
 import { renderWrapper } from "@test/renderWrapper";
 import { screen } from "@testing-library/dom";
 import { HomeInfoCard, type HomeInfoCardProps } from "./HomeInfoCard";
 
 const values: HomeInfoCardProps = {
   content: "CONTENT",
+  icon: IconFlag,
   title: "TITLE",
   mediaLocation: "end",
 };
 
 describe("HomeInfoCard", () => {
-  const { getByAltText, getByTestId } = screen;
+  const { getByTestId } = screen;
 
   it("renders correctly", async () => {
     await renderWrapper(<HomeInfoCard {...values} />);
@@ -25,9 +27,8 @@ describe("HomeInfoCard", () => {
     const container = getByTestId("home-info-card");
 
     // Get the last child element
-    const cardMedia = getByAltText("Paella dish");
+    const cardMedia = getByTestId("home-info-card-media");
 
-    // Assert that the last child element is indeed the last child of the parent
     expect(container?.lastElementChild).toBe(cardMedia);
   });
 
@@ -40,9 +41,8 @@ describe("HomeInfoCard", () => {
     const container = getByTestId("home-info-card");
 
     // Get the last child element
-    const cardMedia = getByAltText("Paella dish");
+    const cardMedia = getByTestId("home-info-card-media");
 
-    // Assert that the first child element is indeed the first child of the parent
     expect(container?.firstElementChild).toBe(cardMedia);
   });
 });

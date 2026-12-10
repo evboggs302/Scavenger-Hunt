@@ -1,51 +1,55 @@
-import { Box, Card, Image, Text, Title } from "@mantine/core";
+import type { ComponentType } from "react";
+import { Box, Card, Text, ThemeIcon, Title } from "@mantine/core";
 
 export type HomeInfoCardProps = {
   content: string;
+  icon: ComponentType<{ size?: number }>;
   mediaLocation: "start" | "end";
   title: string;
 };
 
-const CardImage = () => (
-  <Image
-    h={194}
-    w={194}
-    fit="cover"
-    src="/static/images/cards/paella.jpg"
-    alt="Paella dish"
-  />
-);
-
 export const HomeInfoCard = ({
   content,
+  icon: Icon,
   mediaLocation,
   title,
 }: HomeInfoCardProps) => {
+  const media = (
+    <ThemeIcon
+      data-testid="home-info-card-media"
+      variant="light"
+      size={56}
+      radius="md"
+      style={{ flexShrink: 0 }}
+    >
+      <Icon size={28} />
+    </ThemeIcon>
+  );
+
   return (
     <Card
       data-testid="home-info-card"
       withBorder
-      padding="md"
+      padding="lg"
       radius="md"
-      w="95%"
-      miw={350}
-      mx="auto"
-      my="38px"
+      w="100%"
+      maw="100%"
+      miw={0}
       display="flex"
       style={{
         flexDirection: "row",
-        justifyContent: "space-between",
-        alignItems: "stretch",
+        alignItems: "flex-start",
+        gap: "1.25rem",
       }}
     >
-      {mediaLocation === "start" && <CardImage />}
-      <Box flex={1} p="md">
+      {mediaLocation === "start" && media}
+      <Box flex={1} miw={0}>
         <Title order={4}>{title}</Title>
-        <Text size="lg" c="dimmed" mt="xs">
+        <Text c="dimmed" mt="xs">
           {content}
         </Text>
       </Box>
-      {mediaLocation === "end" && <CardImage />}
+      {mediaLocation === "end" && media}
     </Card>
   );
 };

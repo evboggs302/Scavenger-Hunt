@@ -14,7 +14,6 @@ teardown("Teardown", async ({ username, browser }) => {
     // Log out so the server clears the session cookie.
     const page = await browser.newPage({ storageState: fileName });
     await page.goto(`${process.env.CLIENT_URL}/app`, { timeout: 120_000 });
-    await page.getByTestId("open-additional-options").click();
     await expect(page.getByTestId("logout-menu-item")).toBeVisible();
     await page.getByTestId("logout-menu-item").click();
 

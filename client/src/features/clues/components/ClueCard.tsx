@@ -65,7 +65,9 @@ export const ClueCard = ({
         data-testid="clue-card"
         style={{
           width: 380,
-          margin: 8,
+          maxWidth: "100%",
+          boxSizing: "border-box",
+          margin: 0,
           transition,
           transform: CSS.Translate.toString(transform),
           position: isDragging ? "relative" : "inherit",
@@ -89,7 +91,12 @@ export const ClueCard = ({
           <Text fw={500}>
             <strong>{order_number}</strong>. {description}
           </Text>
-          <Text size="sm" c="dimmed" fs="italic">
+          <Text
+            size="sm"
+            c="dimmed"
+            fs="italic"
+            style={{ overflowWrap: "anywhere" }}
+          >
             {_id}
           </Text>
         </Box>

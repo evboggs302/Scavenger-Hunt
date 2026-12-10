@@ -14,7 +14,7 @@ export const ResultsTableRow = ({ row }: ResultsTableRowProps) => {
     ? { fontWeight: 700 }
     : undefined;
   const numericStyle: CSSProperties = {
-    textAlign: "right",
+    textAlign: "center",
     fontWeight: emphasize ? 700 : undefined,
   };
 

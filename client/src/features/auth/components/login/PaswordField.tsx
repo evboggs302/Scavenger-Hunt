@@ -18,7 +18,7 @@ export const PasswordField = () => {
   return (
     <>
       <FieldWrapper>
-        <Stack gap="xs">
+        <Stack gap="xs" w="100%">
           <PasswordInput
             required
             {...field}
