@@ -8,6 +8,10 @@ disable-model-invocation: true
 
 Show the status of workstream slugs without committing stage outputs and without opening the next stage.
 
+## Where it runs
+
+Run this on the human's computer, in the checkout they have open. Follow `agents/_shared/local-disk.md`. If this session is a cloud agent, stop. Do not run the script and do not read `agents/*/outputs` here. Tell the human to run `/sdlc-status` in the local IDE.
+
 ## Invocation
 
 - `/sdlc-status` — every slug on this machine.
@@ -20,4 +24,4 @@ Show the status of workstream slugs without committing stage outputs and without
 3. Relay the script output in the reply. Keep the absolute paths. Do not replace the report with a shorter paraphrase.
 4. Do not commit stage outputs, copy them into the repo, or edit them. Do not open the next stage.
 
-An empty report means this machine has no `agents/*/outputs/<slug>/` files. Another checkout, including a cloud agent, has its own copies. Run the command there to read those.
+An empty report means this checkout has no `agents/*/outputs/<slug>/` files. Create them by running the stage skill here. A cloud agent does not hold the workstream.

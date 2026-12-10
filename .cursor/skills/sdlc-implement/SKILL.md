@@ -8,6 +8,10 @@ disable-model-invocation: true
 
 This skill activates the `sdlc-implement` subagent (`.cursor/agents/sdlc-implement.md`). That agent lands code and tests and stops at the human gate.
 
+## Where it runs
+
+Run this on the human's computer, in the checkout they have open. Follow `agents/_shared/local-disk.md`. If this session is a cloud agent, stop. Do not launch a subagent and do not write `agents/*/outputs`. Tell the human to run `/sdlc-implement` in the local IDE.
+
 ## Invocation
 
 - `/sdlc-implement <slug>` — implement that workstream.

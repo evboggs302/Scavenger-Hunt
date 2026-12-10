@@ -123,6 +123,30 @@ export function scanRoot(root) {
  * @param {string} cwd
  * @returns {string[]}
  */
+/**
+ * @param {NodeJS.ProcessEnv} env
+ * @param {string} cwd
+ * @returns {string | null}
+ */
+export function cloudAgentReason(env, cwd) {
+  const cgroup = env.CURSOR_WORKLOAD_CGROUP || "";
+  if (cgroup.includes("/pod-")) {
+    return "CURSOR_WORKLOAD_CGROUP names a pod";
+  }
+  const resolved = path.resolve(cwd);
+  if (
+    resolved === "/agent" ||
+    resolved.startsWith(`${path.sep}agent${path.sep}`)
+  ) {
+    return "workspace is under /agent";
+  }
+  return null;
+}
+
+/**
+ * @param {string} cwd
+ * @returns {string[]}
+ */
 export function discoverRoots(cwd) {
   try {
     const out = execFileSync("git", ["worktree", "list", "--porcelain"], {
@@ -209,6 +233,13 @@ export function renderReport(roots, slugFilter) {
 }
 
 function main() {
+  const reason = cloudAgentReason(process.env, process.cwd());
+  if (reason) {
+    process.stderr.write(
+      `SDLC commands run in the local checkout. This session is a cloud agent (${reason}). Run yarn sdlc-status in the local IDE.\n`
+    );
+    process.exit(2);
+  }
   const slug = process.argv[2];
   const roots = discoverRoots(process.cwd());
   process.stdout.write(`${renderReport(roots, slug)}\n`);

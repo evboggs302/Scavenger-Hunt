@@ -3,7 +3,27 @@ import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import test from "node:test";
-import { inspectMarkdown, renderReport, scanRoot } from "./sdlc-status.mjs";
+import {
+  cloudAgentReason,
+  inspectMarkdown,
+  renderReport,
+  scanRoot,
+} from "./sdlc-status.mjs";
+
+test("cloudAgentReason flags a pod and an /agent workspace", () => {
+  assert.match(
+    cloudAgentReason(
+      { CURSOR_WORKLOAD_CGROUP: "/sys/fs/cgroup/pod-abc/cursor-agent" },
+      "/Users/me/app"
+    ),
+    /pod/
+  );
+  assert.match(
+    cloudAgentReason({}, "/agent/repos/Scavenger-Hunt"),
+    /under \/agent/
+  );
+  assert.equal(cloudAgentReason({}, "/Users/me/app"), null);
+});
 
 test("inspectMarkdown reads status and question responses", () => {
   const answered = inspectMarkdown(`Status: approved
