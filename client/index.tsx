@@ -4,7 +4,6 @@ import { ColorSchemeScript } from "@mantine/core";
 import { ApolloClientProvider } from "@apolloClient/apolloClient";
 import { AppRouter } from "@routes/AppRouter";
 import { AppMantineProviders } from "@lib/context/AppMantineProviders";
-import { AppMUIProviders } from "@lib/context/AppMUIProviders";
 
 Sentry.init({
   dsn: process.env.SENTRY_DSN,
@@ -23,9 +22,7 @@ createRoot(document.getElementById("root")!).render(
     <ColorSchemeScript defaultColorScheme="dark" />
     <ApolloClientProvider>
       <AppMantineProviders>
-        <AppMUIProviders>
-          <AppRouter />
-        </AppMUIProviders>
+        <AppRouter />
       </AppMantineProviders>
     </ApolloClientProvider>
   </>

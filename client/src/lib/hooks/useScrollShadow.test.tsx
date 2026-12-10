@@ -1,10 +1,9 @@
 import { forwardRef } from "react";
 import { render, renderHook, screen, waitFor } from "@testing-library/react";
-import Box from "@mui/material/Box";
 import { useScrollShadow } from "./useScrollShadow";
 
-const DummyComponent = forwardRef<HTMLElement>((_, ref) => (
-  <Box
+const DummyComponent = forwardRef<HTMLDivElement>((_, ref) => (
+  <div
     ref={ref}
     data-testid="dummy-div"
     style={{
@@ -15,7 +14,7 @@ const DummyComponent = forwardRef<HTMLElement>((_, ref) => (
     }}
   >
     <div style={{ height: 25 }}>BLAH</div>
-  </Box>
+  </div>
 ));
 
 describe("useScrollShadow", () => {
@@ -49,7 +48,7 @@ describe("useScrollShadow", () => {
   });
 
   it("hook default state", async () => {
-    const { result } = renderHook(() => useScrollShadow());
+    const { result } = renderHook(() => useScrollShadow<HTMLDivElement>());
     const { hasOverflow, ref } = result.current;
 
     expect(hasOverflow).toBe(false);
@@ -57,7 +56,7 @@ describe("useScrollShadow", () => {
   });
 
   it("REF applied to an element", async () => {
-    const { result } = renderHook(() => useScrollShadow());
+    const { result } = renderHook(() => useScrollShadow<HTMLDivElement>());
     const { ref } = result.current;
 
     await waitFor(() => render(<DummyComponent ref={ref} />));
@@ -71,7 +70,7 @@ describe("useScrollShadow", () => {
 
   it("ResizeObserver disconnects", async () => {
     const { result, unmount: unmountHook } = renderHook(() =>
-      useScrollShadow()
+      useScrollShadow<HTMLDivElement>()
     );
     const { ref } = result.current;
 

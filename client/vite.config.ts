@@ -42,9 +42,7 @@ export default defineConfig(({ mode }) => {
       tsconfigPaths: true,
     },
     plugins: [
-      reactSWC({
-        plugins: [["@swc/plugin-styled-components", {}]],
-      }),
+      reactSWC(),
       svgrPlugin(),
       autoAliasPlugin,
       deadFilePlugin,
@@ -100,10 +98,6 @@ export default defineConfig(({ mode }) => {
               {
                 name: "@react-router",
                 test: /[\\/](react-router|@remix)[\\/]/,
-              },
-              {
-                name: "@mui-vendor",
-                test: /[\\/]@mui[\\/]/,
               },
             ],
           },
