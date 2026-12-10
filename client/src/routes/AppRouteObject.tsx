@@ -5,7 +5,7 @@ import { BaseApp } from "@pages/baseApp/components/BaseApp";
 import { HomePage } from "@pages/home/components/HomePage";
 import { catchallRouteToParent } from "./catchAllRoutes/catchallRouteToParent";
 import { HuntDashboardRouteObject } from "./HuntDashboardRouteObject";
-import Box from "@mui/material/Box";
+import { Box } from "@mantine/core";
 import { SettingsPage } from "@pages/settings/SettingsPage";
 import { AccountsPage } from "@pages/account/components/AccountsPage";
 import {

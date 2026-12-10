@@ -1,5 +1,5 @@
+import { TextInput } from "@mantine/core";
 import { useController } from "react-hook-form";
-import TextField from "@mui/material/TextField";
 import type { LoginSchema } from "@features/auth/hooks/useLoginResolver";
 
 export const UsernameField = () => {
@@ -9,21 +9,13 @@ export const UsernameField = () => {
   });
 
   return (
-    <TextField
+    <TextInput
       required
       {...field}
-      slotProps={{
-        htmlInput: {
-          "data-testid": "login-username",
-        },
-      }}
+      data-testid="login-username"
       label="Username"
       placeholder="your@email.com"
-      error={!!fieldState.error}
-      helperText={fieldState.error ? fieldState.error.message : null}
-      color={fieldState.error ? "error" : "primary"}
-      fullWidth
-      variant="outlined"
+      error={fieldState.error?.message}
     />
   );
 };

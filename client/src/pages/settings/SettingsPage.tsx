@@ -1,45 +1,40 @@
-import { useCallback, useState } from "react";
-import Box from "@mui/material/Box";
-import Button from "@mui/material/Button";
-import CircularProgress from "@mui/material/CircularProgress";
+import { useCallback } from "react";
+import { Button, Group, Loader, Stack, Text, Title } from "@mantine/core";
+import { useDisclosure } from "@mantine/hooks";
 import { ConfirmDeleteUserDialog } from "./ConfirmDeleteUserDialog";
 import { useDeleteUserMutation } from "./hooks/useDeleteUserMutation";
 
 export const SettingsPage = () => {
-  const [dialogOpen, setDialogOpen] = useState(false);
+  const [dialogOpen, { toggle, close }] = useDisclosure(false);
   const [deleteUser, { loading }] = useDeleteUserMutation();
 
-  const toggleDialog = () => setDialogOpen((val) => !val);
   const handleDelete = useCallback(async () => {
-    toggleDialog();
+    close();
     await deleteUser();
-  }, [deleteUser]);
+  }, [close, deleteUser]);
 
   return (
     <>
-      <Box>
-        <h1>Settings</h1>
-        <p>Settings page content goes here.</p>
-        <p>More settings can be added here.</p>
-        <p>Enable AI offering here!</p>
-        <Button variant="contained" color="primary">
-          Save settings
-        </Button>
-        <Button
-          variant="outlined"
-          color="secondary"
-          onClick={toggleDialog}
-          disabled={loading}
-          startIcon={loading ? <CircularProgress size={20} /> : null}
-        >
-          Delete account
-        </Button>
-      </Box>
+      <Stack gap="sm" align="flex-start">
+        <Title order={1}>Settings</Title>
+        <Text>Settings page content goes here.</Text>
+        <Text>More settings can be added here.</Text>
+        <Text>Enable AI offering here!</Text>
+        <Group gap="sm">
+          <Button>Save settings</Button>
+          <Button
+            variant="outline"
+            color="gray"
+            onClick={toggle}
+            disabled={loading}
+            leftSection={loading ? <Loader size={20} /> : null}
+          >
+            Delete account
+          </Button>
+        </Group>
+      </Stack>
       {dialogOpen && (
-        <ConfirmDeleteUserDialog
-          closeDialog={toggleDialog}
-          confirm={handleDelete}
-        />
+        <ConfirmDeleteUserDialog closeDialog={close} confirm={handleDelete} />
       )}
     </>
   );

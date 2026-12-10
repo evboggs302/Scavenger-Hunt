@@ -1,13 +1,10 @@
-import Button from "@mui/material/Button";
-import Divider from "@mui/material/Divider";
-import Typography from "@mui/material/Typography";
+import { FormProvider, type SubmitHandler, useForm } from "react-hook-form";
+import { Button, Divider, Loader, Stack, Text, Title } from "@mantine/core";
 import { useRegisterMutation } from "@features/auth/hooks/useRegisterMutation";
 import {
   type RegisterSchema,
   useRegisterResolver,
 } from "@features/auth/hooks/useRegisterResolver";
-import { FormProvider, type SubmitHandler, useForm } from "react-hook-form";
-import { CircularProgress } from "@mui/material";
 import { AuthCardContainer, AuthCard } from "./authLayout";
 import { TryAgainAlert } from "@lib/components/Alerts/TryAgainAlert";
 import { FirstNameField } from "@features/auth/components/register/FirstNameField";
@@ -63,18 +60,18 @@ export const SignUpCard = () => {
 
   return (
     <FormProvider {...methods}>
-      <AuthCardContainer direction="column" justifyContent="space-between">
-        <AuthCard variant="outlined">
-          <Typography
+      <AuthCardContainer>
+        <AuthCard>
+          <Title
             data-testid="register-title"
-            component="h1"
-            variant="h4"
-            sx={{ width: "100%", fontSize: "clamp(2rem, 10vw, 2.15rem)" }}
+            order={1}
+            size="h2"
+            style={{ fontSize: "clamp(2rem, 10vw, 2.15rem)" }}
           >
             Sign up
-          </Typography>
+          </Title>
           {onSubmitError && <TryAgainAlert message={onSubmitError.message} />}
-          <form onSubmit={handleSubmit(onSubmit)}>
+          <Stack component="form" gap="sm" onSubmit={handleSubmit(onSubmit)}>
             <FirstNameField />
             <LastNameField />
             <EmailField />
@@ -85,15 +82,12 @@ export const SignUpCard = () => {
               type="submit"
               disabled={!isValid || loading}
               fullWidth
-              variant="contained"
-              endIcon={loading && <CircularProgress size={20} />}
+              rightSection={loading ? <Loader size={20} /> : undefined}
             >
               Sign up
             </Button>
-          </form>
-          <Divider>
-            <Typography sx={{ color: "text.secondary" }}>or</Typography>
-          </Divider>
+          </Stack>
+          <Divider label={<Text c="dimmed">or</Text>} />
           <SignUpAlternates />
         </AuthCard>
       </AuthCardContainer>

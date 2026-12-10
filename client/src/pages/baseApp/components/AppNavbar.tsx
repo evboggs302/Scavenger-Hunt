@@ -1,110 +1,56 @@
-import { useState } from "react";
 import { Link } from "react-router";
-import { styled } from "@mui/material/styles";
-import AppBar from "@mui/material/AppBar";
-import Box from "@mui/material/Box";
-import Stack from "@mui/material/Stack";
-import MuiToolbar from "@mui/material/Toolbar";
-import { tabsClasses } from "@mui/material/Tabs";
-import Typography from "@mui/material/Typography";
-import MenuRoundedIcon from "@mui/icons-material/MenuRounded";
-import DashboardRoundedIcon from "@mui/icons-material/DashboardRounded";
+import { Box, Group, ThemeIcon, Title } from "@mantine/core";
+import { useDisclosure } from "@mantine/hooks";
+import { IconLayoutDashboard, IconMenu2 } from "@tabler/icons-react";
 import { SideMenuMobile } from "./SideMenu/SideMenuMobile";
 import { MenuButton } from "./MenuButton";
 
-const Toolbar = styled(MuiToolbar)({
-  width: "100%",
-  padding: "12px",
-  display: "flex",
-  flexDirection: "column",
-  alignItems: "start",
-  justifyContent: "center",
-  gap: "12px",
-  flexShrink: 0,
-  [`& ${tabsClasses.flexContainer}`]: {
-    gap: "8px",
-    p: "8px",
-    pb: 0,
-  },
-});
-
 export const AppNavbar = () => {
-  const [open, setOpen] = useState(false);
-
-  const toggleDrawer = (newOpen: boolean) => () => {
-    setOpen(newOpen);
-  };
+  const [opened, { open, close }] = useDisclosure(false);
 
   return (
-    <AppBar
-      position="fixed"
-      sx={{
-        display: { xs: "auto", md: "none" },
-        boxShadow: 0,
-        bgcolor: "background.paper",
-        backgroundImage: "none",
-        borderBottom: "1px solid",
-        borderColor: "divider",
-        top: "var(--template-frame-height, 0px)",
+    <Box
+      component="header"
+      hiddenFrom="md"
+      pos="fixed"
+      top={0}
+      left={0}
+      right={0}
+      px="sm"
+      py="sm"
+      bg="var(--mantine-color-body)"
+      style={{
+        zIndex: 100,
+        borderBottom: "1px solid var(--mantine-color-default-border)",
       }}
     >
-      <Toolbar variant="regular">
-        <Stack
-          direction="row"
-          sx={{
-            alignItems: "center",
-            flexGrow: 1,
-            width: "100%",
-            gap: 1,
-          }}
-        >
-          <Stack
-            direction="row"
-            spacing={1}
-            sx={{ justifyContent: "center", mr: "auto" }}
-          >
-            <CustomIcon />
-            <Link to="/app">
-              <Typography
-                variant="h4"
-                component="h1"
-                sx={{ color: "text.primary" }}
-              >
-                Dashboard
-              </Typography>
-            </Link>
-          </Stack>
-          <MenuButton aria-label="menu" onClick={toggleDrawer(true)}>
-            <MenuRoundedIcon />
-          </MenuButton>
-          <SideMenuMobile open={open} toggleDrawer={toggleDrawer} />
-        </Stack>
-      </Toolbar>
-    </AppBar>
+      <Group justify="space-between" wrap="nowrap" gap="xs">
+        <Group gap="xs" wrap="nowrap">
+          <CustomIcon />
+          <Link to="/app" style={{ textDecoration: "none", color: "inherit" }}>
+            <Title order={1} size="h4">
+              Dashboard
+            </Title>
+          </Link>
+        </Group>
+        <MenuButton aria-label="menu" onClick={open}>
+          <IconMenu2 size={18} />
+        </MenuButton>
+      </Group>
+      <SideMenuMobile opened={opened} onClose={close} />
+    </Box>
   );
 };
 
 export const CustomIcon = () => {
   return (
-    <Box
-      sx={{
-        width: "1.5rem",
-        height: "1.5rem",
-        bgcolor: "black",
-        borderRadius: "999px",
-        display: "flex",
-        justifyContent: "center",
-        alignItems: "center",
-        alignSelf: "center",
-        backgroundImage:
-          "linear-gradient(135deg, hsl(210, 98%, 60%) 0%, hsl(210, 100%, 35%) 100%)",
-        color: "hsla(210, 100%, 95%, 0.9)",
-        border: "1px solid",
-        borderColor: "hsl(210, 100%, 55%)",
-        boxShadow: "inset 0 2px 5px rgba(255, 255, 255, 0.3)",
-      }}
+    <ThemeIcon
+      size={24}
+      radius="xl"
+      variant="gradient"
+      gradient={{ from: "blue.4", to: "blue.8", deg: 135 }}
     >
-      <DashboardRoundedIcon color="inherit" sx={{ fontSize: "1rem" }} />
-    </Box>
+      <IconLayoutDashboard size={14} />
+    </ThemeIcon>
   );
 };

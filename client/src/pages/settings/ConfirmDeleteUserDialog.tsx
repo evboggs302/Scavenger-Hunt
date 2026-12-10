@@ -1,12 +1,7 @@
-import Dialog from "@mui/material/Dialog";
-import DialogTitle from "@mui/material/DialogTitle";
-import DialogContent from "@mui/material/DialogContent";
-import ReportOutlinedIcon from "@mui/icons-material/ReportOutlined";
-import DialogActions from "@mui/material/DialogActions";
-import Button from "@mui/material/Button";
-import Typography from "@mui/material/Typography";
-import useMediaQuery from "@mui/material/useMediaQuery";
-import { useTheme } from "@mui/material/styles";
+import type { FormEvent } from "react";
+import { Button, Group, Modal, Text } from "@mantine/core";
+import { useMediaQuery } from "@mantine/hooks";
+import { IconAlertCircle } from "@tabler/icons-react";
 
 type ConfirmDeleteUserDialogProps = {
   closeDialog: () => void;
@@ -17,58 +12,46 @@ export const ConfirmDeleteUserDialog = ({
   confirm,
   closeDialog,
 }: ConfirmDeleteUserDialogProps) => {
-  const theme = useTheme();
-  const fullScreen = useMediaQuery(theme.breakpoints.down("md"));
+  const isMobile = useMediaQuery("(max-width: 62em)", false);
 
   return (
-    <Dialog
-      open
-      fullScreen={fullScreen}
-      slotProps={{
-        paper: {
-          component: "form",
-          onSubmit: confirm,
-        },
-      }}
+    <Modal
+      opened
+      onClose={closeDialog}
+      fullScreen={isMobile}
+      title={
+        <Group gap="xs" data-testid="delete-hunt-title" wrap="nowrap">
+          <IconAlertCircle size={28} color="var(--mantine-color-red-6)" />
+          <Text fw={600}>Confirm account deletion</Text>
+        </Group>
+      }
     >
-      <DialogTitle
-        data-testid="delete-hunt-title"
-        sx={{ display: "flex", gap: 1 }}
+      <form
+        onSubmit={(event: FormEvent<HTMLFormElement>) => {
+          event.preventDefault();
+          void confirm();
+        }}
       >
-        <ReportOutlinedIcon color="error" fontSize="large" />
-        Confirm account deletion
-      </DialogTitle>
-      <DialogContent dividers>
-        <Typography gutterBottom>Oh no! We are sad to see you go.</Typography>
-        <Typography gutterBottom>
+        <Text mb="sm">Oh no! We are sad to see you go.</Text>
+        <Text mb="sm">
           You may only delete your account if you do not have an outstanding
           balance.
-        </Typography>
-        <Typography
-          gutterBottom
-          sx={{
-            marginTop: theme.spacing(2),
-          }}
-        >
+        </Text>
+        <Text mb="sm" mt="md">
           Are you sure you want to delete your user account?
-        </Typography>
-        <Typography
-          gutterBottom
-          sx={{
-            fontStyle: "italic",
-            fontWeight: 500,
-            marginTop: theme.spacing(4),
-          }}
-        >
+        </Text>
+        <Text fs="italic" fw={500} mt="xl">
           THIS CANNOT BE UNDONE.
-        </Typography>
-      </DialogContent>
-      <DialogActions>
-        <Button onClick={closeDialog}>Cancel</Button>
-        <Button type="submit" color="error">
-          Confirm delete
-        </Button>
-      </DialogActions>
-    </Dialog>
+        </Text>
+        <Group justify="flex-end" mt="lg">
+          <Button type="button" variant="default" onClick={closeDialog}>
+            Cancel
+          </Button>
+          <Button type="submit" color="red">
+            Confirm delete
+          </Button>
+        </Group>
+      </form>
+    </Modal>
   );
 };
