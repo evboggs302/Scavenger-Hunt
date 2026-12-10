@@ -1,0 +1,42 @@
+---
+description: Pull master before a new branch; use a worktree per parallel workstream
+alwaysApply: true
+---
+
+# Pull master before a new branch
+
+Before creating a branch, update local `master` from the remote. Do not branch from a stale local `master`, and do not treat `git fetch` plus `origin/master` as a substitute.
+
+## One checkout
+
+```bash
+git checkout master
+git pull
+git checkout -b <branch-name>
+```
+
+- `git checkout -b <branch-name> origin/master` is not enough.
+
+## Several workstreams or agents
+
+Use one git worktree per workstream. Do not `git checkout` a different branch in a directory another agent is using.
+
+Worktrees live in `_worktrees/` next to this repo. Do not put them inside the checkout, and do not create loose sibling checkouts such as `../scavenger-hunt-<slug>`.
+
+From the primary checkout (the one on `master`):
+
+```bash
+git checkout master
+git pull
+git worktree add -b <branch-name> ../_worktrees/scavenger-hunt-<slug> master
+```
+
+Do that workstream’s edits only inside the new directory. If the current directory is already a feature worktree, update `master` in the primary checkout, then add the new worktree from there.
+
+Leave the worktree in place while its pull request is open, including while review fixes are landing. Remove it after that pull request merges or closes:
+
+```bash
+git worktree remove ../_worktrees/scavenger-hunt-<slug>
+```
+
+If that leaves the directory behind because of untracked files such as `node_modules`, delete the leftover directory only after confirming it has no uncommitted source changes. If the branch was never published, remove the worktree only when the human says that workstream is finished or abandoned. Do not `git worktree remove --force` while the directory still has uncommitted source changes.
