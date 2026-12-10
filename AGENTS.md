@@ -26,6 +26,7 @@ Prod: UI + Storybook on Render. Local setup: root `README.md`.
 - **MCP usage:** `agents/_shared/mcp.md` (servers in `.cursor/mcp.json`)
 - **Stage gates:** `agents/_shared/stage-gates.md` (human **proceed**, plus a response on every open question)
 - **Slash entry points:** `.cursor/skills/sdlc-{define,design,implement,verify}/` activate `.cursor/agents/sdlc-{define,design,implement,verify}.md`, which follow the matching stage `CONTEXT.md`
+- **Slug status:** `/sdlc-status` or `yarn sdlc-status` reads every worktree’s `agents/*/outputs/<slug>/` and prints status. It does not commit those files or advance a stage.
 
 ## Where to go for a given task
 
@@ -39,6 +40,7 @@ Prod: UI + Storybook on Render. Local setup: root `README.md`.
 | Stripe, Mantine, browser, CircleCI, Mongo   | `agents/_shared/mcp.md`                           |
 | “What is this file?”                        | `agents/_shared/code-map.md`                      |
 | Human orientation check                     | `agents/walk-test.md`                             |
+| Status of a workstream slug                 | `/sdlc-status` (`yarn sdlc-status`)               |
 
 ## How to use the stages
 

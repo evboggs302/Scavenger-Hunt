@@ -29,7 +29,7 @@ Re-run this after any structural change to `AGENTS.md`, stage folders, slash ski
 
 - Stage `outputs/` are gitignored and local-only; create the folder when writing artifacts.
 - README remains the human install guide; agents should not treat it as the workflow router.
-- No automated script enforces stage order; human review checklists in each `CONTEXT.md` are the gate.
+- `yarn sdlc-status` reports each slug from whichever stage folder or git worktree holds its artifacts. It does not enforce stage order. Human review checklists in each `CONTEXT.md` stay the gate.
 - Shipping stays in `04_verify` (plus PR rules); there is no separate `05_ship` stage.
 
 ## What to avoid (kickoff + agents)
