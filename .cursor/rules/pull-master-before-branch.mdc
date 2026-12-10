@@ -31,8 +31,10 @@ git worktree add -b <branch-name> ../scavenger-hunt-<slug> master
 
 Do that workstream’s edits only inside the new directory. If the current directory is already a feature worktree, update `master` in the primary checkout, then add the new worktree from there.
 
-When the workstream is done:
+Leave the worktree in place while its pull request is open, including while review fixes are landing. Remove it after that pull request merges or closes:
 
 ```bash
 git worktree remove ../scavenger-hunt-<slug>
 ```
+
+If the branch was never published, remove the worktree only when the human says that workstream is finished or abandoned. Do not `git worktree remove --force` while the directory still has uncommitted changes.
