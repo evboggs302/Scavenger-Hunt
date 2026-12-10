@@ -1,0 +1,17 @@
+---
+description: Pull master before creating a new branch
+alwaysApply: true
+---
+
+# Pull master before a new branch
+
+Before creating a branch, update local `master` from the remote. Do not branch from a stale local `master`, and do not treat `git fetch` plus `origin/master` as a substitute.
+
+```bash
+git checkout master
+git pull
+git checkout -b <branch-name>
+```
+
+- Do this even when another feature branch is already checked out.
+- `git checkout -b <branch-name> origin/master` is not enough.
