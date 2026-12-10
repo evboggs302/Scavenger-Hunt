@@ -1,7 +1,9 @@
 import * as Sentry from "@sentry/react";
 import { createRoot } from "react-dom/client";
+import { ColorSchemeScript } from "@mantine/core";
 import { ApolloClientProvider } from "@apolloClient/apolloClient";
 import { AppRouter } from "@routes/AppRouter";
+import { AppMantineProviders } from "@lib/context/AppMantineProviders";
 import { AppMUIProviders } from "@lib/context/AppMUIProviders";
 
 Sentry.init({
@@ -17,9 +19,14 @@ Sentry.init({
 });
 
 createRoot(document.getElementById("root")!).render(
-  <ApolloClientProvider>
-    <AppMUIProviders>
-      <AppRouter />
-    </AppMUIProviders>
-  </ApolloClientProvider>
+  <>
+    <ColorSchemeScript defaultColorScheme="dark" />
+    <ApolloClientProvider>
+      <AppMantineProviders>
+        <AppMUIProviders>
+          <AppRouter />
+        </AppMUIProviders>
+      </AppMantineProviders>
+    </ApolloClientProvider>
+  </>
 );

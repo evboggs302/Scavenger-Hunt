@@ -1,30 +1,39 @@
-import { useSnackbar, type VariantType } from "notistack";
 import { useCallback, useId } from "react";
+import { notifications } from "@mantine/notifications";
+
+export type ToastVariant = "default" | "success" | "error" | "warning" | "info";
 
 type UseToastProps = {
   message?: string;
-  variant?: VariantType;
+  variant?: ToastVariant;
 };
+
+const COLOR_BY_VARIANT: Record<ToastVariant, string> = {
+  default: "gray",
+  success: "green",
+  error: "red",
+  warning: "yellow",
+  info: "blue",
+};
+
+const DEFAULT_MESSAGE = "Uh oh! An error ocurred. Please try again later.";
 
 export const useToast = () => {
   const hookId = useId();
-  const { enqueueSnackbar } = useSnackbar();
 
   const toast = useCallback(
     ({
       variant = "default",
-      message = "Uh oh! An error ocurred. Please try again later.",
-      ...props
+      message = DEFAULT_MESSAGE,
     }: UseToastProps = {}) => {
-      return enqueueSnackbar({
-        ...props,
-        key: hookId,
+      return notifications.show({
+        id: hookId,
         message,
-        variant,
-        autoHideDuration: variant === "error" ? 8_000 : undefined,
+        color: COLOR_BY_VARIANT[variant],
+        autoClose: variant === "error" ? 8_000 : 3_000,
       });
     },
-    [enqueueSnackbar, hookId]
+    [hookId]
   );
 
   return [toast];

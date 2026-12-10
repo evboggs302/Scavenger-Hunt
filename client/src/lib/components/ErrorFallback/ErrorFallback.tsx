@@ -1,8 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import type { FallbackProps } from "react-error-boundary";
 import { useNavigate } from "react-router";
-import Box from "@mui/material/Box";
-import Button from "@mui/material/Button";
+import { Box, Button, Group } from "@mantine/core";
 import { LogUtility } from "@lib/utils/LogUtility";
 
 type ErrorFallbackProps = FallbackProps & { message?: string };
@@ -32,7 +31,7 @@ export const ErrorFallback = ({
     <Box id="contianer">
       <Box data-testid="fallback-image"></Box>
       <Box data-testid="fallback-message">{message}</Box>
-      <Box data-testid="fallback-actions">
+      <Group data-testid="fallback-actions">
         <Button data-testid="fallback-navigate" onClick={goToDashboard}>
           Go to Dashboard
         </Button>
@@ -43,7 +42,7 @@ export const ErrorFallback = ({
         >
           Try again
         </Button>
-      </Box>
+      </Group>
     </Box>
   );
 };

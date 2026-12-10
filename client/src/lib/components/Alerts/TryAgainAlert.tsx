@@ -1,4 +1,4 @@
-import Alert from "@mui/material/Alert";
+import { Alert } from "@mantine/core";
 
 type Props = {
   message?: string;
@@ -9,5 +9,5 @@ export const TryAgainAlert = ({ message }: Props) => {
     ? `${message} Please try again later.`
     : "Please try again later.";
 
-  return <Alert severity="error">{allertMessage}</Alert>;
+  return <Alert color="red">{allertMessage}</Alert>;
 };

@@ -11,6 +11,7 @@ import { HuntQryContextProvider } from "../src/lib/context/HuntContext";
 import { ClueQryContextProvider } from "../src/lib/context/ClueContext";
 import { mswHandlers } from "../msw/mswHandlers";
 import { mockHunt } from "../msw/utils/mockHunts";
+import { AppMantineProviders } from "../src/lib/context/AppMantineProviders";
 import { AppMUIProviders } from "../src/lib/context/AppMUIProviders";
 
 // MSW Initialize
@@ -60,15 +61,17 @@ export const parameters = {
 
 const ApolloClientContextDecorators: Decorator = (Story) => {
   return (
-    <AppMUIProviders>
-      <ApolloClientProvider>
-        <UserQryContextProvider>
-          <HuntQryContextProvider>
-            <ClueQryContextProvider>{Story()}</ClueQryContextProvider>
-          </HuntQryContextProvider>
-        </UserQryContextProvider>
-      </ApolloClientProvider>
-    </AppMUIProviders>
+    <AppMantineProviders>
+      <AppMUIProviders>
+        <ApolloClientProvider>
+          <UserQryContextProvider>
+            <HuntQryContextProvider>
+              <ClueQryContextProvider>{Story()}</ClueQryContextProvider>
+            </HuntQryContextProvider>
+          </UserQryContextProvider>
+        </ApolloClientProvider>
+      </AppMUIProviders>
+    </AppMantineProviders>
   );
 };
 

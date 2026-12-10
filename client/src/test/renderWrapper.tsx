@@ -5,6 +5,7 @@ import {
   type RouteObject,
   RouterProvider,
 } from "react-router";
+import { AppMantineProviders } from "@lib/context/AppMantineProviders";
 import { AppMUIProviders } from "@lib/context/AppMUIProviders";
 import { ClueQryContextProvider } from "@lib/context/ClueContext";
 import { HuntQryContextProvider } from "@lib/context/HuntContext";
@@ -44,13 +45,15 @@ export const renderWrapper = async (
         path,
         element: (
           <ApolloClientProvider>
-            <AppMUIProviders>
-              <UserQryContextProvider>
-                <HuntQryContextProvider>
-                  <ClueQryContextProvider>{ui}</ClueQryContextProvider>
-                </HuntQryContextProvider>
-              </UserQryContextProvider>
-            </AppMUIProviders>
+            <AppMantineProviders>
+              <AppMUIProviders>
+                <UserQryContextProvider>
+                  <HuntQryContextProvider>
+                    <ClueQryContextProvider>{ui}</ClueQryContextProvider>
+                  </HuntQryContextProvider>
+                </UserQryContextProvider>
+              </AppMUIProviders>
+            </AppMantineProviders>
           </ApolloClientProvider>
         ),
       },

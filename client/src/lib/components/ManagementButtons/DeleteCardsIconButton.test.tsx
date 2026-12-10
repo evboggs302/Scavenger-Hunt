@@ -1,5 +1,15 @@
-import { act, fireEvent, render, screen } from "@testing-library/react";
+import type { ReactNode } from "react";
+import {
+  act,
+  fireEvent,
+  render as rtlRender,
+  screen,
+} from "@testing-library/react";
+import { AppMantineProviders } from "@lib/context/AppMantineProviders";
 import { DeleteCardsIconButton } from "./DeleteCardsIconButton";
+
+const render = (ui: ReactNode) =>
+  rtlRender(ui, { wrapper: AppMantineProviders });
 
 describe("DeleteCardsIconButton", () => {
   const { findByText, getByRole } = screen;
@@ -34,7 +44,7 @@ describe("DeleteCardsIconButton", () => {
     const button = getByRole("button");
 
     act(() => {
-      fireEvent.mouseOver(button, { bubbles: true });
+      fireEvent.mouseEnter(button);
     });
 
     const tooltipContent = await findByText(text);

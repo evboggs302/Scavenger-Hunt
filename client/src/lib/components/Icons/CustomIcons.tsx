@@ -1,11 +1,9 @@
-import SvgIcon from "@mui/material/SvgIcon";
-
 export const FacebookIcon = () => {
   return (
-    <SvgIcon>
+    <span aria-hidden style={{ display: "inline-flex", width: 24, height: 24 }}>
       <svg
-        width="16"
-        height="16"
+        width="100%"
+        height="100%"
         viewBox="0 0 16 16"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
@@ -32,16 +30,16 @@ export const FacebookIcon = () => {
           </linearGradient>
         </defs>
       </svg>
-    </SvgIcon>
+    </span>
   );
 };
 
 export const GoogleIcon = () => {
   return (
-    <SvgIcon>
+    <span aria-hidden style={{ display: "inline-flex", width: 24, height: 24 }}>
       <svg
-        width="16"
-        height="16"
+        width="100%"
+        height="100%"
         viewBox="0 0 16 16"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
@@ -63,6 +61,6 @@ export const GoogleIcon = () => {
           fill="#EA4335"
         />
       </svg>
-    </SvgIcon>
+    </span>
   );
 };
