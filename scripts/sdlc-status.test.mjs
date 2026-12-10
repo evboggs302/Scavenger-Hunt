@@ -92,7 +92,7 @@ test("scanRoot finds a slug in whichever stage folder holds it", () => {
   }
 });
 
-test("renderReport lists the same slug in each checkout that has it", () => {
+test("renderReport keeps one row when a slug is in more than one checkout", () => {
   const parent = mkdtempSync(path.join(tmpdir(), "sdlc-status-roots-"));
   const primary = path.join(parent, "primary");
   const worktree = path.join(parent, "worktree");
@@ -112,12 +112,64 @@ test("renderReport lists the same slug in each checkout that has it", () => {
       );
     }
     const report = renderReport([primary, worktree]);
-    assert.match(report, /Searched 2 checkouts/);
-    assert.match(report, new RegExp(primary));
-    assert.match(report, new RegExp(worktree));
-    assert.equal(report.match(/^paid-host$/gm)?.length, 2);
-    assert.match(report, /01_define {2}\(none\)/);
-    assert.match(report, /verify-report.md {2}draft {2}questions: none/);
+    assert.match(
+      report,
+      /\| Slug \| Define \| Design \| Implement \| Verify \|/
+    );
+    assert.match(report, /\| paid-host \| — \| — \| — \| Draft \|/);
+    assert.equal(report.match(/\| paid-host \|/g)?.length, 1);
+    assert.doesNotMatch(report, /paid-host \(worktree\)/);
+    assert.match(report, /Home: primary/);
+    assert.doesNotMatch(report, /01_define/);
+    assert.match(report, new RegExp(`primary: \`${primary}\``));
+    assert.match(report, new RegExp(`worktree: \`${worktree}\``));
+  } finally {
+    rmSync(parent, { recursive: true, force: true });
+  }
+});
+
+test("a worktree with no implement status counts as in progress", () => {
+  const parent = mkdtempSync(path.join(tmpdir(), "sdlc-status-impl-"));
+  const primary = path.join(parent, "primary");
+  const worktree = path.join(parent, "worktree");
+  try {
+    for (const root of [primary, worktree]) {
+      const dir = path.join(
+        root,
+        "agents",
+        "02_design",
+        "outputs",
+        "paid-host"
+      );
+      mkdirSync(dir, { recursive: true });
+      writeFileSync(
+        path.join(dir, "contract.md"),
+        "Status: approved\n\n## Open questions\n\nNone.\n"
+      );
+      writeFileSync(
+        path.join(dir, "test-plan.md"),
+        "Status: approved\n\n## Open questions\n\nNone.\n"
+      );
+    }
+    const implementDir = path.join(
+      worktree,
+      "agents",
+      "03_implement",
+      "outputs",
+      "paid-host"
+    );
+    mkdirSync(implementDir, { recursive: true });
+    writeFileSync(
+      path.join(implementDir, "change-log.md"),
+      "Slug: paid-host\n\n## Open questions\n\nNone.\n"
+    );
+    const report = renderReport([primary, worktree]);
+    assert.match(
+      report,
+      /\| paid-host \| — \| Approved \| In progress \| — \|/
+    );
+    assert.equal(report.match(/\| paid-host \|/g)?.length, 1);
+    assert.doesNotMatch(report, /paid-host \(worktree\)/);
   } finally {
     rmSync(parent, { recursive: true, force: true });
   }
