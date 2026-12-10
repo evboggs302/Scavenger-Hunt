@@ -1,8 +1,4 @@
-import Dialog from "@mui/material/Dialog";
-import DialogContent from "@mui/material/DialogContent";
-import DialogActions from "@mui/material/DialogActions";
-import Button from "@mui/material/Button";
-import CircularProgress from "@mui/material/CircularProgress";
+import { Button, Group, Modal } from "@mantine/core";
 import { FormProvider, type SubmitHandler, useForm } from "react-hook-form";
 import { TryAgainAlert } from "@lib/components/Alerts/TryAgainAlert";
 import {
@@ -64,35 +60,36 @@ export const CreateTeamsDialog = ({ handleClose }: CreateDialogProps) => {
 
   return (
     <FormProvider {...methods}>
-      <Dialog
-        open
+      <Modal
+        opened
         onClose={handleClose}
-        slotProps={{
-          paper: {
-            component: "form",
-            onSubmit: handleSubmit(onSubmit),
-          },
-        }}
+        size="lg"
+        title={<TeamsDialogTitle />}
       >
-        <TeamsDialogTitle />
-        <DialogContent>
+        <form onSubmit={handleSubmit(onSubmit)}>
           {onSubmitError && <TryAgainAlert message={onSubmitError.message} />}
           <TeamsDialogSubtitle />
           <CreateTeamsDialogContent />
-        </DialogContent>
-        <DialogActions>
-          <Button disabled={isSubmitting} onClick={handleClose}>
-            Cancel
-          </Button>
-          <Button
-            type="submit"
-            disabled={!isValid || isSubmitting}
-            endIcon={isSubmitting && <CircularProgress size={20} />}
-          >
-            Create
-          </Button>
-        </DialogActions>
-      </Dialog>
+          <Group justify="flex-end" mt="md">
+            <Button
+              type="button"
+              variant="subtle"
+              disabled={isSubmitting}
+              onClick={handleClose}
+            >
+              Cancel
+            </Button>
+            <Button
+              type="submit"
+              variant="subtle"
+              disabled={!isValid || isSubmitting}
+              loading={isSubmitting}
+            >
+              Create
+            </Button>
+          </Group>
+        </form>
+      </Modal>
     </FormProvider>
   );
 };

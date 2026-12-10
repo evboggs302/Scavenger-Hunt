@@ -1,13 +1,12 @@
 import { useCallback, useEffect } from "react";
 import { useFieldArray, useFormContext } from "react-hook-form";
-import Box from "@mui/material/Box";
+import { Box, Button } from "@mantine/core";
 import { FieldWrapper } from "@lib/components/Form/FieldWrapper";
 import { ClueDescriptionField } from "./ClueDescriptionField";
 import { useScrollShadow } from "@lib/hooks/useScrollShadow";
-import Button from "@mui/material/Button";
 
 export const CreateCluesDialogContent = () => {
-  const { ref } = useScrollShadow();
+  const { ref } = useScrollShadow<HTMLDivElement>();
   const {
     setFocus,
     formState: { isValid, isSubmitting },
@@ -32,7 +31,7 @@ export const CreateCluesDialogContent = () => {
 
   return (
     <FieldWrapper>
-      <Box ref={ref} sx={{ maxHeight: "300px", overflowY: "auto" }}>
+      <Box ref={ref} style={{ maxHeight: 300, overflowY: "auto" }}>
         {fields.map(({ id }, index) => (
           <ClueDescriptionField
             key={id}
@@ -43,7 +42,12 @@ export const CreateCluesDialogContent = () => {
           />
         ))}
       </Box>
-      <Button disabled={!isValid || isSubmitting} onClick={addAnother}>
+      <Button
+        type="button"
+        variant="subtle"
+        disabled={!isValid || isSubmitting}
+        onClick={addAnother}
+      >
         Add another clue
       </Button>
     </FieldWrapper>

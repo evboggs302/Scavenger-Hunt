@@ -1,9 +1,7 @@
 import { useCallback } from "react";
 import { useController, type UseFieldArrayRemove } from "react-hook-form";
-import Box from "@mui/material/Box";
-import TextField from "@mui/material/TextField";
-import IconButton from "@mui/material/IconButton";
-import DeleteOutlineIcon from "@mui/icons-material/DeleteOutline";
+import { ActionIcon, Group, Textarea } from "@mantine/core";
+import { IconTrash } from "@tabler/icons-react";
 
 type MultiDescriptionFieldProps = {
   fieldId: string;
@@ -25,39 +23,29 @@ export const ClueDescriptionField = ({
   const removeFromArray = useCallback(() => remove(index), [index, remove]);
 
   return (
-    <Box
-      key={fieldId}
-      sx={{
-        display: "flex",
-        flexDirection: "row",
-        margin: "10px 5px",
-        alignItems: "center",
-      }}
-    >
-      <TextField
-        multiline
-        slotProps={{
-          htmlInput: {
-            "data-testid": `create-description-${index}`,
-            maxLength: 256,
-          },
-        }}
+    <Group key={fieldId} align="center" wrap="nowrap" gap="xs" mx={5} my={10}>
+      <Textarea
         {...field}
         placeholder={`ie. "Who was the first President?"`}
-        error={!!fieldState.error}
-        helperText={fieldState.error ? fieldState.error.message : null}
-        color={fieldState.error ? "error" : "primary"}
-        fullWidth
-        variant="outlined"
+        error={fieldState.error?.message}
+        maxLength={256}
+        style={{ flex: 1 }}
+        attributes={{
+          input: {
+            "data-testid": `create-description-${index}`,
+          },
+        }}
       />
       {hasMultiple && (
-        <IconButton
+        <ActionIcon
+          type="button"
+          variant="subtle"
+          aria-label="Remove clue"
           onClick={removeFromArray}
-          sx={{ height: "max-content", marginLeft: "4px" }}
         >
-          <DeleteOutlineIcon />
-        </IconButton>
+          <IconTrash size={18} />
+        </ActionIcon>
       )}
-    </Box>
+    </Group>
   );
 };

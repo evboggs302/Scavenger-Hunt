@@ -18,8 +18,7 @@ import { arrayMove, sortableKeyboardCoordinates } from "@dnd-kit/sortable";
 import { dragMeasuring } from "./utils/dragMeasuring";
 import type { CluePayload } from "@generated/graphql";
 import { CircularLoading } from "@lib/components/Loading/CircularLoading";
-import Box from "@mui/material/Box";
-import Divider from "@mui/material/Divider";
+import { Box, Divider } from "@mantine/core";
 import { CreateCluesButton } from "@features/clues/components/CreateCluesButton";
 import { DeleteAllCluesButton } from "@features/clues/components/DeleteAllCluesButton";
 
@@ -89,11 +88,11 @@ export const CluesPage = () => {
 
   return (
     <>
-      <Box sx={{ display: "flex", justifyContent: "flex-end" }}>
+      <Box style={{ display: "flex", justifyContent: "flex-end" }}>
         <CreateCluesButton />
         <DeleteAllCluesButton />
       </Box>
-      <Divider sx={{ margin: "10px auto" }} />
+      <Divider my={10} />
       {data?.clues.length === 0 && <EmptyCluesTablePlaceholder />}
       {items.length > 0 && (
         <DndContext

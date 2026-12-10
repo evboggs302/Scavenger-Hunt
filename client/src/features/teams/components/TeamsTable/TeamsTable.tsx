@@ -2,7 +2,7 @@ import { Table } from "@lib/components/Table/Table";
 import { useHuntContext } from "@lib/context/HuntContext";
 import { TeamsTableHeader } from "./TeamsTableHeader";
 import { TeamsTableRow } from "./TeamsTableRow";
-import Box from "@mui/material/Box";
+import { Box } from "@mantine/core";
 
 export const TeamsTable = () => {
   const { data } = useHuntContext();
@@ -12,7 +12,7 @@ export const TeamsTable = () => {
 
   return (
     <Box
-      sx={{
+      style={{
         display: "flex",
         height: "100%",
         width: "100%",

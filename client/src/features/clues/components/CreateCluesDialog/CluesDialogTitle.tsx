@@ -1,6 +1,5 @@
 import type { CluesFormState } from "@features/clues/hooks/useCreateCluesResolver";
 import { useFormValues } from "@lib/hooks/useFormValues";
-import DialogTitle from "@mui/material/DialogTitle";
 import pluralize from "pluralize";
 
 export const CluesDialogTitle: React.FC = () => {
@@ -8,6 +7,6 @@ export const CluesDialogTitle: React.FC = () => {
   const toPluralize = cluesList?.length || 0;
 
   return (
-    <DialogTitle data-testid="create-clues-title">{`Create ${pluralize("Clue", toPluralize)}`}</DialogTitle>
+    <span data-testid="create-clues-title">{`Create ${pluralize("Clue", toPluralize)}`}</span>
   );
 };

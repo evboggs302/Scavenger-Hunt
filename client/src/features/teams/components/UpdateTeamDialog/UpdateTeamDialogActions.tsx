@@ -1,9 +1,6 @@
 import type { UpdateTeamFormSchemaType } from "@features/teams/hooks/useUpdateTeamResolver";
 import { useFormValues } from "@lib/hooks/useFormValues";
-import Box from "@mui/material/Box";
-import Button from "@mui/material/Button";
-import CircularProgress from "@mui/material/CircularProgress";
-import DialogActions from "@mui/material/DialogActions";
+import { Button, Group } from "@mantine/core";
 import { useFormContext } from "react-hook-form";
 
 export const UpdateTeamDialogActions = ({
@@ -37,29 +34,31 @@ export const UpdateTeamDialogActions = ({
   const isSaveDisabled = !isValid || isSubmitting || !valuesChanged;
 
   return (
-    <DialogActions>
-      <Button disabled={isSubmitting} onClick={handleClose}>
+    <Group justify="flex-end" mt="md">
+      <Button
+        type="button"
+        variant="subtle"
+        disabled={isSubmitting}
+        onClick={handleClose}
+      >
         Cancel
       </Button>
-      <Box>
-        <Button
-          variant="outlined"
-          disabled={isSubmitting || !valuesChanged}
-          sx={{ marginRight: "4px" }}
-          onClick={() => reset()}
-        >
-          Reset
-        </Button>
-        <Button
-          type="submit"
-          color="info"
-          variant="contained"
-          disabled={isSaveDisabled}
-          endIcon={isSubmitting && <CircularProgress size={20} />}
-        >
-          Save
-        </Button>
-      </Box>
-    </DialogActions>
+      <Button
+        type="button"
+        variant="outline"
+        disabled={isSubmitting || !valuesChanged}
+        onClick={() => reset()}
+      >
+        Reset
+      </Button>
+      <Button
+        type="submit"
+        color="blue"
+        disabled={isSaveDisabled}
+        loading={isSubmitting}
+      >
+        Save
+      </Button>
+    </Group>
   );
 };

@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { useState } from "react";
-import Button from "@mui/material/Button";
+import { Button } from "@mantine/core";
 import { DeleteAllTeamsDialog as Component } from "../components/DeleteTeamsDialog/DeleteAllTeamsDialog";
 
 const meta: Meta = {
@@ -20,7 +20,7 @@ export const DeleteAllTeamsDialog: Story = {
 
     return (
       <>
-        <Button variant="outlined" onClick={handleOpen}>
+        <Button type="button" variant="outline" onClick={handleOpen}>
           Open Dialog
         </Button>
         {open && <Component handleClose={handleOpen} />}

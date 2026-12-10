@@ -1,13 +1,13 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import Box from "@mui/material/Box";
+import { Group } from "@mantine/core";
 import { CreateTeamsButton } from "../components/CreateTeamsButton";
 import { DeleteAllTeamsButton } from "../components/DeleteAllTeamsButton";
 
 const Component = () => (
-  <Box sx={{ display: "flex", justifyContent: "flex-end" }}>
+  <Group justify="flex-end">
     <CreateTeamsButton />
     <DeleteAllTeamsButton />
-  </Box>
+  </Group>
 );
 
 const meta: Meta<typeof Component> = {

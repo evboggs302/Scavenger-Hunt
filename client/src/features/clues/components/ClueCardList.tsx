@@ -3,7 +3,7 @@ import { useDroppable } from "@dnd-kit/core";
 import { SortableContext } from "@dnd-kit/sortable";
 import type { ClueFragment } from "@generated/graphql";
 import { CardList } from "@lib/components/Cards/CardList";
-import Box from "@mui/material/Box";
+import { Box } from "@mantine/core";
 import { VirtuosoGrid } from "react-virtuoso";
 
 export const ClueCardList = ({ clueList }: { clueList: ClueFragment[] }) => {
@@ -20,7 +20,7 @@ export const ClueCardList = ({ clueList }: { clueList: ClueFragment[] }) => {
     <SortableContext items={clueItems}>
       <Box
         ref={setNodeRef}
-        sx={{
+        style={{
           display: "flex",
           height: "100%",
           width: "100%",

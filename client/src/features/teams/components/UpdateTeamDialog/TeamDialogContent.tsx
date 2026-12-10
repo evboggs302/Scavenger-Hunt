@@ -1,7 +1,6 @@
 import { useController } from "react-hook-form";
 import { FieldWrapper } from "@lib/components/Form/FieldWrapper";
-import InputLabel from "@mui/material/InputLabel";
-import TextField from "@mui/material/TextField";
+import { Textarea, TextInput } from "@mantine/core";
 
 export const TeamDialogContent = () => {
   const { field: membersField, fieldState: membersState } = useController({
@@ -16,42 +15,35 @@ export const TeamDialogContent = () => {
   return (
     <>
       <FieldWrapper>
-        <InputLabel required>
-          Team members <i>(separated by a comma)</i>
-        </InputLabel>
-        <TextField
-          multiline
-          slotProps={{
-            htmlInput: {
+        <Textarea
+          {...membersField}
+          label={
+            <>
+              Team members <i>(separated by a comma)</i>
+            </>
+          }
+          withAsterisk
+          placeholder={`ie. 'Johnny, Sarah, Adam, Brittney'`}
+          error={membersState.error?.message}
+          attributes={{
+            input: {
               "data-testid": "create-team-members-0",
             },
           }}
-          {...membersField}
-          placeholder={`ie. 'Johnny, Sarah, Adam, Brittney'`}
-          error={!!membersState.error}
-          helperText={membersState.error ? membersState.error.message : null}
-          color={membersState.error ? "error" : "primary"}
-          fullWidth
-          variant="outlined"
         />
       </FieldWrapper>
       <FieldWrapper>
-        <InputLabel required>Cell phone number</InputLabel>
-        <TextField
-          slotProps={{
-            htmlInput: {
+        <TextInput
+          {...deviceNumber}
+          label="Cell phone number"
+          withAsterisk
+          placeholder={`ie. +1-234-555-5678 or 2105551234`}
+          error={deviceNumberState.error?.message}
+          attributes={{
+            input: {
               "data-testid": "create-team-device-number-0",
             },
           }}
-          {...deviceNumber}
-          placeholder={`ie. +1-234-555-5678 or 2105551234`}
-          error={!!deviceNumberState.error}
-          helperText={
-            deviceNumberState.error ? deviceNumberState.error.message : null
-          }
-          color={deviceNumberState.error ? "error" : "primary"}
-          fullWidth
-          variant="outlined"
         />
       </FieldWrapper>
     </>
