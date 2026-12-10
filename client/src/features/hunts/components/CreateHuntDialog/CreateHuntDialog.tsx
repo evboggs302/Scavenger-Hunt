@@ -1,9 +1,4 @@
-import Dialog from "@mui/material/Dialog";
-import DialogTitle from "@mui/material/DialogTitle";
-import DialogContent from "@mui/material/DialogContent";
-import DialogContentText from "@mui/material/DialogContentText";
-import DialogActions from "@mui/material/DialogActions";
-import Button from "@mui/material/Button";
+import { Button, Checkbox, Group, Modal, Text } from "@mantine/core";
 import { useCreateHuntMutation } from "@features/hunts/hooks/useCreateHuntMutation";
 import {
   type CreateHuntFormSchema,
@@ -15,29 +10,16 @@ import {
   useController,
   useForm,
 } from "react-hook-form";
-import Box from "@mui/material/Box";
-import CircularProgress from "@mui/material/CircularProgress";
-import InputLabel from "@mui/material/InputLabel";
-import { DatePicker } from "@mui/x-date-pickers/DatePicker";
-import dayjs, { Dayjs } from "dayjs";
-import Checkbox from "@mui/material/Checkbox";
-import type {
-  DateValidationError,
-  PickerChangeHandlerContext,
-} from "@mui/x-date-pickers/models";
+import dayjs from "dayjs";
 import { TryAgainAlert } from "@lib/components/Alerts/TryAgainAlert";
-import { FieldWrapper } from "@lib/components/Form/FieldWrapper";
 import { HuntNameField } from "@lib/components/HuntDialogs/HuntNameField";
 import { RecallMessageField } from "@lib/components/HuntDialogs/RecallMessageField";
+import { HuntDateTimeField } from "../HuntDateTimeField";
+import { startOfTodayValue } from "../huntDateTime";
 
 type CreateDialogProps = {
   handleClose: () => void;
 };
-
-type CustomStartDateOnChange = (
-  value: Dayjs | null,
-  context: PickerChangeHandlerContext<DateValidationError>
-) => void;
 
 export const CreateHuntDialog = ({ handleClose }: CreateDialogProps) => {
   const [createHunt, { loading }] = useCreateHuntMutation();
@@ -77,13 +59,23 @@ export const CreateHuntDialog = ({ handleClose }: CreateDialogProps) => {
     defaultValue: false,
   });
 
-  const onChangeStart: CustomStartDateOnChange = (val, ctx) => {
-    // ctx has the validation result from MUI's DatePicker
-    if (ctx.validationError === "invalidDate") {
+  const onChangeStart = (value: dayjs.Dayjs | null) => {
+    if (!value) {
       setError("startDate", { message: "Please select a valid date." });
+      return;
     }
-    startDateField.onChange(val, ctx);
-    endDateField.onChange(val?.add(1, "day"));
+    clearErrors("startDate");
+    startDateField.onChange(value);
+    endDateField.onChange(value.add(1, "day"));
+  };
+
+  const onChangeEnd = (value: dayjs.Dayjs | null) => {
+    if (!value) {
+      setError("endDate", { message: "Please select a valid date." });
+      return;
+    }
+    clearErrors("endDate");
+    endDateField.onChange(value);
   };
 
   const onSubmit: SubmitHandler<CreateHuntFormSchema> = async (formData) => {
@@ -108,115 +100,82 @@ export const CreateHuntDialog = ({ handleClose }: CreateDialogProps) => {
 
   return (
     <FormProvider {...methods}>
-      <Dialog
-        open
+      <Modal
+        opened
         onClose={handleClose}
-        slotProps={{
-          paper: {
-            component: "form",
-            onSubmit: handleSubmit(onSubmit),
-          },
-        }}
+        withCloseButton={false}
+        size="lg"
+        title={<span data-testid="create-hunt-title">Create New Hunt</span>}
       >
-        <DialogTitle data-testid="create-hunt-title">
-          Create New Hunt
-        </DialogTitle>
-        <DialogContent>
+        <form onSubmit={handleSubmit(onSubmit)}>
           {onSubmitError && <TryAgainAlert message={onSubmitError.message} />}
-          <DialogContentText>
+          <Text>
             To create a new hunt, please provide the below information.
             <br />
-            <i>Required fields are marked.</i>
-          </DialogContentText>
+            <Text span fs="italic">
+              Required fields are marked.
+            </Text>
+          </Text>
           <HuntNameField mode="create" />
-          <FieldWrapper>
-            <DatePicker
-              disablePast
-              closeOnSelect
-              name={startDateField.name}
-              value={startDateField.value}
-              onChange={onChangeStart}
-              inputRef={startDateField.ref}
-              slotProps={{
-                textField: {
-                  required: true,
-                  label: "Start date",
-                  onBlur: startDateField.onBlur,
-                  error: !!startDateState.error,
-                  helperText: startDateState.error
-                    ? startDateState.error.message
-                    : null,
-                  color: startDateState.error ? "error" : "primary",
-                  inputProps: {
-                    "data-testid": "create-hunt-start",
-                  },
-                },
-              }}
-            />
-          </FieldWrapper>
-          <Box
-            sx={{
-              margin: "14px auto",
-              display: "flex",
-              flexDirection: "row",
-              alignItems: "center",
-            }}
-          >
+          <HuntDateTimeField
+            required
+            name={startDateField.name}
+            label="Start date"
+            testId="create-hunt-start"
+            value={startDateField.value}
+            error={startDateState.error?.message}
+            minDate={startOfTodayValue()}
+            inputRef={startDateField.ref}
+            onBlur={startDateField.onBlur}
+            onChange={onChangeStart}
+          />
+          <Group my={14} align="center">
             <Checkbox
-              slotProps={{
-                input: {
-                  // @ts-ignore
-                  "data-testid": "create-hunt-multiple-days",
-                },
-              }}
-              {...checkbox}
-              checked={checkbox.value}
+              label="This hunt spans multiple days."
+              data-testid="create-hunt-multiple-days"
+              name={checkbox.name}
+              ref={checkbox.ref}
+              checked={checkbox.value === true}
+              onBlur={checkbox.onBlur}
+              onChange={(event) =>
+                checkbox.onChange(event.currentTarget.checked)
+              }
             />
-            <InputLabel>This hunt spans multiple days.</InputLabel>
-          </Box>
+          </Group>
           {checkbox.value === true && (
-            <FieldWrapper>
-              <DatePicker
-                disablePast
-                disabled={!!startDateState.error}
-                name={endDateField.name}
-                value={endDateField.value}
-                onChange={endDateField.onChange}
-                shouldDisableDate={(date) =>
-                  date.isBefore(startDateField.value)
-                }
-                inputRef={endDateField.ref}
-                slotProps={{
-                  textField: {
-                    required: true,
-                    label: "End date",
-                    onBlur: endDateField.onBlur,
-                    error: !!endDateState.error,
-                    helperText: endDateState.error
-                      ? endDateState.error.message
-                      : null,
-                    color: endDateState.error ? "error" : "primary",
-                    inputProps: {
-                      "data-testid": "create-hunt-end",
-                    },
-                  },
-                }}
-              />
-            </FieldWrapper>
+            <HuntDateTimeField
+              required
+              name={endDateField.name}
+              label="End date"
+              testId="create-hunt-end"
+              value={endDateField.value}
+              error={endDateState.error?.message}
+              disabled={!!startDateState.error}
+              minDate={startOfTodayValue()}
+              excludeDate={(date) =>
+                dayjs(date).isBefore(startDateField.value, "day")
+              }
+              inputRef={endDateField.ref}
+              onBlur={endDateField.onBlur}
+              onChange={onChangeEnd}
+            />
           )}
           <RecallMessageField mode="create" />
-        </DialogContent>
-        <DialogActions>
-          <Button onClick={handleClose}>Cancel</Button>
-          <Button
-            type="submit"
-            disabled={!isValid || loading}
-            endIcon={loading && <CircularProgress size={20} />}
-          >
-            Create Hunt
-          </Button>
-        </DialogActions>
-      </Dialog>
+          <Group justify="flex-end" mt="md">
+            <Button type="button" variant="subtle" onClick={handleClose}>
+              Cancel
+            </Button>
+            <Button
+              type="submit"
+              variant="subtle"
+              disabled={!isValid}
+              loading={loading}
+            >
+              Create Hunt
+            </Button>
+          </Group>
+        </form>
+      </Modal>
     </FormProvider>
   );
 };

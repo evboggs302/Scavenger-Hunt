@@ -1,21 +1,13 @@
+import { Box, Skeleton, Table, Text } from "@mantine/core";
 import { useHuntContext } from "@lib/context/HuntContext";
 import { TryAgainAlert } from "@lib/components/Alerts/TryAgainAlert";
-import TableContainer from "@mui/material/TableContainer";
-import Table from "@mui/material/Table";
-import TableHead from "@mui/material/TableHead";
-import Paper from "@mui/material/Paper";
-import TableRow from "@mui/material/TableRow";
-import TableCell from "@mui/material/TableCell";
-import TableBody from "@mui/material/TableBody";
-import Skeleton from "@mui/material/Skeleton";
 import { PreviewCard } from "@lib/components/Cards/PreviewCard";
-import Box from "@mui/material/Box";
 
 export const TeamsPreview = () => {
   const { data, loading, error } = useHuntContext();
 
   if (loading) {
-    return <Skeleton variant="rectangular" width={210} height={60} />;
+    return <Skeleton width={210} height={60} radius={0} />;
   }
 
   if (error || !data?.hunt.teams) {
@@ -27,37 +19,32 @@ export const TeamsPreview = () => {
   return (
     <PreviewCard location="teams">
       {teamsExist && (
-        <TableContainer component={Paper}>
-          <Table sx={{ minWidth: 650 }} aria-label="simple table">
-            <TableHead>
-              <TableRow>
-                <TableCell sx={{ width: 150 }}>Device Number</TableCell>
-                <TableCell>Members</TableCell>
-                <TableCell>Recall Sent</TableCell>
-              </TableRow>
-            </TableHead>
-            <TableBody>
+        <Table.ScrollContainer minWidth={650}>
+          <Table aria-label="simple table">
+            <Table.Thead>
+              <Table.Tr>
+                <Table.Th style={{ width: 150 }}>Device Number</Table.Th>
+                <Table.Th>Members</Table.Th>
+                <Table.Th>Recall Sent</Table.Th>
+              </Table.Tr>
+            </Table.Thead>
+            <Table.Tbody>
               {data.hunt.teams.slice(0, 6).map((team) => (
-                <TableRow
-                  key={team?._id}
-                  sx={{ "&:last-child td, &:last-child th": { border: 0 } }}
-                >
-                  <TableCell align="right">{team?.device_number}</TableCell>
-                  <TableCell component="th" scope="row">
-                    {team?.members?.join(", ")}
-                  </TableCell>
-                  <TableCell component="th" scope="row">
-                    {team?.recall_sent}
-                  </TableCell>
-                </TableRow>
+                <Table.Tr key={team?._id}>
+                  <Table.Td style={{ textAlign: "right" }}>
+                    {team?.device_number}
+                  </Table.Td>
+                  <Table.Th scope="row">{team?.members?.join(", ")}</Table.Th>
+                  <Table.Th scope="row">{team?.recall_sent}</Table.Th>
+                </Table.Tr>
               ))}
-            </TableBody>
+            </Table.Tbody>
           </Table>
-        </TableContainer>
+        </Table.ScrollContainer>
       )}
       {!teamsExist && (
-        <Box sx={{ minWidth: 650 }}>
-          <i>No teams to show.</i>
+        <Box style={{ minWidth: 650 }}>
+          <Text fs="italic">No teams to show.</Text>
         </Box>
       )}
     </PreviewCard>

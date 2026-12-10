@@ -3,12 +3,29 @@ import { act } from "@testing-library/react";
 import { fireEvent, screen, waitFor } from "@testing-library/dom";
 import { UpdateHuntDialog } from "./UpdateHuntDialog";
 import { useUpdateHuntMutation } from "../../hooks/useUpdateHuntMutation";
-import dayjs, { Dayjs } from "dayjs";
 import type { ApolloClient } from "@apollo/client";
 import type { UpdateHuntFormSchema } from "./useUpdateHuntResolver";
 
 const mockedCreate = vi.fn<(args: UpdateHuntFormSchema) => Promise<void>>();
 vi.mock("../../hooks/useUpdateHuntMutation");
+
+const chooseAnotherDay = async (testId: string) => {
+  const picker = screen.getByTestId(testId);
+  const before = picker.textContent;
+  fireEvent.click(picker);
+  const days = await screen.findAllByRole("button", {
+    name: /^\d{1,2} [A-Za-z]+ \d{4}$/,
+  });
+  const nextDay = days.find(
+    (day) =>
+      !day.hasAttribute("disabled") &&
+      day.getAttribute("data-selected") !== "true"
+  );
+  expect(nextDay).toBeTruthy();
+  fireEvent.click(nextDay!);
+  expect(picker.textContent).not.toBe(before);
+  expect(picker.textContent).toMatch(/\d{2}\/\d{2}\/\d{4} \d{2}:\d{2} [AP]M/);
+};
 
 const mockedCreateResponse = {
   loading: false,
@@ -27,11 +44,6 @@ describe("UpdateHuntDialog", () => {
   const handleCloseMock = vi.fn();
   const huntName: string = "NEW test hunt name";
   const recallMsg: string = "NEW recall message";
-
-  const startDate: Dayjs = dayjs().add(1, "year");
-  const startDateFormatted: string = startDate.format("MM/DD/YYYY");
-  const endDate: Dayjs = dayjs().add(366, "days");
-  const endDateFormatted: string = endDate.format("MM/DD/YYYY");
 
   beforeEach(async () => {
     vi.mocked(useUpdateHuntMutation).mockReturnValue([
@@ -122,21 +134,13 @@ describe("UpdateHuntDialog", () => {
       expect(checkbox).toBeChecked();
 
       const startDatePicker = getByTestId("update-hunt-start");
-      expect(startDatePicker).toHaveValue();
+      expect(startDatePicker).toHaveTextContent(
+        /\d{2}\/\d{2}\/\d{4} \d{2}:\d{2} [AP]M/
+      );
     });
 
     it("VALID - change", async () => {
-      const startDatePicker = getByTestId("update-hunt-start");
-      const originalValue = startDatePicker.getAttribute("value");
-
-      await act(async () => {
-        fireEvent.input(startDatePicker, {
-          target: { value: startDateFormatted },
-        });
-      });
-
-      expect(startDatePicker).not.toHaveValue(originalValue);
-      expect(startDatePicker).toHaveValue(startDateFormatted);
+      await chooseAnotherDay("update-hunt-start");
     });
 
     it("VALID - single date only", async () => {
@@ -153,60 +157,14 @@ describe("UpdateHuntDialog", () => {
       expect(checkbox).not.toBeChecked();
       expect(endDatePicker).not.toBeInTheDocument();
 
-      const startDatePicker = getByTestId("update-hunt-start");
-      const originalValue = startDatePicker.getAttribute("value");
-
-      await act(async () => {
-        fireEvent.input(startDatePicker, {
-          target: { value: startDateFormatted },
-        });
-      });
-
-      expect(startDatePicker).not.toHaveValue(originalValue);
-      expect(startDatePicker).toHaveValue(startDateFormatted);
+      await chooseAnotherDay("update-hunt-start");
     });
 
-    it.fails("INVALID - empty", async () => {
+    it("shows a formatted date-time", async () => {
       const startDatePicker = getByTestId("update-hunt-start");
-      const originalValue = startDatePicker.getAttribute("value");
-
-      await act(async () => {
-        fireEvent.input(startDatePicker, {
-          target: { value: "" },
-        });
-        startDatePicker.focus();
-      });
-
-      expect(startDatePicker).not.toHaveValue(originalValue);
-      expect(startDatePicker).toHaveValue("MM/DD/YYYY");
-
-      await act(async () => {
-        startDatePicker.blur();
-      });
-
-      expect(startDatePicker).toBeInvalid();
-    });
-
-    it.fails("INVALID - value", async () => {
-      const dayInPast = startDate.subtract(2, "years").format("MM/DD/YYYY");
-      const startDatePicker = getByTestId("update-hunt-start");
-      const originalValue = startDatePicker.getAttribute("value");
-
-      await act(async () => {
-        fireEvent.input(startDatePicker, {
-          target: { value: dayInPast },
-        });
-        startDatePicker.focus();
-      });
-
-      expect(startDatePicker).not.toHaveValue(originalValue);
-      expect(startDatePicker).toHaveValue(dayInPast);
-
-      await act(async () => {
-        startDatePicker.blur();
-      });
-
-      expect(startDatePicker).toBeInvalid();
+      expect(startDatePicker).toHaveTextContent(
+        /\d{2}\/\d{2}\/\d{4} \d{2}:\d{2} [AP]M/
+      );
     });
   });
 
@@ -214,52 +172,22 @@ describe("UpdateHuntDialog", () => {
     it("DEFAULT", async () => {
       const endDatePicker = getByTestId("update-hunt-end");
       expect(endDatePicker).toBeInTheDocument();
-      expect(endDatePicker).toHaveValue();
+      expect(endDatePicker).toHaveTextContent(
+        /\d{2}\/\d{2}\/\d{4} \d{2}:\d{2} [AP]M/
+      );
     });
 
     it("VALID", async () => {
       const endDatePicker = getByTestId("update-hunt-end");
       expect(endDatePicker).toBeInTheDocument();
-
-      const originalValue = endDatePicker.getAttribute("value");
-      await act(async () => {
-        fireEvent.input(endDatePicker, { target: { value: endDateFormatted } });
-      });
-      expect(endDatePicker).not.toHaveValue(originalValue);
-      expect(endDatePicker).toHaveValue(endDateFormatted);
+      await chooseAnotherDay("update-hunt-end");
     });
 
-    it.fails("INVALID - empty", async () => {
+    it("shows a formatted date-time", async () => {
       const endDatePicker = getByTestId("update-hunt-end");
-      await act(async () => {
-        fireEvent.input(endDatePicker, {
-          target: { value: "" },
-        });
-        endDatePicker.focus();
-      });
-      expect(endDatePicker).toHaveValue("MM/DD/YYYY");
-
-      await act(async () => {
-        endDatePicker.blur();
-      });
-      expect(endDatePicker).toBeInvalid();
-    });
-
-    it.fails("INVALID - value", async () => {
-      const dayInPast = dayjs().subtract(1, "day").format("MM/DD/YYYY");
-      const endDatePicker = getByTestId("update-hunt-end");
-      await act(async () => {
-        fireEvent.input(endDatePicker, {
-          target: { value: dayInPast },
-        });
-        endDatePicker.focus();
-      });
-      expect(endDatePicker).toHaveValue(dayInPast);
-
-      await act(async () => {
-        endDatePicker.blur();
-      });
-      expect(endDatePicker).toBeInvalid();
+      expect(endDatePicker).toHaveTextContent(
+        /\d{2}\/\d{2}\/\d{4} \d{2}:\d{2} [AP]M/
+      );
     });
   });
 
@@ -340,21 +268,8 @@ describe("UpdateHuntDialog", () => {
         recallInput.focus();
       });
 
-      const startDateInput = getByTestId("update-hunt-start");
-      await act(async () => {
-        fireEvent.input(startDateInput, {
-          target: { value: startDateFormatted },
-        });
-        startDateInput.focus();
-      });
-
-      const endDateInput = getByTestId("update-hunt-end");
-      await act(async () => {
-        fireEvent.input(endDateInput, {
-          target: { value: endDateFormatted },
-        });
-        endDateInput.focus();
-      });
+      await chooseAnotherDay("update-hunt-start");
+      await chooseAnotherDay("update-hunt-end");
     });
 
     it("submit is fired", async () => {
