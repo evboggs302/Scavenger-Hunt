@@ -1,4 +1,4 @@
-import Box from "@mui/material/Box";
+import { Box } from "@mantine/core";
 import { TryAgainAlert } from "@lib/components/Alerts/TryAgainAlert";
 import { CircularLoading } from "@lib/components/Loading/CircularLoading";
 import { Table } from "@lib/components/Table/Table";
@@ -29,7 +29,7 @@ export const ResultsTable = () => {
   }
 
   return (
-    <Box sx={{ display: "flex", height: "100%", width: "100%" }}>
+    <Box style={{ display: "flex", height: "100%", width: "100%" }}>
       <Table
         key={filterKey}
         data={rows}

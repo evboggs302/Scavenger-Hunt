@@ -1,10 +1,5 @@
 import { useCallback } from "react";
-import Card from "@mui/material/Card";
-import CardActions from "@mui/material/CardActions";
-import CardContent from "@mui/material/CardContent";
-import Button from "@mui/material/Button";
-import Typography from "@mui/material/Typography";
-import CardMedia from "@mui/material/CardMedia";
+import { Button, Card, Group, Image, Text } from "@mantine/core";
 import type { ResponsePayload } from "@generated/graphql";
 import { useMarkResponseCorrectMutation } from "../hooks/useMarkResponseCorrectMutation";
 import { useClueContext } from "@lib/context/ClueContext";
@@ -32,47 +27,43 @@ export const ResponseCard = ({
   }, [_id, markResponseCorrect]);
 
   return (
-    <Card sx={{ maxWidth: "360px", margin: "10px 5px" }}>
+    <Card withBorder style={{ maxWidth: 360, margin: "10px 5px" }}>
       {image &&
         image.map((img) => (
-          <CardMedia key={img} component="img" height="140" image={img} />
+          <Card.Section key={img}>
+            <Image src={img} h={140} alt="" />
+          </Card.Section>
         ))}
-      <CardContent>
-        <Typography gutterBottom variant="subtitle2" component="div">
-          {clue?.description}
-        </Typography>
-        {content && (
-          <Typography
-            gutterBottom
-            variant="body1"
-            sx={{ color: "text.secondary" }}
-          >
-            Response: {content}
-          </Typography>
-        )}
-        <Typography gutterBottom variant="body2">
-          Time received:{" "}
-          <i>{dayjs(time_received).format("h:mm:ss A, MMM D, YYYY")}</i>
-        </Typography>
-        <Typography gutterBottom variant="body2">
-          Is correct: <i>{`${correct ? "TRUE" : "FALSE"}`}</i>
-        </Typography>
-        <Typography gutterBottom variant="body2">
-          Team: <i>{team?.members.join(", ")}</i>
-        </Typography>
-        <Typography gutterBottom variant="body2">
-          ID: <i>{_id}</i>
-        </Typography>
-      </CardContent>
+      <Text size="sm" fw={500} mb="xs">
+        {clue?.description}
+      </Text>
+      {content && (
+        <Text mb="xs" c="dimmed">
+          Response: {content}
+        </Text>
+      )}
+      <Text size="sm" mb="xs">
+        Time received:{" "}
+        <i>{dayjs(time_received).format("h:mm:ss A, MMM D, YYYY")}</i>
+      </Text>
+      <Text size="sm" mb="xs">
+        Is correct: <i>{`${correct ? "TRUE" : "FALSE"}`}</i>
+      </Text>
+      <Text size="sm" mb="xs">
+        Team: <i>{team?.members.join(", ")}</i>
+      </Text>
+      <Text size="sm">
+        ID: <i>{_id}</i>
+      </Text>
       {huntData?.hunt.is_active && !correct && (
-        <CardActions>
-          <Button size="small" onClick={handleMarkCorrect}>
+        <Group gap="xs" mt="sm">
+          <Button size="xs" onClick={handleMarkCorrect}>
             Mark correct
           </Button>
-          <Button size="small" disabled>
+          <Button size="xs" disabled>
             Send hint
           </Button>
-        </CardActions>
+        </Group>
       )}
     </Card>
   );

@@ -1,13 +1,11 @@
 import { VirtuosoGrid } from "react-virtuoso";
-import Box from "@mui/material/Box";
+import { Box } from "@mantine/core";
 import { useResponsesSubscription } from "../../hooks/useResponsesSubscription";
-// import CircularProgress from "@mui/material/CircularProgress";
-// import DoneIcon from "@mui/icons-material/Done";
 import { ResponseCard } from "../ResponseCard";
 import { CardList } from "@lib/components/Cards/CardList";
 
 export const ActiveHuntResponsesList = () => {
-  const { accumulatedData, error, loading } = useResponsesSubscription();
+  const { accumulatedData, error } = useResponsesSubscription();
 
   if (error) {
     /**
@@ -18,7 +16,8 @@ export const ActiveHuntResponsesList = () => {
 
   return (
     <Box
-      sx={{
+      data-testid="active-responses-list"
+      style={{
         display: "flex",
         height: "100%",
         width: "100%",

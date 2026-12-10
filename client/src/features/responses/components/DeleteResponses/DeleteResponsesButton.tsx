@@ -1,7 +1,7 @@
 import { useCallback, useState } from "react";
+import { Button } from "@mantine/core";
+import { IconPencil } from "@tabler/icons-react";
 import { DeleteResponsesDialog } from "./DeleteResponsesDialog";
-import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
-import Button from "@mui/material/Button";
 import { ManagementButtonsContainer } from "@lib/components/ManagementButtons/ManagementButtonsContainer";
 
 export const DeleteResponsesButton = () => {
@@ -19,9 +19,9 @@ export const DeleteResponsesButton = () => {
     <ManagementButtonsContainer>
       <Button
         onClick={handleClickOpen}
-        variant="outlined"
-        color="error"
-        startIcon={<EditOutlinedIcon />}
+        variant="outline"
+        color="red"
+        leftSection={<IconPencil size={18} />}
       >
         Delete Responses
       </Button>

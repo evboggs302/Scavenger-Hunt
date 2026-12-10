@@ -1,9 +1,8 @@
 import { Elements } from "@stripe/react-stripe-js";
 import { loadStripe } from "@stripe/stripe-js";
+import { Alert, Divider } from "@mantine/core";
 import { useFetchAccountTransactions } from "../hooks/useFetchAccountTransactions";
 import { CircularLoading } from "@lib/components/Loading/CircularLoading";
-import Alert from "@mui/material/Alert";
-import Divider from "@mui/material/Divider";
 import { ChargesTable } from "@features/account/components/ChargesTable/ChargesTable";
 import { SubscriptionInfo } from "@features/account/components/SubscriptionInfo";
 import { useFetchSubscriptionProduct } from "../hooks/useFetchSubscriptionProduct";
@@ -25,7 +24,7 @@ export const AccountsPageContent = () => {
   return (
     <>
       {subscriptStatus !== "active" && (
-        <Alert severity="info">
+        <Alert color="blue">
           Your account does not have an active subscription.
         </Alert>
       )}
@@ -41,7 +40,7 @@ export const AccountsPageContent = () => {
         }}
       >
         <SubscriptionInfo />
-        <Divider sx={{ margin: "18px auto" }} />
+        <Divider my={18} />
         <ChargesTable />
       </Elements>
     </>

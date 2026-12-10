@@ -1,4 +1,5 @@
-import TableCell from "@mui/material/TableCell";
+import type { CSSProperties } from "react";
+import { Table } from "@mantine/core";
 import { TextTableCell } from "@lib/components/Table/TextTableCell";
 import { formatResponseTime } from "../utils/formatResponseTime";
 import type { ResultsRow } from "../utils/toResultsRows";
@@ -9,23 +10,27 @@ type ResultsTableRowProps = {
 
 export const ResultsTableRow = ({ row }: ResultsTableRowProps) => {
   const emphasize = row.scope === "Hunt";
-  const cellSx = emphasize ? { fontWeight: 700 } : undefined;
+  const cellStyle: CSSProperties | undefined = emphasize
+    ? { fontWeight: 700 }
+    : undefined;
+  const numericStyle: CSSProperties = {
+    textAlign: "right",
+    fontWeight: emphasize ? 700 : undefined,
+  };
 
   return (
     <>
-      <TableCell sx={cellSx}>{row.scope}</TableCell>
+      <Table.Td style={cellStyle}>{row.scope}</Table.Td>
       <TextTableCell sx={{ maxWidth: 360, fontWeight: emphasize ? 700 : 400 }}>
         {row.name}
       </TextTableCell>
-      <TableCell align="right" sx={cellSx}>
-        {row.totalResponses}
-      </TableCell>
-      <TableCell align="right" sx={cellSx}>
+      <Table.Td style={numericStyle}>{row.totalResponses}</Table.Td>
+      <Table.Td style={numericStyle}>
         {row.totalResponses === 0 ? "—" : row.rejectionRatio}
-      </TableCell>
-      <TableCell align="right" sx={cellSx}>
+      </Table.Td>
+      <Table.Td style={numericStyle}>
         {formatResponseTime(row.avgResponseTime)}
-      </TableCell>
+      </Table.Td>
     </>
   );
 };
