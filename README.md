@@ -32,7 +32,7 @@ Feature and bug work follows a four-stage, human-gated SDLC defined in `AGENTS.m
    - Advance with `/sdlc-design <slug>`, `/sdlc-implement <slug>`, and `/sdlc-verify <slug>`.
    - If you omit `<slug>` on design, implement, or verify, the agent inspects the prior stage's `outputs/` — auto-selecting when only one workstream exists, or listing all available slugs and asking which one to advance when multiple exist.
 3. **Hard gates between stages:** Stages advance forward only (`01_define` → `02_design` → `03_implement` → `04_verify`). At the end of each stage, the agent presents its artifacts, walks the stage checklist, and stops. The next stage does not start until a human reviews the outputs and explicitly says **proceed**.
-4. **Shared rules:** Cross-cutting conventions (TypeScript, GraphQL/codegen, Twilio webhook security, testing, deploy, and code map) live once in `agents/_shared/` and are referenced by each stage rather than duplicated.
+4. **Shared rules:** Cross-cutting conventions (TypeScript, GraphQL/codegen, Twilio webhook security, testing, deploy, MCP servers, and code map) live once in `agents/_shared/` and are referenced by each stage rather than duplicated. Which MCP to use is `agents/_shared/mcp.md`; the server list is `.cursor/mcp.json`.
 
 ### Local Development - Getting Started
 

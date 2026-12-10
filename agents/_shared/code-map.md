@@ -18,6 +18,8 @@ Orientation only. **Product code stays in `client/` and `server/`.** This file c
 | Path                                           | Notes                                                    |
 | ---------------------------------------------- | -------------------------------------------------------- |
 | `AGENTS.md`                                    | Root agent router                                        |
+| `agents/_shared/mcp.md`                        | When to use each MCP server                              |
+| `.cursor/mcp.json`                             | Project MCP server list                                  |
 | `agents/**`                                    | ICM stages, shared rules, walk-test                      |
 | `.cursor/skills/sdlc-*`                        | Slash commands that activate `.cursor/agents/sdlc-*`     |
 | `.cursor/agents/sdlc-*`                        | One subagent per ICM stage; each stops at its human gate |
@@ -26,7 +28,7 @@ Orientation only. **Product code stays in `client/` and `server/`.** This file c
 | `server/controllers/rawTwilioResponses/`       | Sample Twilio SMS/MMS payloads                           |
 | `client/ui-test-results/TEST_RESULS_README.md` | Test result notes                                        |
 | `.github/pull_request_template.md`             | PR contract for humans                                   |
-| `.cursor/rules/`                               | Cursor PR hygiene rules                                  |
+| `.cursor/rules/`                               | PR hygiene and MCP usage rules                           |
 
 ## Contract
 

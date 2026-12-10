@@ -33,7 +33,15 @@ yarn tsc-check-client
 yarn tsc-check-server
 ```
 
-CircleCI `pr-checks`: client/server typecheck + UI unit tests. E2E is not required on every PR today.
+CircleCI `pr-checks`: client/server typecheck + UI unit tests. E2E is not required on every PR today. Read job status and logs with the CircleCI MCP (`agents/_shared/mcp.md`).
+
+## Connected tools
+
+When the servers in `agents/_shared/mcp.md` are available:
+
+- `playwright` clicks through a running UI. `yarn e2e-test` remains the committed suite.
+- `chrome-devtools` inspects console, network, and DOM on a live Chrome window.
+- `mongodb` reads the local `scavenger` database when a test or acceptance check depends on stored documents. It is read-only.
 
 ## Stage mapping
 

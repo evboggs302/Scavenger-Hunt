@@ -22,6 +22,8 @@ Capture:
 - Acceptance criteria as observable checks
 - Open questions that block design
 
+When the ask touches Stripe, Mantine, local data, or a CI failure, follow `agents/_shared/mcp.md` and use that server to name the real surface. The brief still has no API shapes or implementation plans.
+
 ## Outputs
 
 Write under `agents/01_define/outputs/<slug>/` (gitignored, local only — create the folder if needed, using a concise kebab-case `<slug>` per workstream so multiple defines can coexist):
@@ -42,6 +44,7 @@ Do **not** commit these files. Do **not** bury the brief inside `client/` or `se
 - [ ] Scope names concrete folders or GraphQL types when known
 - [ ] Open questions are listed (or explicitly “none”)
 - [ ] No implementation detail that belongs in `02_design` (no resolvers, components, codegen steps, or file-by-file plans)
+- [ ] Matching MCP consulted when the ask touches Stripe, Mantine, local data, or a CI failure (`agents/_shared/mcp.md`), or marked not applicable
 
 ### Gate (hard stop)
 
@@ -55,3 +58,4 @@ Pass → proceed to `agents/02_design/`. Fail → revise brief; do not design ye
 ## Shared refs
 
 - `agents/_shared/code-map.md`
+- `agents/_shared/mcp.md`

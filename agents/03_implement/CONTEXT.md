@@ -4,7 +4,7 @@
 
 - `agents/01_define/outputs/<slug>/brief.md` (approved)
 - `agents/02_design/outputs/<slug>/contract.md` and `test-plan.md` (approved; if `<slug>` is omitted and multiple designs exist, list them and ask which to advance)
-- Shared rules: `typescript.md`, `graphql.md`, `twilio.md`, `testing.md`
+- Shared rules: `typescript.md`, `graphql.md`, `twilio.md`, `testing.md`, `mcp.md`
 - Product trees: `client/`, `server/` (see `code-map.md`)
 
 ## What it does
@@ -19,6 +19,8 @@ Typical order:
 4. Feature UI under `client/src/features/<domain>/` or pages under `client/src/pages/`
 5. Unit tests (Vitest), Storybook stories when UI is user-facing
 6. MSW handlers if client tests need GraphQL fixtures
+
+Use the matching server in `agents/_shared/mcp.md` while writing Stripe or Mantine code, when comparing local documents to a Mongoose model, and when the running UI is part of finishing the change (`playwright`, `chrome-devtools`).
 
 ### Codegen discipline (required)
 
@@ -64,6 +66,7 @@ cd ../server && yarn test
 - [ ] New behavior covered per `test-plan.md` (at least unit level here)
 - [ ] No secrets committed; `.env` patterns respected
 - [ ] Twilio changes respect signature verification and token logging rules
+- [ ] Matching MCP used for Stripe, Mantine, local documents, or the running UI when the change touches them (`agents/_shared/mcp.md`)
 
 ### Gate (hard stop)
 
@@ -81,3 +84,4 @@ Pass → `agents/04_verify/`. Fail → fix in this stage.
 - `agents/_shared/twilio.md`
 - `agents/_shared/testing.md`
 - `agents/_shared/code-map.md`
+- `agents/_shared/mcp.md`

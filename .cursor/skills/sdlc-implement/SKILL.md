@@ -15,7 +15,7 @@ This skill activates the `sdlc-implement` subagent (`.cursor/agents/sdlc-impleme
 
 ## If you are already the sdlc-implement subagent
 
-Follow `.cursor/agents/sdlc-implement.md`. Do not launch another subagent.
+Follow `.cursor/agents/sdlc-implement.md` and `agents/_shared/mcp.md`. Do not launch another subagent.
 
 ## Otherwise
 
@@ -24,7 +24,7 @@ Launch exactly one `sdlc-implement` subagent with the Task tool:
 - `subagent_type`: `sdlc-implement`
 - `run_in_background`: false
 - `description`: `SDLC implement`
-- `prompt`: the user's full message, the workspace root absolute path, and this line: "You are already the sdlc-implement agent. Do this stage yourself. Do not launch another subagent."
+- `prompt`: the user's full message, the workspace root absolute path, and this line: "You are already the sdlc-implement agent. Do this stage yourself. Do not launch another subagent. Follow agents/\_shared/mcp.md and use the matching MCP when the work touches that system."
 
 Do not edit product code yourself before the subagent returns.
 

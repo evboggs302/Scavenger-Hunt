@@ -1,0 +1,17 @@
+---
+description: Use the matching project MCP server when the task touches that system
+alwaysApply: true
+---
+
+# Use the matching MCP server
+
+When a task touches Stripe, Mantine, a live browser, CircleCI, or the local MongoDB database, use the matching server in `.cursor/mcp.json`. Follow `agents/_shared/mcp.md`.
+
+- Stripe billing or `server/utils/stripeActions` → `stripe`
+- Mantine components → `mantine` (existing client UI stays MUI; see `agents/_shared/typescript.md`)
+- Clicking through a running UI → `playwright`
+- Console, network, or DOM on a live Chrome window → `chrome-devtools`
+- CircleCI job status or logs → `circleci`
+- Reading local `scavenger` documents → `mongodb` (read-only, `127.0.0.1:27017` only)
+
+If that server is not signed in or not running, say so and continue from the repo. Do not put tokens or connection strings in the repo.
