@@ -5,17 +5,17 @@ alwaysApply: true
 
 # Pull master before a new branch
 
-Before creating a branch, update local `master` from the remote. Do not branch from a stale local `master`, and do not treat `git fetch` plus `origin/master` as a substitute.
+Before creating a branch, update local `master` from the remote. Do not branch from a stale local `master`, and do not treat `git fetch` plus `origin/master` as a substitute. Name the branch `grok/<name>`.
 
 ## One checkout
 
 ```bash
 git checkout master
 git pull
-git checkout -b <branch-name>
+git checkout -b grok/<branch-name>
 ```
 
-- `git checkout -b <branch-name> origin/master` is not enough.
+- `git checkout -b grok/<branch-name> origin/master` is not enough.
 
 ## Several workstreams or agents
 
@@ -28,7 +28,7 @@ From the primary checkout (the one on `master`):
 ```bash
 git checkout master
 git pull
-git worktree add -b <branch-name> ../_worktrees/scavenger-hunt-<slug> master
+git worktree add -b grok/<branch-name> ../_worktrees/scavenger-hunt-<slug> master
 ```
 
 Do that workstream’s edits only inside the new directory. If the current directory is already a feature worktree, update `master` in the primary checkout, then add the new worktree from there.
