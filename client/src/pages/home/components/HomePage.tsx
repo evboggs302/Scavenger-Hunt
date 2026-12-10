@@ -1,4 +1,4 @@
-import Box from "@mui/material/Box";
+import { Box } from "@mantine/core";
 import { HomeInfoCard, type HomeInfoCardProps } from "./HomeInfoCard";
 
 const cardContents: HomeInfoCardProps[] = [
@@ -39,16 +39,14 @@ export const HomePage = () => {
   return (
     <Box
       data-testid="home-page-container"
-      sx={{
-        borderBottom: 1,
-        borderColor: "divider",
-        display: "flex",
+      w="100%"
+      display="flex"
+      style={{
         flexDirection: "column",
         justifyContent: "space-between",
-        width: "100%",
+        borderBottom: "1px solid var(--mantine-color-default-border)",
       }}
     >
-      {/* PUT SOME KIND OF IMAGE */}
       {cardContents.map((values, index) => (
         <HomeInfoCard key={index} {...values} />
       ))}

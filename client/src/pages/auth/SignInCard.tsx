@@ -1,4 +1,5 @@
 import { FormProvider, type SubmitHandler, useForm } from "react-hook-form";
+import { Button, Divider, Loader, Stack, Title } from "@mantine/core";
 import { GoogleIcon, FacebookIcon } from "@lib/components/Icons/CustomIcons";
 import { useLoginMutation } from "@features/auth/hooks/useLoginMutation";
 import {
@@ -9,13 +10,6 @@ import { AuthCardContainer, AuthCard } from "./authLayout";
 import { TryAgainAlert } from "@lib/components/Alerts/TryAgainAlert";
 import { UsernameField } from "@features/auth/components/login/UsernameField";
 import { PasswordField } from "@features/auth/components/login/PaswordField";
-
-// import { Link } from "react-router";
-import Box from "@mui/material/Box";
-import Button from "@mui/material/Button";
-import Divider from "@mui/material/Divider";
-import Typography from "@mui/material/Typography";
-import CircularProgress from "@mui/material/CircularProgress";
 
 type Inputs = LoginSchema & {
   onSubmitError?: string;
@@ -63,18 +57,18 @@ export const SignInCard = () => {
 
   return (
     <FormProvider {...methods}>
-      <AuthCardContainer direction="column" justifyContent="space-between">
-        <AuthCard variant="outlined">
-          <Typography
+      <AuthCardContainer>
+        <AuthCard>
+          <Title
             data-testid="login-title"
-            component="h1"
-            variant="h4"
-            sx={{ width: "100%", fontSize: "clamp(2rem, 10vw, 2.15rem)" }}
+            order={1}
+            size="h2"
+            style={{ fontSize: "clamp(2rem, 10vw, 2.15rem)" }}
           >
             Sign in
-          </Typography>
+          </Title>
           {onSubmitError && <TryAgainAlert message={onSubmitError.message} />}
-          <form onSubmit={handleSubmit(onSubmit)}>
+          <Stack component="form" gap="sm" onSubmit={handleSubmit(onSubmit)}>
             <UsernameField />
             <PasswordField />
             <Button
@@ -82,39 +76,30 @@ export const SignInCard = () => {
               type="submit"
               disabled={!isValid || loading}
               fullWidth
-              variant="contained"
-              endIcon={loading && <CircularProgress size={20} />}
+              rightSection={loading ? <Loader size={20} /> : undefined}
             >
               Sign in
             </Button>
-            {/* <Typography sx={{ textAlign: "center" }}>
-              Don&apos;t have an account?{" "}
-              <span>
-                <Link to="/register" style={{ alignSelf: "center" }}>
-                  Sign up
-                </Link>
-              </span>
-            </Typography> */}
-          </form>
-          <Divider>or</Divider>
-          <Box sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
+          </Stack>
+          <Divider label="or" />
+          <Stack gap="sm">
             <Button
               fullWidth
-              variant="outlined"
+              variant="outline"
               onClick={() => alert("Sign in with Google")}
-              startIcon={<GoogleIcon />}
+              leftSection={<GoogleIcon />}
             >
               Sign in with Google
             </Button>
             <Button
               fullWidth
-              variant="outlined"
+              variant="outline"
               onClick={() => alert("Sign in with Facebook")}
-              startIcon={<FacebookIcon />}
+              leftSection={<FacebookIcon />}
             >
               Sign in with Facebook
             </Button>
-          </Box>
+          </Stack>
         </AuthCard>
       </AuthCardContainer>
     </FormProvider>

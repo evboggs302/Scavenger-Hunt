@@ -1,18 +1,14 @@
-import { useCallback, useEffect, useState } from "react";
-import List from "@mui/material/List";
-import ListItem from "@mui/material/ListItem";
-import ListItemButton from "@mui/material/ListItemButton";
-import ListItemIcon from "@mui/material/ListItemIcon";
-import ListItemText from "@mui/material/ListItemText";
-import Stack from "@mui/material/Stack";
-import HomeRoundedIcon from "@mui/icons-material/HomeRounded";
-import ExtensionRoundedIcon from "@mui/icons-material/ExtensionRounded";
-import { useLocation, useNavigate, useParams } from "react-router";
-import { GetHuntsByUserIdDocument } from "@generated/graphql";
+import { useEffect, useState } from "react";
+import { NavLink, Stack } from "@mantine/core";
 import { useQuery } from "@apollo/client/react";
-import { ExpandLess, ExpandMore } from "@mui/icons-material";
-import Collapse from "@mui/material/Collapse";
-import Box from "@mui/material/Box";
+import { useLocation, useNavigate, useParams } from "react-router";
+import {
+  IconChevronDown,
+  IconChevronUp,
+  IconHome,
+  IconPuzzle,
+} from "@tabler/icons-react";
+import { GetHuntsByUserIdDocument } from "@generated/graphql";
 import { useToast } from "@lib/hooks/useToast";
 
 export const MenuContent = () => {
@@ -23,11 +19,6 @@ export const MenuContent = () => {
   const [isHuntsOpen, setHuntsOpen] = useState(true);
 
   const navigateHome = () => navigate("/app");
-
-  const handleHuntsClick = useCallback(
-    () => setHuntsOpen(!isHuntsOpen),
-    [isHuntsOpen, setHuntsOpen]
-  );
 
   const { data, error } = useQuery(GetHuntsByUserIdDocument, {
     fetchPolicy: "cache-and-network",
@@ -47,44 +38,43 @@ export const MenuContent = () => {
     if (!hunt) return null;
 
     return (
-      <Box key={hunt._id} sx={{ pl: 3 }}>
-        <ListItemButton
-          selected={huntId === hunt._id}
-          onClick={() => {
-            navigate(`hunt/${hunt._id}`, { relative: "path" });
-          }}
-        >
-          <ListItemText primary={hunt.name} />
-        </ListItemButton>
-      </Box>
+      <NavLink
+        key={hunt._id}
+        label={hunt.name}
+        active={huntId === hunt._id}
+        onClick={() => {
+          navigate(`hunt/${hunt._id}`, { relative: "path" });
+        }}
+      />
     );
   });
 
   return (
-    <Stack sx={{ flexGrow: 1, p: 1, justifyContent: "space-between" }}>
-      <List dense>
-        <ListItem disablePadding sx={{ display: "block" }}>
-          <ListItemButton
-            data-testid="home-menu-button"
-            selected={location.pathname === "default"}
-            onClick={navigateHome}
-          >
-            <ListItemIcon>{<HomeRoundedIcon />}</ListItemIcon>
-            <ListItemText primary="Home" />
-          </ListItemButton>
-        </ListItem>
-
-        <ListItem disablePadding sx={{ display: "block" }}>
-          <ListItemButton onClick={handleHuntsClick}>
-            <ListItemIcon>{<ExtensionRoundedIcon />}</ListItemIcon>
-            <ListItemText primary="Your hunts" />
-            {isHuntsOpen ? <ExpandLess /> : <ExpandMore />}
-          </ListItemButton>
-          <Collapse in={isHuntsOpen} timeout="auto" unmountOnExit>
-            {mappedHunts}
-          </Collapse>
-        </ListItem>
-      </List>
+    <Stack gap={0} p="xs" style={{ flexGrow: 1 }}>
+      <NavLink
+        data-testid="home-menu-button"
+        label="Home"
+        leftSection={<IconHome size={18} />}
+        active={location.pathname === "default"}
+        onClick={navigateHome}
+      />
+      <NavLink
+        label="Your hunts"
+        leftSection={<IconPuzzle size={18} />}
+        opened={isHuntsOpen}
+        onChange={setHuntsOpen}
+        childrenOffset={28}
+        disableRightSectionRotation
+        rightSection={
+          isHuntsOpen ? (
+            <IconChevronUp size={16} />
+          ) : (
+            <IconChevronDown size={16} />
+          )
+        }
+      >
+        {mappedHunts}
+      </NavLink>
     </Stack>
   );
 };

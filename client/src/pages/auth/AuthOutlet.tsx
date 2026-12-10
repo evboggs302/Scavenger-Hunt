@@ -1,6 +1,6 @@
 import { Outlet } from "react-router";
+import styled from "@emotion/styled";
 import { AuthSidePanel } from "./AuthSidePanel";
-import styled from "styled-components";
 
 const StyledContainer = styled.div`
   margin: 0;

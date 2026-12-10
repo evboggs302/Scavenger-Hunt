@@ -1,6 +1,6 @@
+import { TextInput } from "@mantine/core";
 import { useController } from "react-hook-form";
 import { FieldWrapper } from "@lib/components/Form/FieldWrapper";
-import TextField from "@mui/material/TextField";
 import type { RegisterSchema } from "../../hooks/useRegisterResolver";
 
 export const EmailField = () => {
@@ -11,21 +11,13 @@ export const EmailField = () => {
 
   return (
     <FieldWrapper>
-      <TextField
+      <TextInput
         required
         {...field}
-        slotProps={{
-          htmlInput: {
-            "data-testid": "register-email",
-          },
-        }}
+        data-testid="register-email"
         label="Email"
         placeholder="your@email.com"
-        error={!!fieldState.error}
-        helperText={fieldState.error ? fieldState.error.message : null}
-        color={fieldState.error ? "error" : "primary"}
-        fullWidth
-        variant="outlined"
+        error={fieldState.error?.message}
       />
     </FieldWrapper>
   );

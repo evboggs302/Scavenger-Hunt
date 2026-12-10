@@ -1,34 +1,32 @@
-import { FacebookIcon, GoogleIcon } from "@lib/components/Icons/CustomIcons";
-import Box from "@mui/material/Box";
-import Button from "@mui/material/Button";
-import Typography from "@mui/material/Typography";
 import { Link } from "react-router";
+import { Anchor, Button, Stack, Text } from "@mantine/core";
+import { FacebookIcon, GoogleIcon } from "@lib/components/Icons/CustomIcons";
 
 export const SignUpAlternates = () => {
   return (
-    <Box sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
+    <Stack gap="sm">
       <Button
         fullWidth
-        variant="outlined"
+        variant="outline"
         onClick={() => alert("Sign up with Google")}
-        startIcon={<GoogleIcon />}
+        leftSection={<GoogleIcon />}
       >
         Sign up with Google
       </Button>
       <Button
         fullWidth
-        variant="outlined"
+        variant="outline"
         onClick={() => alert("Sign up with Facebook")}
-        startIcon={<FacebookIcon />}
+        leftSection={<FacebookIcon />}
       >
         Sign up with Facebook
       </Button>
-      <Typography sx={{ textAlign: "center" }}>
+      <Text ta="center">
         Already have an account?{" "}
-        <Link to="/login" style={{ alignSelf: "center" }}>
+        <Anchor component={Link} to="/login">
           Sign in
-        </Link>
-      </Typography>
-    </Box>
+        </Anchor>
+      </Text>
+    </Stack>
   );
 };

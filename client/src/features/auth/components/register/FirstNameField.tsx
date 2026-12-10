@@ -1,6 +1,6 @@
+import { TextInput } from "@mantine/core";
 import { useController } from "react-hook-form";
 import { FieldWrapper } from "@lib/components/Form/FieldWrapper";
-import TextField from "@mui/material/TextField";
 import type { RegisterSchema } from "../../hooks/useRegisterResolver";
 
 export const FirstNameField = () => {
@@ -11,21 +11,13 @@ export const FirstNameField = () => {
 
   return (
     <FieldWrapper>
-      <TextField
+      <TextInput
         required
         {...field}
-        slotProps={{
-          htmlInput: {
-            "data-testid": "register-firstname",
-          },
-        }}
+        data-testid="register-firstname"
         label="First name"
         placeholder="Enter your first name"
-        error={!!fieldState.error}
-        helperText={fieldState.error ? fieldState.error.message : null}
-        color={fieldState.error ? "error" : "primary"}
-        fullWidth
-        variant="outlined"
+        error={fieldState.error?.message}
       />
     </FieldWrapper>
   );

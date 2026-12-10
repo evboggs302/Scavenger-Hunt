@@ -1,37 +1,22 @@
 import { Outlet } from "react-router";
+import { Box, Stack } from "@mantine/core";
 import { AppNavbar } from "@pages/baseApp/components/AppNavbar";
-import Box from "@mui/material/Box";
 import { SideMenu } from "./SideMenu/SideMenu";
-import Stack from "@mui/material/Stack";
 import { Header } from "./Header";
 
 export const BaseApp = () => {
   return (
-    <Box
-      sx={{
-        display: "flex",
-        width: "100%",
-      }}
-    >
+    <Box w="100%" display="flex">
       <SideMenu />
       <AppNavbar />
-      <Box
-        component="main"
-        sx={{
-          display: "flex",
-          flexGrow: 1,
-          height: "97vh",
-        }}
-      >
+      <Box component="main" display="flex" flex="1" h="97vh">
         <Stack
-          spacing={2}
-          sx={{
-            alignItems: "center",
-            mx: 3,
-            pb: 5,
-            mt: { xs: 8, md: 0 },
-            flexGrow: 1,
-          }}
+          gap="md"
+          align="center"
+          mx="1.5rem"
+          pb="2.5rem"
+          mt={{ base: "4rem", md: 0 }}
+          flex="1"
         >
           <Header />
           <Outlet />
