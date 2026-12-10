@@ -23,7 +23,7 @@ Prod: UI + Storybook on Render. Local setup: root `README.md`.
 - **Twilio ingress:** `server/server_gql.ts` (`/twilio/sms`), `server/controllers/responseController.ts`, `server/utils/twilioActions/`
 - **Stable agent rules:** `agents/_shared/`
 - **Code orientation map:** `agents/_shared/code-map.md` (catalog / contract / factory / product)
-- **Slash entry points:** `.cursor/skills/sdlc-{define,design,implement,verify}/` → same stage `CONTEXT.md` files
+- **Slash entry points:** `.cursor/skills/sdlc-{define,design,implement,verify}/` activate `.cursor/agents/sdlc-{define,design,implement,verify}.md`, which follow the matching stage `CONTEXT.md`
 
 ## Where to go for a given task
 

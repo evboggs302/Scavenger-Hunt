@@ -15,17 +15,18 @@ Orientation only. **Product code stays in `client/` and `server/`.** This file c
 
 ## Catalog
 
-| Path                                           | Notes                                                     |
-| ---------------------------------------------- | --------------------------------------------------------- |
-| `AGENTS.md`                                    | Root agent router                                         |
-| `agents/**`                                    | ICM stages, shared rules, walk-test                       |
-| `.cursor/skills/sdlc-*`                        | Slash entry points into the same stage `CONTEXT.md` files |
-| `README.md`                                    | Human local-dev guide                                     |
-| `system-diagram.png`                           | Architecture overview                                     |
-| `server/controllers/rawTwilioResponses/`       | Sample Twilio SMS/MMS payloads                            |
-| `client/ui-test-results/TEST_RESULS_README.md` | Test result notes                                         |
-| `.github/pull_request_template.md`             | PR contract for humans                                    |
-| `.cursor/rules/`                               | Cursor PR hygiene rules                                   |
+| Path                                           | Notes                                                    |
+| ---------------------------------------------- | -------------------------------------------------------- |
+| `AGENTS.md`                                    | Root agent router                                        |
+| `agents/**`                                    | ICM stages, shared rules, walk-test                      |
+| `.cursor/skills/sdlc-*`                        | Slash commands that activate `.cursor/agents/sdlc-*`     |
+| `.cursor/agents/sdlc-*`                        | One subagent per ICM stage; each stops at its human gate |
+| `README.md`                                    | Human local-dev guide                                    |
+| `system-diagram.png`                           | Architecture overview                                    |
+| `server/controllers/rawTwilioResponses/`       | Sample Twilio SMS/MMS payloads                           |
+| `client/ui-test-results/TEST_RESULS_README.md` | Test result notes                                        |
+| `.github/pull_request_template.md`             | PR contract for humans                                   |
+| `.cursor/rules/`                               | Cursor PR hygiene rules                                  |
 
 ## Contract
 
