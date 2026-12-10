@@ -1,11 +1,5 @@
 import { useCallback } from "react";
-import Dialog from "@mui/material/Dialog";
-import DialogTitle from "@mui/material/DialogTitle";
-import DialogContent from "@mui/material/DialogContent";
-import DialogContentText from "@mui/material/DialogContentText";
-import DialogActions from "@mui/material/DialogActions";
-import Button from "@mui/material/Button";
-import CircularProgress from "@mui/material/CircularProgress";
+import { Button, Group, Modal, Text } from "@mantine/core";
 import { TryAgainAlert } from "@lib/components/Alerts/TryAgainAlert";
 import { useDeleteResponsesByHuntMutation } from "@features/responses/hooks/useDeleteResponsesByHuntMutation";
 
@@ -26,37 +20,35 @@ export const DeleteResponsesDialog = ({ handleClose }: DeleteDialogProps) => {
   }, [deleteResponses, handleClose]);
 
   return (
-    <Dialog
-      open
-      slotProps={{
-        paper: {
-          component: "form",
-          onSubmit: handleDeleteAll,
-        },
-      }}
+    <Modal
+      opened
+      onClose={handleClose}
+      closeOnClickOutside={false}
+      closeOnEscape={false}
+      withCloseButton={false}
+      title={<span data-testid="delete-responses-title">Delete hunt</span>}
     >
-      <DialogTitle data-testid="delete-responses-title">
-        Delete hunt
-      </DialogTitle>
-      <DialogContent>
+      <form
+        onSubmit={(event) => {
+          event.preventDefault();
+          void handleDeleteAll();
+        }}
+      >
         {deleteError && <TryAgainAlert message={deleteError.message} />}
-        <DialogContentText>
+        <Text>
           Are you sure you want to delete ALL responses?
           <br />
           <i>This cannot be undone.</i>
-        </DialogContentText>
-      </DialogContent>
-      <DialogActions>
-        <Button onClick={handleClose}>Cancel</Button>
-        <Button
-          type="submit"
-          color="error"
-          disabled={deleteLoading}
-          endIcon={deleteLoading && <CircularProgress size={20} />}
-        >
-          Delete
-        </Button>
-      </DialogActions>
-    </Dialog>
+        </Text>
+        <Group justify="flex-end" mt="md">
+          <Button type="button" variant="subtle" onClick={handleClose}>
+            Cancel
+          </Button>
+          <Button type="submit" color="red" loading={deleteLoading}>
+            Delete
+          </Button>
+        </Group>
+      </form>
+    </Modal>
   );
 };

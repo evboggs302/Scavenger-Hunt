@@ -1,11 +1,10 @@
-import Box from "@mui/material/Box";
-import Typography from "@mui/material/Typography";
+import { Box, Title } from "@mantine/core";
 import { AccountsPageContent } from "./AccountsPageContent";
 
 export const AccountsPage = () => {
   return (
-    <Box sx={{ flexGrow: 1, width: "100%", height: "100%" }}>
-      <Typography variant="h3">Accounts Page</Typography>
+    <Box style={{ flexGrow: 1, width: "100%", height: "100%" }}>
+      <Title order={3}>Accounts Page</Title>
       <AccountsPageContent />
     </Box>
   );

@@ -1,7 +1,5 @@
 import { useCallback, useState } from "react";
-import Button from "@mui/material/Button";
-import Dialog from "@mui/material/Dialog";
-import DialogTitle from "@mui/material/DialogTitle";
+import { Button, Modal } from "@mantine/core";
 import { useFetchPaymentMethod } from "../hooks/useFetchPaymentMethod";
 import { NewPaymentInfoContent } from "./DialogContent/NewPaymentInfoContent";
 import { DefaultPaymentContent } from "./DialogContent/DefaultPaymentContent";
@@ -18,21 +16,26 @@ export const SubscribeForm: React.FC = () => {
 
   return (
     <>
-      <Button variant="contained" color="success" onClick={toggleDialogOpen}>
+      <Button color="green" onClick={toggleDialogOpen}>
         Create NEW subscription
       </Button>
       {isDialogOpen && (
-        <Dialog open onClose={toggleDialogOpen}>
-          <DialogTitle data-testid="create-subscription">
-            Create New Subscription
-          </DialogTitle>
+        <Modal
+          opened
+          onClose={toggleDialogOpen}
+          title={
+            <span data-testid="create-subscription">
+              Create New Subscription
+            </span>
+          }
+        >
           {hasDefaultPaymentMethod && (
             <DefaultPaymentContent onClose={toggleDialogOpen} />
           )}
           {!hasDefaultPaymentMethod && (
             <NewPaymentInfoContent onClose={toggleDialogOpen} />
           )}
-        </Dialog>
+        </Modal>
       )}
     </>
   );

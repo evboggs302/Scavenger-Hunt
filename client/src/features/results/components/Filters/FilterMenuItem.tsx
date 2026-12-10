@@ -1,19 +1,18 @@
-import Checkbox from "@mui/material/Checkbox";
-import ListItemText from "@mui/material/ListItemText";
-import type { PropsWithChildren } from "react";
+import { Checkbox, Group, Text } from "@mantine/core";
 
 type FilterMenuItemProps = {
   isChecked: boolean;
   itemText: string;
 };
 
-export const FilterMeuItem: React.FC<
-  PropsWithChildren<FilterMenuItemProps>
-> = ({ isChecked, itemText }) => {
+export const FilterMeuItem: React.FC<FilterMenuItemProps> = ({
+  isChecked,
+  itemText,
+}) => {
   return (
-    <>
-      <Checkbox checked={isChecked} />
-      <ListItemText primary={itemText} />
-    </>
+    <Group gap="sm" wrap="nowrap">
+      <Checkbox.Indicator checked={isChecked} />
+      <Text size="sm">{itemText}</Text>
+    </Group>
   );
 };

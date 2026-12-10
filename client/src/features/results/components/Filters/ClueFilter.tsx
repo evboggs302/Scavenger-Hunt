@@ -1,24 +1,10 @@
-import Select from "@mui/material/Select";
-import OutlinedInput from "@mui/material/OutlinedInput";
 import { Controller } from "react-hook-form";
 import { useClueContext } from "@lib/context/ClueContext";
-import Box from "@mui/material/Box";
-import Chip from "@mui/material/Chip";
+import { Box, MultiSelect } from "@mantine/core";
 import { useFiltersFormContext } from "@features/results/hooks/useFiltersFormContext";
-import InputLabel from "@mui/material/InputLabel";
 import { FilterMeuItem } from "./FilterMenuItem";
-import MenuItem from "@mui/material/MenuItem";
 
-const ITEM_HEIGHT = 48;
-const ITEM_PADDING_TOP = 8;
-const MenuProps = {
-  PaperProps: {
-    style: {
-      maxHeight: ITEM_HEIGHT * 8 + ITEM_PADDING_TOP,
-      width: 250,
-    },
-  },
-};
+const MENU_MAX_HEIGHT = 48 * 8 + 8;
 
 export const ClueFilter: React.FC = () => {
   const { data } = useClueContext();
@@ -26,39 +12,28 @@ export const ClueFilter: React.FC = () => {
   const clues = data?.clues?.filter((clu) => !!clu) || [];
 
   return (
-    <Box sx={{ m: 1, width: 300 }}>
-      <InputLabel id="demo-multiple-chip-label">Clues</InputLabel>
+    <Box w={300} m={8}>
       <Controller
         control={control}
         name="clueFilter"
         render={({ field }) => (
-          <Select
-            multiple
-            value={field.value}
+          <MultiSelect
+            label="Clues"
+            aria-label="Filter by clue"
+            data={clues.map(({ _id, description }) => ({
+              value: _id,
+              label: description,
+            }))}
+            value={field.value ?? []}
             onChange={field.onChange}
-            MenuProps={MenuProps}
-            input={<OutlinedInput sx={{ width: 300 }} />}
-            inputProps={{ "aria-label": "Filter by clue" }}
-            renderValue={(selected: string[]) => (
-              <Box sx={{ display: "flex", flexWrap: "wrap", gap: 0.5 }}>
-                {selected.map((value) => (
-                  <Chip
-                    key={value}
-                    label={clues.find(({ _id }) => _id === value)?.description}
-                  />
-                ))}
-              </Box>
+            onBlur={field.onBlur}
+            maxDropdownHeight={MENU_MAX_HEIGHT}
+            comboboxProps={{ width: 250, position: "bottom-start" }}
+            withCheckIcon={false}
+            renderOption={({ option, checked }) => (
+              <FilterMeuItem itemText={option.label} isChecked={!!checked} />
             )}
-          >
-            {clues.map(({ _id, description }) => (
-              <MenuItem key={_id} value={_id}>
-                <FilterMeuItem
-                  itemText={description}
-                  isChecked={field.value?.some((val) => val === _id)}
-                />
-              </MenuItem>
-            ))}
-          </Select>
+          />
         )}
       />
     </Box>

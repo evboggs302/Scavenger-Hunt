@@ -1,18 +1,13 @@
 import { useCallback, useState } from "react";
-import { useCreateSubscription } from "@features/account/hooks/useCreateSubscription";
-import { useUserContext } from "@lib/context/UserContext";
-import { useToast } from "@lib/hooks/useToast";
-import Box from "@mui/material/Box";
-import Button from "@mui/material/Button";
-import CircularProgress from "@mui/material/CircularProgress";
-import DialogActions from "@mui/material/DialogActions";
-import DialogContent from "@mui/material/DialogContent";
-import DialogContentText from "@mui/material/DialogContentText";
+import { Box, Button, Group, Text } from "@mantine/core";
 import {
   PaymentElement,
   useElements,
   useStripe,
 } from "@stripe/react-stripe-js";
+import { useCreateSubscription } from "@features/account/hooks/useCreateSubscription";
+import { useUserContext } from "@lib/context/UserContext";
+import { useToast } from "@lib/hooks/useToast";
 
 interface NewPaymentInfoContentProps {
   onClose: () => void;
@@ -117,27 +112,32 @@ export const NewPaymentInfoContent = ({
 
   return (
     <>
-      <DialogContent style={{ backgroundColor: "white" }}>
-        <DialogContentText>
-          Please provide the below payment information.
-        </DialogContentText>
-        <Box sx={{ margin: "10px auto 50px" }}>
-          <PaymentElement />
-        </Box>
-      </DialogContent>
-      <DialogActions>
-        <Button color="error" onClick={onClose}>
+      <Text>Please provide the below payment information.</Text>
+      {/* Stripe's card element uses a light appearance. */}
+      <Box
+        style={{
+          backgroundColor: "white",
+          color: "#111",
+          borderRadius: 8,
+          padding: 12,
+          margin: "10px auto 50px",
+        }}
+      >
+        <PaymentElement />
+      </Box>
+      <Group justify="flex-end">
+        <Button color="red" variant="subtle" onClick={onClose}>
           Cancel
         </Button>
         <Button
-          variant="outlined"
+          variant="outline"
           disabled={!stripe || somethingLoading}
+          loading={somethingLoading}
           onClick={createNewSubscription}
-          endIcon={somethingLoading && <CircularProgress size={20} />}
         >
           Subscribe
         </Button>
-      </DialogActions>
+      </Group>
     </>
   );
 };

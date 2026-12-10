@@ -1,9 +1,9 @@
-import TableRow from "@mui/material/TableRow";
+import { Table } from "@mantine/core";
 import { TextTableCell } from "@lib/components/Table/TextTableCell";
 
 export const ChargesTableHeader = () => {
   return (
-    <TableRow style={{ background: "black" }}>
+    <Table.Tr style={{ background: "black" }}>
       <TextTableCell>Status</TextTableCell>
       <TextTableCell>Date</TextTableCell>
       <TextTableCell sx={{ maxWidth: 220 }}>Description</TextTableCell>
@@ -11,6 +11,6 @@ export const ChargesTableHeader = () => {
       <TextTableCell>Payment Brand</TextTableCell>
       <TextTableCell>Payment Last4</TextTableCell>
       <TextTableCell>Buttons?</TextTableCell>
-    </TableRow>
+    </Table.Tr>
   );
 };

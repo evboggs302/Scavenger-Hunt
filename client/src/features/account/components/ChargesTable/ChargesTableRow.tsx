@@ -1,9 +1,8 @@
 import { unix } from "dayjs";
+import { Table, ThemeIcon } from "@mantine/core";
+import { IconAlertCircle, IconCircleCheck } from "@tabler/icons-react";
 import type { StripeCharge } from "@generated/graphql";
-import TableCell from "@mui/material/TableCell";
 import { formatCentsToDollars } from "@features/account/model/formatCentsToDollars";
-import CheckCircleOutlineIcon from "@mui/icons-material/CheckCircleOutline";
-import ReportIcon from "@mui/icons-material/Report";
 
 type ChargesTableRowProps = {
   charge: StripeCharge;
@@ -11,21 +10,29 @@ type ChargesTableRowProps = {
 
 export const ChargesTableRow = ({ charge }: ChargesTableRowProps) => {
   const { date, description, amount, paymentCard, status } = charge;
+  const succeeded = status === "succeeded";
+
   return (
     <>
-      <TableCell>
-        {status === "succeeded" ? (
-          <CheckCircleOutlineIcon color="success" />
-        ) : (
-          <ReportIcon color="error" />
-        )}
-      </TableCell>
-      <TableCell>{unix(date).format("LL")}</TableCell>
-      <TableCell>{description}</TableCell>
-      <TableCell>{formatCentsToDollars(amount)}</TableCell>
-      <TableCell>{paymentCard.brand?.toUpperCase()}</TableCell>
-      <TableCell>{paymentCard.last4}</TableCell>
-      <TableCell></TableCell>
+      <Table.Td>
+        <ThemeIcon
+          variant="light"
+          color={succeeded ? "green" : "red"}
+          size="md"
+        >
+          {succeeded ? (
+            <IconCircleCheck size={18} />
+          ) : (
+            <IconAlertCircle size={18} />
+          )}
+        </ThemeIcon>
+      </Table.Td>
+      <Table.Td>{unix(date).format("LL")}</Table.Td>
+      <Table.Td>{description}</Table.Td>
+      <Table.Td>{formatCentsToDollars(amount)}</Table.Td>
+      <Table.Td>{paymentCard.brand?.toUpperCase()}</Table.Td>
+      <Table.Td>{paymentCard.last4}</Table.Td>
+      <Table.Td></Table.Td>
     </>
   );
 };

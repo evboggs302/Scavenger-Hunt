@@ -2,12 +2,11 @@ import { useQuery } from "@apollo/client/react";
 import { Navigate } from "react-router";
 import { useHuntFragment } from "@lib/hooks/useHuntFragment";
 import { GetAllResponsesByHuntIdDocument } from "@generated/graphql";
-import Skeleton from "@mui/material/Skeleton";
+import { Box, Skeleton } from "@mantine/core";
 import { ResponseCard } from "../ResponseCard";
 import dayjs from "dayjs";
 import { NoCardsToShowText } from "@lib/components/Cards/NoCardsToShowText";
 import { VirtuosoGrid } from "react-virtuoso";
-import Box from "@mui/material/Box";
 import { CardList } from "@lib/components/Cards/CardList";
 
 export const InactiveHuntResponsesList = () => {
@@ -25,7 +24,7 @@ export const InactiveHuntResponsesList = () => {
   }
 
   if (loading) {
-    return <Skeleton variant="rectangular" width={210} height={60} />;
+    return <Skeleton width="210px" height="60px" />;
   }
 
   if (!data?.result.responses) {
@@ -40,7 +39,8 @@ export const InactiveHuntResponsesList = () => {
 
   return (
     <Box
-      sx={{
+      data-testid="inactive-responses-list"
+      style={{
         display: "flex",
         height: "100%",
         width: "100%",

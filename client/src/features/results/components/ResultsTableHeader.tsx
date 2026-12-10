@@ -1,9 +1,9 @@
-import TableRow from "@mui/material/TableRow";
+import { Table } from "@mantine/core";
 import { TextTableCell } from "@lib/components/Table/TextTableCell";
 
 export const ResultsTableHeader = () => {
   return (
-    <TableRow style={{ background: "black" }}>
+    <Table.Tr style={{ background: "black" }}>
       <TextTableCell>Scope</TextTableCell>
       <TextTableCell sx={{ maxWidth: 360 }}>Name</TextTableCell>
       <TextTableCell align="right">Responses</TextTableCell>
@@ -19,6 +19,6 @@ export const ResultsTableHeader = () => {
       >
         Avg response time
       </TextTableCell>
-    </TableRow>
+    </Table.Tr>
   );
 };

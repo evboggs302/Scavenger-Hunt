@@ -1,5 +1,4 @@
-import Box from "@mui/material/Box";
-import Button from "@mui/material/Button";
+import { Button, Group } from "@mantine/core";
 import { useFiltersFormContext } from "../hooks/useFiltersFormContext";
 import { useCallback } from "react";
 import { ClueFilter } from "./Filters/ClueFilter";
@@ -10,16 +9,12 @@ export const ResultsFilters: React.FC = () => {
   const resetFilters = useCallback(() => reset(), [reset]);
 
   return (
-    <Box
-      sx={{ display: "flex", justifyContent: "flex-end", alignItems: "center" }}
-    >
+    <Group justify="flex-end" align="flex-end" preventGrowOverflow={false}>
       <ClueFilter />
       <TeamFilter />
-      <Box sx={{ marginLeft: 2 }}>
-        <Button color="warning" onClick={resetFilters}>
-          Reset
-        </Button>
-      </Box>
-    </Box>
+      <Button color="yellow" onClick={resetFilters} mb={8}>
+        Reset
+      </Button>
+    </Group>
   );
 };

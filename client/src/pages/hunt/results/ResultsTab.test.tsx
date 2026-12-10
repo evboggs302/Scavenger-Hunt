@@ -1,5 +1,6 @@
-import { render, screen } from "@testing-library/react";
-import Tabs from "@mui/material/Tabs";
+import type { ComponentProps } from "react";
+import { fireEvent, render, screen } from "@testing-library/react";
+import { AppMantineProviders } from "@lib/context/AppMantineProviders";
 import { useHuntFragment } from "@lib/hooks/useHuntFragment";
 import { useResponseCount } from "@features/responses/hooks/useResponseCount";
 import { ResultsTab } from "./ResultsTab";
@@ -33,16 +34,19 @@ const mockCount = (count: number) => {
   });
 };
 
+const renderTab = (props: Partial<ComponentProps<typeof ResultsTab>> = {}) =>
+  render(
+    <AppMantineProviders>
+      <ResultsTab value="results" {...props} />
+    </AppMantineProviders>
+  );
+
 describe("ResultsTab", () => {
   it("disables the tab before the hunt starts when nothing has been submitted", () => {
     mockHunt();
     mockCount(0);
 
-    render(
-      <Tabs value="results">
-        <ResultsTab value="results" />
-      </Tabs>
-    );
+    renderTab();
 
     expect(screen.getByRole("tab", { name: "Results" })).toBeDisabled();
   });
@@ -51,12 +55,20 @@ describe("ResultsTab", () => {
     mockHunt();
     mockCount(4);
 
-    render(
-      <Tabs value="results">
-        <ResultsTab value="results" />
-      </Tabs>
-    );
+    renderTab();
 
     expect(screen.getByRole("tab", { name: "Results" })).toBeEnabled();
+  });
+
+  it("reports the results value when the tab is clicked", () => {
+    mockHunt();
+    mockCount(4);
+    const onChange = vi.fn();
+
+    renderTab({ onChange });
+
+    fireEvent.click(screen.getByRole("tab", { name: "Results" }));
+
+    expect(onChange).toHaveBeenCalledWith(expect.anything(), "results");
   });
 });

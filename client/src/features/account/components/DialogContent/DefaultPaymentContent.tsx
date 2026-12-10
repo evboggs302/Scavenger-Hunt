@@ -1,13 +1,5 @@
 import { useCallback, useState } from "react";
-import Box from "@mui/material/Box";
-import Button from "@mui/material/Button";
-import Checkbox from "@mui/material/Checkbox";
-import CircularProgress from "@mui/material/CircularProgress";
-import DialogContent from "@mui/material/DialogContent";
-import DialogContentText from "@mui/material/DialogContentText";
-import InputLabel from "@mui/material/InputLabel";
-import Typography from "@mui/material/Typography";
-import DialogActions from "@mui/material/DialogActions";
+import { Button, Checkbox, Group, Stack, Text } from "@mantine/core";
 import { useFetchPaymentMethod } from "@features/account/hooks/useFetchPaymentMethod";
 import { CircularLoading } from "@lib/components/Loading/CircularLoading";
 import { useResubscribe } from "@features/account/hooks/useResubscribe";
@@ -49,54 +41,41 @@ export const DefaultPaymentContent = ({
 
   return (
     <>
-      <DialogContent>
-        <DialogContentText>
-          Confirm you would like to use the default payment method on file.
-        </DialogContentText>
-        {defaultPaymentMethodLoading && <CircularLoading />}
-        {!defaultPaymentMethodLoading && (
-          <>
-            <Box sx={{ margin: "10px 0" }}>
-              <Typography>
-                Brand:{" "}
-                {data?.defaultPaymentMethod?.brand.toUpperCase() ||
-                  "unavailable"}
-              </Typography>
-              <Typography>
-                Last 4: {data?.defaultPaymentMethod?.last4 || "unavailable"}
-              </Typography>
-            </Box>
-            <Box
-              sx={{
-                display: "flex",
-                flexDirection: "row",
-                alignItems: "center",
-                margin: "10px auto 50px",
-              }}
-            >
-              <Checkbox
-                data-testid="use-default-payment-method"
-                checked={confirmDefault}
-                onChange={toggleUseDefault}
-              />
-              <InputLabel>Use default payment method.</InputLabel>
-            </Box>
-          </>
-        )}
-      </DialogContent>
-      <DialogActions>
-        <Button color="error" onClick={onClose}>
+      <Text>
+        Confirm you would like to use the default payment method on file.
+      </Text>
+      {defaultPaymentMethodLoading && <CircularLoading />}
+      {!defaultPaymentMethodLoading && (
+        <Stack gap="xs" my={10}>
+          <Text>
+            Brand:{" "}
+            {data?.defaultPaymentMethod?.brand.toUpperCase() || "unavailable"}
+          </Text>
+          <Text>
+            Last 4: {data?.defaultPaymentMethod?.last4 || "unavailable"}
+          </Text>
+          <Checkbox
+            data-testid="use-default-payment-method"
+            checked={confirmDefault}
+            onChange={toggleUseDefault}
+            label="Use default payment method."
+            mb={40}
+          />
+        </Stack>
+      )}
+      <Group justify="flex-end">
+        <Button color="red" variant="subtle" onClick={onClose}>
           Cancel
         </Button>
         <Button
-          variant="outlined"
+          variant="outline"
           disabled={loading || !confirmDefault || !!error || !!resubscribeErr}
-          endIcon={loading && <CircularProgress size={20} />}
+          loading={loading}
           onClick={onResubscribe}
         >
           Subscribe
         </Button>
-      </DialogActions>
+      </Group>
     </>
   );
 };
