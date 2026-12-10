@@ -1,7 +1,4 @@
-import Dialog from "@mui/material/Dialog";
-import DialogTitle from "@mui/material/DialogTitle";
-import DialogContent from "@mui/material/DialogContent";
-import DialogContentText from "@mui/material/DialogContentText";
+import { Modal, Text } from "@mantine/core";
 import { FormProvider, type SubmitHandler, useForm } from "react-hook-form";
 import { TryAgainAlert } from "@lib/components/Alerts/TryAgainAlert";
 import { useUpdateTeamMutation } from "@features/teams/hooks/useUpdateTeamMutation";
@@ -71,29 +68,22 @@ export const UpdateTeamsDialog = ({
 
   return (
     <FormProvider {...methods}>
-      <Dialog
-        open
+      <Modal
+        opened
         onClose={handleClose}
-        slotProps={{
-          paper: {
-            component: "form",
-            onSubmit: handleSubmit(onSubmit),
-          },
-        }}
+        size="lg"
+        title={<span data-testid="update-team-title">Update team</span>}
       >
-        <DialogTitle data-testid="update-team-title">Update team</DialogTitle>
-        <DialogContent>
+        <form onSubmit={handleSubmit(onSubmit)}>
           {onSubmitError && <TryAgainAlert message={onSubmitError.message} />}
-          <DialogContentText>
-            Please provide the new information for the team.
-          </DialogContentText>
+          <Text>Please provide the new information for the team.</Text>
           <TeamDialogContent />
-        </DialogContent>
-        <UpdateTeamDialogActions
-          defaultValue={team}
-          handleClose={handleClose}
-        />
-      </Dialog>
+          <UpdateTeamDialogActions
+            defaultValue={team}
+            handleClose={handleClose}
+          />
+        </form>
+      </Modal>
     </FormProvider>
   );
 };

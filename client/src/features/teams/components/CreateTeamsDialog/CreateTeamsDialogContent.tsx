@@ -2,12 +2,11 @@ import { useCallback, useEffect } from "react";
 import { useFieldArray, useFormContext } from "react-hook-form";
 import { FieldWrapper } from "@lib/components/Form/FieldWrapper";
 import { useScrollShadow } from "@lib/hooks/useScrollShadow";
-import Box from "@mui/material/Box";
-import Button from "@mui/material/Button";
+import { Box, Button } from "@mantine/core";
 import { CreateTeamFields } from "./CreateTeamFields";
 
 export const CreateTeamsDialogContent = () => {
-  const { ref } = useScrollShadow();
+  const { ref } = useScrollShadow<HTMLDivElement>();
   const {
     setFocus,
     formState: { isSubmitting, isValid },
@@ -32,7 +31,7 @@ export const CreateTeamsDialogContent = () => {
 
   return (
     <FieldWrapper>
-      <Box ref={ref} sx={{ maxHeight: "320px", overflowY: "auto" }}>
+      <Box ref={ref} style={{ maxHeight: 320, overflowY: "auto" }}>
         {fields.map(({ id }, index) => (
           <CreateTeamFields
             key={id}
@@ -43,7 +42,12 @@ export const CreateTeamsDialogContent = () => {
           />
         ))}
       </Box>
-      <Button disabled={!isValid || isSubmitting} onClick={addAnother}>
+      <Button
+        type="button"
+        variant="subtle"
+        disabled={!isValid || isSubmitting}
+        onClick={addAnother}
+      >
         Add another team
       </Button>
     </FieldWrapper>

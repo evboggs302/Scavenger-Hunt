@@ -1,6 +1,6 @@
 import type { CluesFormState } from "@features/clues/hooks/useCreateCluesResolver";
 import { useFormValues } from "@lib/hooks/useFormValues";
-import DialogContentText from "@mui/material/DialogContentText";
+import { Text } from "@mantine/core";
 import pluralize from "pluralize";
 
 export const CluesDialogSubtitle: React.FC = () => {
@@ -8,9 +8,9 @@ export const CluesDialogSubtitle: React.FC = () => {
   const toPluralize = cluesList?.length || 0;
 
   return (
-    <DialogContentText>
+    <Text>
       {`To create ${toPluralize < 2 ? `a` : ""} new ${pluralize("clue", toPluralize)}, please provide the below information.`}
       <br />
-    </DialogContentText>
+    </Text>
   );
 };

@@ -1,11 +1,5 @@
-import { useCallback } from "react";
-import Dialog from "@mui/material/Dialog";
-import DialogTitle from "@mui/material/DialogTitle";
-import DialogContent from "@mui/material/DialogContent";
-import DialogContentText from "@mui/material/DialogContentText";
-import DialogActions from "@mui/material/DialogActions";
-import Button from "@mui/material/Button";
-import CircularProgress from "@mui/material/CircularProgress";
+import { useCallback, type FormEvent } from "react";
+import { Button, Group, Modal, Text } from "@mantine/core";
 import { TryAgainAlert } from "@lib/components/Alerts/TryAgainAlert";
 import { useDeleteAllTeamsMutation } from "../../hooks/useDeleteAllTeamsMutation";
 
@@ -16,46 +10,47 @@ type DeleteDialogProps = {
 export const DeleteAllTeamsDialog = ({ handleClose }: DeleteDialogProps) => {
   const [deleteAll, { error, loading }] = useDeleteAllTeamsMutation();
 
-  const handleDeleteAll = useCallback(async () => {
-    try {
-      await deleteAll();
-      handleClose();
-    } catch {
-      throw Error(error?.message);
-    }
-  }, [deleteAll, error?.message, handleClose]);
+  const handleDeleteAll = useCallback(
+    async (event: FormEvent<HTMLFormElement>) => {
+      event.preventDefault();
+      try {
+        await deleteAll();
+        handleClose();
+      } catch {
+        return;
+      }
+    },
+    [deleteAll, handleClose]
+  );
 
   return (
-    <Dialog
-      open
+    <Modal
+      opened
       onClose={handleClose}
-      slotProps={{
-        paper: {
-          component: "form",
-          onSubmit: handleDeleteAll,
-        },
-      }}
+      title={<span data-testid="create-hunt-title">Delete teams</span>}
     >
-      <DialogTitle data-testid="create-hunt-title">Delete teams</DialogTitle>
-      <DialogContent>
+      <form onSubmit={handleDeleteAll}>
         {error && <TryAgainAlert message={error.message} />}
-        <DialogContentText>
+        <Text>
           Are you sure you want to delete ALL teams?
           <br />
           <i>This cannot be undone.</i>
-        </DialogContentText>
-      </DialogContent>
-      <DialogActions>
-        <Button onClick={handleClose}>Cancel</Button>
-        <Button
-          type="submit"
-          color="error"
-          disabled={loading}
-          endIcon={loading && <CircularProgress size={20} />}
-        >
-          Delete
-        </Button>
-      </DialogActions>
-    </Dialog>
+        </Text>
+        <Group justify="flex-end" mt="md">
+          <Button type="button" variant="subtle" onClick={handleClose}>
+            Cancel
+          </Button>
+          <Button
+            type="submit"
+            variant="subtle"
+            color="red"
+            disabled={loading}
+            loading={loading}
+          >
+            Delete
+          </Button>
+        </Group>
+      </form>
+    </Modal>
   );
 };

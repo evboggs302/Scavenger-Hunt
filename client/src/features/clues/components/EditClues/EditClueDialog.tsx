@@ -1,17 +1,8 @@
-import Dialog from "@mui/material/Dialog";
-import DialogTitle from "@mui/material/DialogTitle";
-import DialogContent from "@mui/material/DialogContent";
-import DialogContentText from "@mui/material/DialogContentText";
-import DialogActions from "@mui/material/DialogActions";
-import Button from "@mui/material/Button";
-import CircularProgress from "@mui/material/CircularProgress";
+import { Button, Group, Modal, Text, Textarea } from "@mantine/core";
 import { TryAgainAlert } from "@lib/components/Alerts/TryAgainAlert";
 import { useUpdateClueDescriptionMutation } from "@features/clues/hooks/useUpdateClueDescriptionMutation";
 import { FieldWrapper } from "@lib/components/Form/FieldWrapper";
-import TextField from "@mui/material/TextField";
-import InputLabel from "@mui/material/InputLabel";
 import { type SubmitHandler, useController, useForm } from "react-hook-form";
-import Box from "@mui/material/Box";
 import {
   type EditClueFormState,
   useEditClueResolver,
@@ -68,68 +59,63 @@ export const EditClueDialog = ({
   };
 
   return (
-    <Dialog
-      open
+    <Modal
+      opened
       onClose={handleClose}
-      slotProps={{
-        paper: {
-          component: "form",
-          onSubmit: handleSubmit(onSubmit),
-        },
-      }}
+      size="lg"
+      title={<span data-testid="create-hunt-title">Update clue</span>}
     >
-      <DialogTitle data-testid="create-hunt-title">Update clue</DialogTitle>
-      <DialogContent>
+      <form onSubmit={handleSubmit(onSubmit)}>
         {error && <TryAgainAlert message={error.message} />}
-        <DialogContentText>
-          Please provide the new description for the clue.
-        </DialogContentText>
+        <Text>Please provide the new description for the clue.</Text>
         <FieldWrapper>
-          <InputLabel required>
-            Description <i>(5 - 256 characters)</i>
-          </InputLabel>
-          <TextField
-            multiline
-            slotProps={{
-              htmlInput: {
+          <Textarea
+            {...field}
+            label={
+              <>
+                Description <i>(5 - 256 characters)</i>
+              </>
+            }
+            withAsterisk
+            placeholder={`ie. "Who was the first President?"`}
+            error={fieldState.error?.message}
+            maxLength={256}
+            attributes={{
+              input: {
                 "data-testid": "update-clue-description",
-                maxLength: 256,
               },
             }}
-            {...field}
-            placeholder={`ie. "Who was the first President?"`}
-            error={!!fieldState.error}
-            helperText={fieldState.error ? fieldState.error.message : null}
-            color={fieldState.error ? "error" : "primary"}
-            fullWidth
-            variant="outlined"
           />
         </FieldWrapper>
-      </DialogContent>
-      <DialogActions sx={{ display: "flex", justifyContent: "space-between" }}>
-        <Button disabled={loading} onClick={handleClose}>
-          Cancel
-        </Button>
-        <Box>
+        <Group justify="space-between" mt="md">
           <Button
-            variant="outlined"
-            disabled={loading || field.value === description}
-            sx={{ marginRight: "4px" }}
-            onClick={() => reset()}
+            type="button"
+            variant="subtle"
+            disabled={loading}
+            onClick={handleClose}
           >
-            Reset
+            Cancel
           </Button>
-          <Button
-            type="submit"
-            color="info"
-            variant="contained"
-            disabled={isSaveDisabled}
-            endIcon={loading && <CircularProgress size={20} />}
-          >
-            Save
-          </Button>
-        </Box>
-      </DialogActions>
-    </Dialog>
+          <Group gap={4}>
+            <Button
+              type="button"
+              variant="outline"
+              disabled={loading || field.value === description}
+              onClick={() => reset()}
+            >
+              Reset
+            </Button>
+            <Button
+              type="submit"
+              color="blue"
+              disabled={isSaveDisabled}
+              loading={loading}
+            >
+              Save
+            </Button>
+          </Group>
+        </Group>
+      </form>
+    </Modal>
   );
 };
