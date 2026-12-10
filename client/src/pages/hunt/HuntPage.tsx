@@ -1,12 +1,10 @@
-import { type SyntheticEvent, useCallback } from "react";
+import { useCallback } from "react";
 import { Outlet, useLocation, useNavigate } from "react-router";
-import Tabs from "@mui/material/Tabs";
-import Box from "@mui/material/Box";
-import Tab from "@mui/material/Tab";
+import { Box, Group, Tabs } from "@mantine/core";
 import { useResponseCount } from "@features/responses/hooks/useResponseCount";
 import { useHuntFragment } from "@lib/hooks/useHuntFragment";
 import { HuntManagementButtons } from "@features/hunts/components/HuntManagementButtons";
-import { ResultsTab } from "./results/ResultsTab";
+import { shouldDisableResultsTab } from "./results/shouldDisableResultsTab";
 
 export const HuntPage = () => {
   const navigate = useNavigate();
@@ -16,7 +14,7 @@ export const HuntPage = () => {
     loading: resLoading,
     error: resError,
   } = useResponseCount();
-  const { hunt } = useHuntFragment();
+  const { hunt, complete } = useHuntFragment();
 
   let location: "" | "clues" | "teams" | "responses" | "results";
   switch (true) {
@@ -43,9 +41,9 @@ export const HuntPage = () => {
   }
 
   const handleChange = useCallback(
-    (event: SyntheticEvent, value: string) => {
-      event?.preventDefault();
-      navigate(value, { relative: "path" });
+    (value: string | null) => {
+      if (value === null) return;
+      navigate(value === "info" ? "" : value, { relative: "path" });
     },
     [navigate]
   );
@@ -53,31 +51,45 @@ export const HuntPage = () => {
   const isResponseTabDisabled =
     !hunt.is_active && (resCount === 0 || resLoading || !!resError);
 
+  const isResultsTabDisabled = shouldDisableResultsTab({
+    huntLoaded: complete,
+    isActive: !!hunt?.is_active,
+    markedComplete: !!hunt?.marked_complete,
+    responseCount: resCount,
+    countLoading: resLoading,
+    countFailed: !!resError,
+  });
+
   return (
     <>
-      <Box
-        sx={{
-          borderBottom: 1,
-          borderColor: "divider",
-          display: "flex",
-          justifyContent: "space-between",
+      <Group
+        justify="space-between"
+        align="flex-end"
+        wrap="nowrap"
+        style={{
+          borderBottom: "1px solid var(--mantine-color-default-border)",
           width: "100%",
         }}
       >
-        <Tabs value={location} onChange={handleChange} aria-label="hunt tabs">
-          <Tab label="Info" value="" />
-          <Tab label="Clues" value="clues" />
-          <Tab label="Teams" value="teams" />
-          <Tab
-            label="Responses"
-            value="responses"
-            disabled={isResponseTabDisabled}
-          />
-          <ResultsTab label="Results" value="results" />
+        <Tabs
+          value={location === "" ? "info" : location}
+          onChange={handleChange}
+        >
+          <Tabs.List aria-label="hunt tabs">
+            <Tabs.Tab value="info">Info</Tabs.Tab>
+            <Tabs.Tab value="clues">Clues</Tabs.Tab>
+            <Tabs.Tab value="teams">Teams</Tabs.Tab>
+            <Tabs.Tab value="responses" disabled={isResponseTabDisabled}>
+              Responses
+            </Tabs.Tab>
+            <Tabs.Tab value="results" disabled={isResultsTabDisabled}>
+              Results
+            </Tabs.Tab>
+          </Tabs.List>
         </Tabs>
         <HuntManagementButtons />
-      </Box>
-      <Box sx={{ flexGrow: 1, width: "100%", height: "100%" }}>
+      </Group>
+      <Box style={{ flexGrow: 1, width: "100%", height: "100%" }}>
         <Outlet />
       </Box>
     </>

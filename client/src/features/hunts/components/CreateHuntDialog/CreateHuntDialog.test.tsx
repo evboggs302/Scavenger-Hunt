@@ -3,12 +3,30 @@ import { act } from "@testing-library/react";
 import { fireEvent, screen, waitFor } from "@testing-library/dom";
 import { CreateHuntDialog } from "./CreateHuntDialog";
 import { useCreateHuntMutation } from "../../hooks/useCreateHuntMutation";
-import dayjs, { Dayjs } from "dayjs";
+import dayjs from "dayjs";
 import type { ApolloClient } from "@apollo/client";
 import type { CreateHuntFormSchema } from "./useCreateHuntResolver";
 
 const mockedCreate = vi.fn<(args: CreateHuntFormSchema) => Promise<void>>();
 vi.mock("../../hooks/useCreateHuntMutation");
+
+const chooseAnotherDay = async (testId: string) => {
+  const picker = screen.getByTestId(testId);
+  const before = picker.textContent;
+  fireEvent.click(picker);
+  const days = await screen.findAllByRole("button", {
+    name: /^\d{1,2} [A-Za-z]+ \d{4}$/,
+  });
+  const nextDay = days.find(
+    (day) =>
+      !day.hasAttribute("disabled") &&
+      day.getAttribute("data-selected") !== "true"
+  );
+  expect(nextDay).toBeTruthy();
+  fireEvent.click(nextDay!);
+  expect(picker.textContent).not.toBe(before);
+  expect(picker.textContent).toMatch(/\d{2}\/\d{2}\/\d{4} \d{2}:\d{2} [AP]M/);
+};
 
 const mockedCreateResponse = {
   loading: false,
@@ -27,11 +45,6 @@ describe("CreateHuntDialog", () => {
   const handleCloseMock = vi.fn();
   const huntName: string = "Test hunt name";
   const recallMsg: string = "Hunt recall message";
-
-  const startDate: Dayjs = dayjs().add(1, "day");
-  const startDateFormatted: string = startDate.format("MM/DD/YYYY");
-  const endDate: Dayjs = dayjs().add(2, "day");
-  const endDateFormatted: string = endDate.format("MM/DD/YYYY");
 
   beforeEach(async () => {
     vi.mocked(useCreateHuntMutation).mockReturnValue([
@@ -102,7 +115,8 @@ describe("CreateHuntDialog", () => {
 
       const today = dayjs().format("MM/DD/YYYY");
       const startDatePicker = getByTestId("create-hunt-start");
-      expect(startDatePicker).toHaveValue(today);
+      expect(startDatePicker).toHaveTextContent(today);
+      expect(startDatePicker).toHaveTextContent(/\d{2}:\d{2} [AP]M/);
     });
 
     it("VALID", async () => {
@@ -110,32 +124,22 @@ describe("CreateHuntDialog", () => {
       expect(checkbox).toBeInTheDocument();
       expect(checkbox).not.toBeChecked();
 
-      const startDatePicker = getByTestId("create-hunt-start");
-      fireEvent.input(startDatePicker, {
-        target: { value: startDateFormatted },
-      });
-      expect(startDatePicker).toHaveValue(startDateFormatted);
+      await chooseAnotherDay("create-hunt-start");
     });
 
-    it.fails("INVALID", async () => {
+    it("INVALID", async () => {
       const checkbox = getByTestId("create-hunt-multiple-days");
       expect(checkbox).toBeInTheDocument();
       expect(checkbox).not.toBeChecked();
 
-      const dayInPast = dayjs().subtract(2, "days").format("MM/DD/YYYY");
       const startDatePicker = getByTestId("create-hunt-start");
-      await act(async () => {
-        fireEvent.input(startDatePicker, {
-          target: { value: dayInPast },
-        });
-        startDatePicker.focus();
+      const before = startDatePicker.textContent;
+      fireEvent.click(startDatePicker);
+      const pastDay = await screen.findByRole("button", {
+        name: dayjs().subtract(2, "days").format("D MMMM YYYY"),
       });
-      expect(startDatePicker).toHaveValue(dayInPast);
-
-      await act(async () => {
-        startDatePicker.blur();
-      });
-      expect(startDatePicker).toBeInvalid();
+      expect(pastDay).toBeDisabled();
+      expect(startDatePicker).toHaveTextContent(before ?? "");
     });
   });
 
@@ -150,7 +154,8 @@ describe("CreateHuntDialog", () => {
       const tomorrow = dayjs().add(1, "day").format("MM/DD/YYYY");
       const endDatePicker = getByTestId("create-hunt-end");
       expect(endDatePicker).toBeInTheDocument();
-      expect(endDatePicker).toHaveValue(tomorrow);
+      expect(endDatePicker).toHaveTextContent(tomorrow);
+      expect(endDatePicker).toHaveTextContent(/\d{2}:\d{2} [AP]M/);
     });
 
     it("VALID", async () => {
@@ -160,33 +165,25 @@ describe("CreateHuntDialog", () => {
       fireEvent.click(checkbox);
       expect(checkbox).toBeChecked();
 
-      const endDatePicker = getByTestId("create-hunt-end");
-      expect(endDatePicker).toBeInTheDocument();
-      fireEvent.input(endDatePicker, { target: { value: endDateFormatted } });
-      expect(endDatePicker).toHaveValue(endDateFormatted);
+      expect(getByTestId("create-hunt-end")).toBeInTheDocument();
+      await chooseAnotherDay("create-hunt-end");
     });
 
-    it.fails("INVALID", async () => {
+    it("INVALID", async () => {
       const checkbox = getByTestId("create-hunt-multiple-days");
       expect(checkbox).toBeInTheDocument();
 
       fireEvent.click(checkbox);
       expect(checkbox).toBeChecked();
 
-      const dayInPast = dayjs().subtract(1, "day").format("MM/DD/YYYY");
       const endDatePicker = getByTestId("create-hunt-end");
-      await act(async () => {
-        fireEvent.input(endDatePicker, {
-          target: { value: dayInPast },
-        });
-        endDatePicker.focus();
+      const before = endDatePicker.textContent;
+      fireEvent.click(endDatePicker);
+      const pastDay = await screen.findByRole("button", {
+        name: dayjs().subtract(1, "day").format("D MMMM YYYY"),
       });
-      expect(endDatePicker).toHaveValue(dayInPast);
-
-      await act(async () => {
-        endDatePicker.blur();
-      });
-      expect(endDatePicker).toBeInvalid();
+      expect(pastDay).toBeDisabled();
+      expect(endDatePicker).toHaveTextContent(before ?? "");
     });
   });
 
@@ -246,21 +243,8 @@ describe("CreateHuntDialog", () => {
         recallInput.focus();
       });
 
-      const startDateInput = getByTestId("create-hunt-start");
-      await act(async () => {
-        fireEvent.input(startDateInput, {
-          target: { value: startDateFormatted },
-        });
-        startDateInput.focus();
-      });
-
-      const endDateInput = getByTestId("create-hunt-end");
-      await act(async () => {
-        fireEvent.input(endDateInput, {
-          target: { value: endDateFormatted },
-        });
-        endDateInput.focus();
-      });
+      await chooseAnotherDay("create-hunt-start");
+      await chooseAnotherDay("create-hunt-end");
     });
 
     it("submit is fired", async () => {

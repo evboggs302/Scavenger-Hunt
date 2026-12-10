@@ -1,7 +1,5 @@
 import { useCallback, useState } from "react";
-import Box from "@mui/material/Box";
-import Button from "@mui/material/Button";
-import CircularProgress from "@mui/material/CircularProgress";
+import { Button, Group } from "@mantine/core";
 import { useMarkHuntCompleted } from "../hooks/useMarkHuntCompleted";
 import { useDeleteHuntMutation } from "../hooks/useDeleteHuntMutation";
 import { useActivateHuntMutation } from "../hooks/useActivateHuntMutation";
@@ -29,46 +27,44 @@ export const HuntManagementButtons = () => {
 
   return (
     <>
-      <Box>
+      <Group gap="xs">
         {!hunt.is_active ? (
           <>
             {!hunt.marked_complete && (
               <Button
+                variant="subtle"
                 onClick={activateHunt}
                 disabled={
-                  activateLoading ||
                   deleteLoading ||
                   cluesLoading ||
                   hunt.is_active ||
                   !huntHasCluesAndTeams
                 }
-                startIcon={activateLoading && <CircularProgress size={20} />}
+                loading={activateLoading}
               >
                 Activate hunt
               </Button>
             )}
             <Button
-              variant="outlined"
-              color="error"
+              variant="outline"
+              color="red"
               onClick={toggleOpenDialog}
-              disabled={activateLoading || deleteLoading || hunt.is_active}
-              startIcon={deleteLoading && <CircularProgress size={20} />}
+              disabled={activateLoading || hunt.is_active}
+              loading={deleteLoading}
             >
               Delete hunt
             </Button>
           </>
         ) : (
-          <>
-            <Button
-              onClick={markHuntComplete}
-              disabled={markCompleteLoading}
-              startIcon={markCompleteLoading && <CircularProgress size={20} />}
-            >
-              Complete hunt
-            </Button>
-          </>
+          <Button
+            variant="subtle"
+            onClick={markHuntComplete}
+            loading={markCompleteLoading}
+          >
+            Complete hunt
+          </Button>
         )}
-      </Box>
+      </Group>
       {isDeleteHuntDialogOpen && (
         <DeleteHuntDialog handleClose={toggleOpenDialog} />
       )}

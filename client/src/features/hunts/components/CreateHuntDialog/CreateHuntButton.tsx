@@ -1,9 +1,7 @@
 import { useCallback, useState } from "react";
+import { ActionIcon, Button } from "@mantine/core";
+import { IconPlus, IconSquarePlus } from "@tabler/icons-react";
 import { CreateHuntDialog } from "./CreateHuntDialog";
-import Button from "@mui/material/Button";
-import IconButton from "@mui/material/IconButton";
-import AddIcon from "@mui/icons-material/Add";
-import AddBoxIcon from "@mui/icons-material/AddBox";
 
 type CreateHuntButtonProps = {
   variant?: "small" | "normal";
@@ -26,17 +24,21 @@ export const CreateHuntButton = ({
     <>
       {variant === "normal" && (
         <Button
-          variant="contained"
-          startIcon={<AddIcon />}
+          variant="filled"
+          leftSection={<IconPlus size={18} />}
           onClick={handleClickOpen}
         >
           New hunt
         </Button>
       )}
       {variant === "small" && (
-        <IconButton onClick={handleClickOpen}>
-          <AddBoxIcon />
-        </IconButton>
+        <ActionIcon
+          variant="subtle"
+          aria-label="New hunt"
+          onClick={handleClickOpen}
+        >
+          <IconSquarePlus size={22} />
+        </ActionIcon>
       )}
       {isOpen && <CreateHuntDialog handleClose={handleClose} />}
     </>

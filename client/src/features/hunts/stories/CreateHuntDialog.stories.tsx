@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { useState } from "react";
-import Button from "@mui/material/Button";
+import { Button } from "@mantine/core";
 import { CreateHuntDialog as Component } from "../components/CreateHuntDialog/CreateHuntDialog";
 
 const meta: Meta = {
@@ -20,7 +20,7 @@ export const CreateHuntDialog: Story = {
 
     return (
       <>
-        <Button variant="outlined" onClick={handleOpen}>
+        <Button variant="outline" onClick={handleOpen}>
           Open Dialog
         </Button>
         {open && <Component handleClose={handleOpen} />}

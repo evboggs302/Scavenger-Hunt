@@ -1,8 +1,8 @@
 import { useCallback, useState } from "react";
-import { UpdateHuntDialog } from "./UpdateHuntDialog";
-import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
-import Button from "@mui/material/Button";
+import { Button } from "@mantine/core";
+import { IconEdit } from "@tabler/icons-react";
 import { ManagementButtonsContainer } from "@lib/components/ManagementButtons/ManagementButtonsContainer";
+import { UpdateHuntDialog } from "./UpdateHuntDialog";
 
 export const UpdateHuntButton = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -19,8 +19,8 @@ export const UpdateHuntButton = () => {
     <ManagementButtonsContainer>
       <Button
         onClick={handleClickOpen}
-        variant="outlined"
-        startIcon={<EditOutlinedIcon />}
+        variant="outline"
+        leftSection={<IconEdit size={18} />}
       >
         Edit details
       </Button>
