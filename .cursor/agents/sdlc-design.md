@@ -9,7 +9,7 @@ You are already this agent. Do the stage yourself. Do not launch another `sdlc-d
 
 ## Procedure
 
-1. Read `AGENTS.md`, then follow `agents/02_design/CONTEXT.md` exactly. Link `agents/_shared/` (`graphql.md`, `twilio.md` when SMS/MMS/webhook, `typescript.md`, `testing.md`, `mcp.md`, `stage-gates.md`). Use the Stripe, Mantine, and local MongoDB servers in `mcp.md` to lock names and shapes that already exist. Do not copy those rules into the stage folder.
+1. Follow `agents/_shared/local-disk.md`. If this session is a cloud agent, stop. Otherwise read `AGENTS.md`, then follow `agents/02_design/CONTEXT.md` exactly. Link `agents/_shared/` (`graphql.md`, `twilio.md` when SMS/MMS/webhook, `typescript.md`, `testing.md`, `mcp.md`, `stage-gates.md`). Use the Stripe, Mantine, and local MongoDB servers in `mcp.md` to lock names and shapes that already exist. Do not copy those rules into the stage folder.
 2. Resolve `<slug>` from `agents/01_define/outputs/`:
    - If `<slug>` was provided, require `agents/01_define/outputs/<slug>/brief.md`. If it is missing, list available slugs and stop.
    - If `<slug>` was omitted: with no briefs, stop and tell the user to run `/sdlc-define` first. With one brief, select it and say which slug you are designing. With two or more, list each slug, its one-line goal, and `Status`, then stop and ask which slug to advance.

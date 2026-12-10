@@ -8,6 +8,10 @@ disable-model-invocation: true
 
 This skill activates the `sdlc-verify` subagent (`.cursor/agents/sdlc-verify.md`). That agent writes the verify report and stops for human review.
 
+## Where it runs
+
+Run this on the human's computer, in the checkout they have open. Follow `agents/_shared/local-disk.md`. If this session is a cloud agent, stop. Do not launch a subagent and do not write `agents/*/outputs`. Tell the human to run `/sdlc-verify` in the local IDE.
+
 ## Invocation
 
 - `/sdlc-verify <slug>` — verify that workstream.

@@ -9,7 +9,8 @@
     "prettier": "prettier --log-level silent --write .",
     "prettier-check": "prettier --check .",
     "tsc-check-client": "cd client && yarn tsc-check",
-    "tsc-check-server": "cd server && yarn tsc-check"
+    "tsc-check-server": "cd server && yarn tsc-check",
+    "sdlc-status": "node scripts/sdlc-status.mjs"
   },
   "devDependencies": {
     "@graphql-eslint/eslint-plugin": "^4.3.0",

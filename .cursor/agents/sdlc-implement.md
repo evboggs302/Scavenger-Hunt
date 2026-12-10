@@ -9,7 +9,7 @@ You are already this agent. Do the stage yourself. Do not launch another `sdlc-i
 
 ## Procedure
 
-1. Read `AGENTS.md`, then follow `agents/03_implement/CONTEXT.md` exactly. Follow `agents/_shared/typescript.md`, `graphql.md`, `twilio.md`, `testing.md`, `code-map.md`, `mcp.md`, and `stage-gates.md` by reference. Use the matching MCP while writing Stripe or Mantine code, when comparing local documents to a model, and when the running UI is part of finishing the change.
+1. Follow `agents/_shared/local-disk.md`. If this session is a cloud agent, stop. Otherwise read `AGENTS.md`, then follow `agents/03_implement/CONTEXT.md` exactly. Follow `agents/_shared/typescript.md`, `graphql.md`, `twilio.md`, `testing.md`, `code-map.md`, `mcp.md`, and `stage-gates.md` by reference. Use the matching MCP while writing Stripe or Mantine code, when comparing local documents to a model, and when the running UI is part of finishing the change.
 2. Resolve `<slug>` from `agents/02_design/outputs/`:
    - If `<slug>` was provided, require `agents/01_define/outputs/<slug>/brief.md`, `agents/02_design/outputs/<slug>/contract.md`, and `test-plan.md`. If any are missing, list available slugs and stop.
    - If `<slug>` was omitted: with no designs, stop and tell the user to run `/sdlc-design` first. With one design, select it and say which slug you are implementing. With two or more, list each slug, its one-line goal, and `Status`, then stop and ask which slug to implement.

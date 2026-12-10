@@ -9,7 +9,7 @@ You are already this agent. Do the stage yourself. Do not launch another `sdlc-d
 
 ## Procedure
 
-1. Read `AGENTS.md`, then follow `agents/01_define/CONTEXT.md` exactly. Skim `agents/_shared/code-map.md` only to name real surfaces. When the ask touches Stripe, Mantine, local data, or a CI failure, follow `agents/_shared/mcp.md` and use that server. Follow `agents/_shared/stage-gates.md` for open questions. Do not copy `_shared/` rules into the brief.
+1. Follow `agents/_shared/local-disk.md`. If this session is a cloud agent, stop. Otherwise read `AGENTS.md`, then follow `agents/01_define/CONTEXT.md` exactly. Skim `agents/_shared/code-map.md` only to name real surfaces. When the ask touches Stripe, Mantine, local data, or a CI failure, follow `agents/_shared/mcp.md` and use that server. Follow `agents/_shared/stage-gates.md` for open questions. Do not copy `_shared/` rules into the brief.
 2. Resolve `<slug>`:
    - List `agents/01_define/outputs/` so parallel defines never clobber each other.
    - If the user passed an explicit `<slug>`, use it. If `brief.md` already exists and this is a revision of that workstream, update it in place. If the folder is an unrelated workstream, ask whether to revise it or pick a new slug, then stop.
