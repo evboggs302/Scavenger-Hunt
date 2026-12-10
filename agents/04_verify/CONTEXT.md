@@ -2,9 +2,9 @@
 
 ## Inputs
 
-- `agents/03_implement/outputs/change-log.md` (+ `deviations.md` if any)
-- `agents/02_design/outputs/test-plan.md`
-- `agents/01_define/outputs/brief.md` acceptance criteria
+- `agents/03_implement/outputs/<slug>/change-log.md` (+ `deviations.md` if any; if `<slug>` is omitted and multiple implementations exist, list them and ask which to verify)
+- `agents/02_design/outputs/<slug>/test-plan.md`
+- `agents/01_define/outputs/<slug>/brief.md` acceptance criteria
 - Shared: `testing.md`, `deploy.md`, `twilio.md`
 
 ## What it does
@@ -48,10 +48,10 @@ Route through `agents/_shared/twilio.md`, then:
 
 ## Outputs
 
-Write under `agents/04_verify/outputs/` (gitignored, local only — create the folder if needed):
+Write under `agents/04_verify/outputs/<slug>/` (gitignored, local only — create the folder if needed, matching the `<slug>` from `03_implement`):
 
-| File | Purpose |
-| --- | --- |
+| File               | Purpose                                                        |
+| ------------------ | -------------------------------------------------------------- |
 | `verify-report.md` | Commands run, pass/fail, Storybook/Twilio notes, residual risk |
 
 Do **not** commit this file. Do **not** treat verify notes as product code.

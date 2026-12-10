@@ -2,7 +2,7 @@
 
 ## Inputs
 
-- `agents/01_define/outputs/brief.md` (required; must already be human-approved)
+- `agents/01_define/outputs/<slug>/brief.md` (required; must already be human-approved; if `<slug>` is omitted and multiple briefs exist, list them and ask which to advance)
 - Current GraphQL SDL: `server/graphql/*.graphql`
 - Related client operations under `client/src/graphql/`
 - Shared rules: `agents/_shared/graphql.md`, `twilio.md` (if SMS/MMS/webhook), `typescript.md`
@@ -35,12 +35,12 @@ Never hand-edit `server/generated/` or `client/src/generated/`. Stale generated 
 
 ## Outputs
 
-Write under `agents/02_design/outputs/` (gitignored, local only — create the folder if needed):
+Write under `agents/02_design/outputs/<slug>/` (gitignored, local only — create the folder if needed, matching the `<slug>` from `01_define`):
 
-| File | Purpose |
-| --- | --- |
-| `contract.md` | Schema/API/UI contract + authz + errors |
-| `test-plan.md` | What `03`/`04` must prove |
+| File           | Purpose                                 |
+| -------------- | --------------------------------------- |
+| `contract.md`  | Schema/API/UI contract + authz + errors |
+| `test-plan.md` | What `03`/`04` must prove               |
 
 Optional: draft `.graphql` snippets pasted into `contract.md` (landed for real in `03_implement`).
 

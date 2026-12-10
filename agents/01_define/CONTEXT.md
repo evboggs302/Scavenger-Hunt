@@ -24,12 +24,12 @@ Capture:
 
 ## Outputs
 
-Write under `agents/01_define/outputs/` (gitignored, local only — create the folder if needed):
+Write under `agents/01_define/outputs/<slug>/` (gitignored, local only — create the folder if needed, using a concise kebab-case `<slug>` per workstream so multiple defines can coexist):
 
-| File | Purpose |
-| --- | --- |
-| `brief.md` | Goal, scope, acceptance criteria, domains, questions |
-| `notes.md` | Optional scratch; keep disposable |
+| File       | Purpose                                                                |
+| ---------- | ---------------------------------------------------------------------- |
+| `brief.md` | `Slug`, `Status`, goal, scope, acceptance criteria, domains, questions |
+| `notes.md` | Optional scratch; keep disposable                                      |
 
 Do **not** commit these files. Do **not** bury the brief inside `client/` or `server/`.
 

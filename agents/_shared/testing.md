@@ -2,13 +2,13 @@
 
 ## Client (`client/`)
 
-| Kind | Command | Notes |
-| --- | --- | --- |
-| Unit / component | `yarn test` | Vitest + Testing Library; setup in `src/test/` |
-| Watch | `yarn test:watch` | |
-| E2E | `yarn e2e-test` | Playwright (`playwright/`); heavier, optional locally |
-| Storybook | `yarn storybook` | Stories colocated under `features/*/stories` |
-| Types | `yarn tsc-check` | |
+| Kind             | Command           | Notes                                                 |
+| ---------------- | ----------------- | ----------------------------------------------------- |
+| Unit / component | `yarn test`       | Vitest + Testing Library; setup in `src/test/`        |
+| Watch            | `yarn test:watch` |                                                       |
+| E2E              | `yarn e2e-test`   | Playwright (`playwright/`); heavier, optional locally |
+| Storybook        | `yarn storybook`  | Stories colocated under `features/*/stories`          |
+| Types            | `yarn tsc-check`  |                                                       |
 
 - Prefer testing behavior through features with MSW (`client/msw/handlers`) over mocking Apollo internals.
 - Add/update stories for new interactive UI.
@@ -16,10 +16,10 @@
 
 ## Server (`server/`)
 
-| Kind | Command | Notes |
-| --- | --- | --- |
-| Unit | `yarn test` | Vitest under `server/test/__tests__/` |
-| Types | `yarn tsc-check` | |
+| Kind  | Command          | Notes                                 |
+| ----- | ---------------- | ------------------------------------- |
+| Unit  | `yarn test`      | Vitest under `server/test/__tests__/` |
+| Types | `yarn tsc-check` |                                       |
 
 - Cover authz, transforms, Twilio signature, and pure analytics helpers when touched.
 - Prefer focused unit tests over full HTTP harness unless the change is middleware/routing.
