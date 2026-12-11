@@ -45,11 +45,15 @@ e2eTest("Modify hunt info page", async ({ page, InfoPage, hunt }) => {
   });
 
   await e2eTest.step("Verify change", async () => {
-    await expect(page.getByRole("cell", { name: newName })).toBeVisible();
+    await expect(
+      page.getByRole("cell", { name: newName, exact: true })
+    ).toBeVisible();
   });
 
   await e2eTest.step("Reset info", async () => {
     await InfoPage.resetInfo();
-    await expect(page.getByRole("cell", { name: hunt.name })).toBeVisible();
+    await expect(
+      page.getByRole("cell", { name: hunt.name, exact: true })
+    ).toBeVisible();
   });
 });

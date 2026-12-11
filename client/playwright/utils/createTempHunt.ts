@@ -18,7 +18,7 @@ export const createTempHunt = async (filePath: string) => {
         name: "Temporary Hunt",
         start_date: startDate,
         end_date: endDate,
-        recallMessage: "This is a temporary hunt",
+        recall_message: "This is a temporary hunt",
       },
       query: `
         mutation CreateHunt(

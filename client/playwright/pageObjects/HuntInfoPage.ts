@@ -1,4 +1,4 @@
-import { Locator, Page } from "@e2e/e2eTest";
+import { expect, Locator, Page } from "@e2e/e2eTest";
 import { HuntPage } from "./HuntPageObject";
 import { HuntFragment } from "@generated/graphql";
 import dayjs, { type Dayjs } from "dayjs";
@@ -104,18 +104,14 @@ export class HuntInfoPage extends HuntPage {
 
     await this.dialog.getByTestId(testId).click();
 
-    const header = this.page.locator(
-      ".mantine-DateTimePicker-calendarHeaderLevel"
-    );
-    const controls = this.page.locator(
-      ".mantine-DateTimePicker-calendarHeaderControl"
-    );
-    await header.first().waitFor({ state: "visible" });
+    const popup = this.page.getByRole("dialog").last();
+    const header = popup.getByRole("button", {
+      name: /^(January|February|March|April|May|June|July|August|September|October|November|December) \d{4}$/,
+    });
+    await header.waitFor({ state: "visible" });
 
     for (let step = 0; step < 36; step += 1) {
-      const label = (await header.first().innerText())
-        .replace(/\s+/g, " ")
-        .trim();
+      const label = (await header.innerText()).replace(/\s+/g, " ").trim();
       const [monthName, yearText] = label.split(" ");
       const shownMonth = MONTHS.indexOf(monthName);
       const shownYear = Number(yearText);
@@ -123,25 +119,28 @@ export class HuntInfoPage extends HuntPage {
         throw new Error(`Unexpected calendar header "${label}"`);
       }
       const shown = shownYear * 12 + shownMonth;
-      if (shown === monthIndex(target)) break;
-      if (monthIndex(target) > shown) {
-        await controls.last().click();
-      } else {
-        await controls.first().click();
-      }
+      const targetMonth = monthIndex(target);
+      if (shown === targetMonth) break;
+      const direction = targetMonth > shown ? "next" : "previous";
+      await popup
+        .locator(`button[data-direction="${direction}"]`)
+        .evaluate((button: HTMLButtonElement) => button.click());
+      await expect(header).not.toHaveText(label, { timeout: 2_000 });
       if (step === 35) {
         throw new Error(`Could not reach ${target.format("MMMM YYYY")}`);
       }
     }
 
-    await this.page
+    await popup
       .getByRole("button", {
         name: target.format("D MMMM YYYY"),
         exact: true,
       })
       .click();
-    await this.page.locator(".mantine-DateTimePicker-submitButton").click();
-    await header.first().waitFor({ state: "hidden" });
+    if (await header.isVisible()) {
+      await popup.getByRole("button").last().click();
+    }
+    await header.waitFor({ state: "hidden" });
   }
 
   async resetInfo() {
