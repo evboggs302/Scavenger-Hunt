@@ -30,7 +30,6 @@ startup("Startup", async ({ username, browser }) => {
     await expect(page.getByRole("button", { name: "New hunt" })).toBeVisible();
 
     await page.context().storageState({ path: fileName });
-    await page.close();
   });
 
   console.log("Startup complete!\n");

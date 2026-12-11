@@ -40,8 +40,8 @@ export default defineConfig<TestTypes, WorkerOptions>({
     baseURL,
     username: process.env.PLAYWRIGHT_USERNAME,
 
-    /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
-    trace: "on",
+    /* Saving a trace never finishes in this runner, so keep it off. */
+    trace: "off",
     video: "retain-on-failure",
     ...devices["Desktop Chrome"],
     /* Maximum time each action such as `click()` can take. Defaults to 0 (no limit). */

@@ -7,7 +7,9 @@ e2eTest("Teams dialog", async ({ page, TeamsPage }) => {
   const { createDialog } = TeamsPage;
 
   const teamInfoContainer = createDialog.getByTestId("team-info-container");
-  const deleteTeamButton = createDialog.getByTestId("DeleteOutlineIcon");
+  const deleteTeamButton = createDialog.getByRole("button", {
+    name: "Remove team",
+  });
   const addButton = createDialog.getByRole("button", {
     name: "Add another team",
   });

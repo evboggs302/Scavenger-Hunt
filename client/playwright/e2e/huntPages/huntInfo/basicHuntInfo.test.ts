@@ -10,7 +10,9 @@ e2eTest("Basic hunt info page", async ({ page, InfoPage, hunt }) => {
     await expect(
       page.getByRole("table", { name: "hunt details table" })
     ).toBeVisible({ timeout: 10_000 });
-    await expect(page.getByRole("cell", { name: hunt.name })).toBeVisible();
+    await expect(
+      page.getByRole("cell", { name: hunt.name, exact: true })
+    ).toBeVisible();
   });
 
   await e2eTest.step("Dialog opens", async () => {

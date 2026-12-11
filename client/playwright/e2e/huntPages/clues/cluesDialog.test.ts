@@ -6,6 +6,9 @@ e2eTest("Clues dialog", async ({ page, CluesPage }) => {
   const addButton = createDialog.getByRole("button", {
     name: "Add another clue",
   });
+  const deleteClueButton = createDialog.getByRole("button", {
+    name: "Remove clue",
+  });
 
   await e2eTest.step("Navigate to page", async () => {
     await CluesPage.goto();
@@ -18,7 +21,7 @@ e2eTest("Clues dialog", async ({ page, CluesPage }) => {
 
   await e2eTest.step("Add first description", async () => {
     await expect(addButton).toBeDisabled();
-    await expect(createDialog.getByTestId("DeleteOutlineIcon")).toHaveCount(0);
+    await expect(deleteClueButton).toHaveCount(0);
 
     await createDialog.getByTestId("create-description-0").fill("DELETE ME!");
     await expect(page.getByTestId("create-description-0")).toHaveValue(
@@ -32,7 +35,7 @@ e2eTest("Clues dialog", async ({ page, CluesPage }) => {
     await addButton.click();
 
     await expect(createDialog.getByRole("textbox")).toHaveCount(2);
-    await expect(createDialog.getByTestId("DeleteOutlineIcon")).toHaveCount(2);
+    await expect(deleteClueButton).toHaveCount(2);
   });
 
   await e2eTest.step("Add second description", async () => {
@@ -46,13 +49,11 @@ e2eTest("Clues dialog", async ({ page, CluesPage }) => {
   });
 
   await e2eTest.step("Remove the first", async () => {
-    const firstDeleteBtn = createDialog
-      .getByTestId("DeleteOutlineIcon")
-      .first();
+    const firstDeleteBtn = deleteClueButton.first();
 
     await firstDeleteBtn.click();
     await expect(addButton).toBeEnabled();
-    await expect(createDialog.getByTestId("DeleteOutlineIcon")).toHaveCount(0);
+    await expect(deleteClueButton).toHaveCount(0);
     await expect(page.getByTestId("create-description-0")).toHaveValue(
       "DELETE ME ALSO!"
     );
@@ -84,7 +85,7 @@ e2eTest("Clues dialog", async ({ page, CluesPage }) => {
       newClue2
     );
 
-    const lastDeleteBtn = createDialog.getByTestId("DeleteOutlineIcon").last();
+    const lastDeleteBtn = deleteClueButton.last();
 
     await expect(createDialog.getByRole("textbox")).toHaveCount(3);
     await lastDeleteBtn.click();
